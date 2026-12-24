@@ -143,6 +143,8 @@ function initGalaxy() {
     depthWrite: false,
   })
   const starfield = new THREE.Points(starGeometry, starMaterial)
+  // Draw order: starfield, links, nodes, then the active-node highlights (default 0)
+  starfield.renderOrder = -3
   scene.add(starfield)
 
   // Load contentIndex.json (using Quartz window.fetchData promise when available)
@@ -150,7 +152,6 @@ function initGalaxy() {
   let nodes: GalaxyNode[] = []
   let pointsMesh: THREE.Points | null = null
   let linesMesh: THREE.LineSegments | null = null
-  let defaultNodeColors: Float32Array | null = null
   let nodePositions: Float32Array | null = null
   let selectedDomain: string | null = null
   let hoveredIndex: number | null = null
@@ -276,7 +277,8 @@ function initGalaxy() {
       // Points Buffer Geometry
       const geometry = new THREE.BufferGeometry()
       nodePositions = new Float32Array(count * 3)
-      defaultNodeColors = new Float32Array(count * 3)
+      // RGBA: the domain filter fades nodes through alpha
+      const nodeColors = new Float32Array(count * 4)
       const sizes = new Float32Array(count)
 
       nodes.forEach((node, i) => {
@@ -284,18 +286,16 @@ function initGalaxy() {
         nodePositions![i * 3 + 1] = node.y
         nodePositions![i * 3 + 2] = node.z
 
-        defaultNodeColors![i * 3] = node.domainColor.r
-        defaultNodeColors![i * 3 + 1] = node.domainColor.g
-        defaultNodeColors![i * 3 + 2] = node.domainColor.b
+        nodeColors[i * 4] = node.domainColor.r
+        nodeColors[i * 4 + 1] = node.domainColor.g
+        nodeColors[i * 4 + 2] = node.domainColor.b
+        nodeColors[i * 4 + 3] = 1
 
         sizes[i] = node.size
       })
 
       geometry.setAttribute("position", new THREE.BufferAttribute(nodePositions, 3))
-      geometry.setAttribute(
-        "color",
-        new THREE.BufferAttribute(new Float32Array(defaultNodeColors), 3),
-      )
+      geometry.setAttribute("color", new THREE.BufferAttribute(nodeColors, 4))
       geometry.setAttribute("size", new THREE.BufferAttribute(sizes, 1))
 
       const pointsMaterial = new THREE.PointsMaterial({
@@ -304,12 +304,14 @@ function initGalaxy() {
         map: glowTexture,
         transparent: true,
         opacity: 0.95,
-        blending: THREE.AdditiveBlending,
+        // Normal blending: overlapping stars converge on the domain color instead of white
+        blending: THREE.NormalBlending,
         depthWrite: false,
         sizeAttenuation: true,
       })
 
       pointsMesh = new THREE.Points(geometry, pointsMaterial)
+      pointsMesh.renderOrder = -1
       scene.add(pointsMesh)
 
       // Filament Links (LineSegments)
@@ -342,11 +344,13 @@ function initGalaxy() {
         vertexColors: true,
         transparent: true,
         opacity: 0.18,
-        blending: THREE.AdditiveBlending,
+        // Normal blending keeps dense link areas in their domain color at any link count
+        blending: THREE.NormalBlending,
         depthWrite: false,
       })
 
       linesMesh = new THREE.LineSegments(lineGeometry, lineMaterial)
+      linesMesh.renderOrder = -2
       scene.add(linesMesh)
 
       // Update HUD count
@@ -731,15 +735,12 @@ function initGalaxy() {
   })
 
   function applyDomainFilter() {
-    if (!pointsMesh || !defaultNodeColors || !nodePositions) return
+    if (!pointsMesh || !nodePositions) return
     const colors = pointsMesh.geometry.attributes.color.array as Float32Array
 
     nodes.forEach((node, i) => {
       const isMatch = !selectedDomain || node.domain === selectedDomain
-      const factor = isMatch ? 1 : 0.08
-      colors[i * 3] = defaultNodeColors![i * 3] * factor
-      colors[i * 3 + 1] = defaultNodeColors![i * 3 + 1] * factor
-      colors[i * 3 + 2] = defaultNodeColors![i * 3 + 2] * factor
+      colors[i * 4 + 3] = isMatch ? 1 : 0.08
     })
     pointsMesh.geometry.attributes.color.needsUpdate = true
 

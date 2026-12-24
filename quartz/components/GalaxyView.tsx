@@ -95,6 +95,14 @@ export default (() => {
 
         {/* Bottom Floating Navigation Dock */}
         <nav class="galaxy-bottom-dock">
+          {/* Scroll Hint to Hub */}
+          <div id="galaxy-scroll-hint" class="galaxy-scroll-hint" title="아래로 스크롤하여 지식 허브 탐색">
+            <span>지식 허브 둘러보기</span>
+            <svg class="scroll-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
+
           {/* Domain Category Filter Pills */}
           <div class="galaxy-domain-filters">
             <button class="domain-pill active" data-domain="all">
@@ -155,14 +163,6 @@ export default (() => {
             </button>
           </div>
         </nav>
-
-        {/* Scroll Hint to Hub */}
-        <div id="galaxy-scroll-hint" class="galaxy-scroll-hint" title="아래로 스크롤하여 지식 허브 탐색">
-          <span>지식 허브 둘러보기</span>
-          <svg class="scroll-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <polyline points="6 9 12 15 18 9"></polyline>
-          </svg>
-        </div>
 
         {/* Floating Word Bubble on Auto-Tour & Hover */}
         <div id="galaxy-node-card" class="galaxy-node-card galaxy-word-bubble">

@@ -601,10 +601,6 @@
 }
 
 .galaxy-scroll-hint {
-  position: absolute;
-  bottom: 5.2rem;
-  left: 50%;
-  transform: translateX(-50%);
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
@@ -618,7 +614,7 @@
   font-size: 0.78rem;
   font-family: var(--bodyFont), sans-serif;
   cursor: pointer;
-  z-index: 30;
+  pointer-events: auto;
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   animation: floatBounce 2.5s ease-in-out infinite;
 
@@ -632,16 +628,16 @@
     color: #ffffff;
     background: rgba(56, 189, 248, 0.18);
     border-color: rgba(56, 189, 248, 0.5);
-    transform: translateX(-50%) translateY(2px);
+    transform: translateY(2px);
   }
 }
 
 @keyframes floatBounce {
   0%, 100% {
-    transform: translateX(-50%) translateY(0);
+    transform: translateY(0);
   }
   50% {
-    transform: translateX(-50%) translateY(5px);
+    transform: translateY(5px);
   }
 }
 
