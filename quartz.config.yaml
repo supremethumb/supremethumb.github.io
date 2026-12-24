@@ -207,8 +207,10 @@ plugins:
     enabled: true
     options:
       links:
-        GitHub: https://github.com/jackyzha0/quartz
-        Discord Community: https://discord.gg/cRFFHYye7t
+        만든 것: https://supremethumb.github.io/00_lab/
+        지식 정원: https://supremethumb.github.io/
+        소개: https://supremethumb.github.io/about
+        GitHub: https://github.com/supremethumb
     layout:
       position: footer
       priority: 50
