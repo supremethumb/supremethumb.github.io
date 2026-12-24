@@ -30,13 +30,13 @@ tags:
 
 ```mermaid
 flowchart TD
-    subgraph Discovery ["1. 발견 및 보고"]
+    subgraph Discovery ["1. 발견 및 보고"]
         Researcher["보안 연구원 / 벤더<br/>(취약점 발견 및 신고)"]
     end
 
-    subgraph CVE_Program ["2. CVE 프로그램 (MITRE / CNA)"]
+    subgraph CVE_Program ["2. CVE 프로그램 (MITRE / CNA)"]
         direction TB
-        CNA["CNA (CVE Numbering Authority)<br/>- 취약점 검증 및 ID 할당"]
+        CNA["CNA (CVE Numbering Authority)<br/>- 취약점 검증 및 ID 할당"]
         Status_Reserved["상태: RESERVED<br/>(패치 개발 전 비공개 유지)"]
         Status_Published["상태: PUBLISHED<br/>(패치 공개 및 CVE 목록 등재)"]
         
@@ -44,7 +44,7 @@ flowchart TD
         Status_Reserved -->|패치 릴리즈/공개| Status_Published
     end
 
-    subgraph NVD_Enrichment ["3. 취약점 심층 분석 (NIST NVD)"]
+    subgraph NVD_Enrichment ["3. 취약점 심층 분석 (NIST NVD)"]
         direction TB
         NVD["NVD (National Vulnerability Database)"]
         CVSS["CVSS (위험도 점수 부여)"]

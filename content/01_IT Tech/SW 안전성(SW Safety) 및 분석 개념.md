@@ -33,9 +33,9 @@ tags:
 flowchart TB
     subgraph Process["SW 안전성 분석 및 검증 프로세스"]
         direction LR
-        P1["1. 위험 식별<br/>(Hazard Identification)"] --> P2["2. 안전 요구사항 정의<br/>(Safety Requirements)"]
-        P2 --> P3["3. 아키텍처 위험 분석<br/>(FTA / FMEA / STPA)"]
-        P3 --> P4["4. 검증 및 테스트<br/>(MC/DC, 가상 검증)"]
+        P1["1. 위험 식별<br/>(Hazard Identification)"] --> P2["2. 안전 요구사항 정의<br/>(Safety Requirements)"]
+        P2 --> P3["3. 아키텍처 위험 분석<br/>(FTA / FMEA / STPA)"]
+        P3 --> P4["4. 검증 및 테스트<br/>(MC/DC, 가상 검증)"]
     end
 
     SYS["시스템 아키텍처 /<br/>요구사항 명세"] --> P1

@@ -32,20 +32,20 @@ tags:
 
 ```mermaid
 flowchart LR
-    subgraph "1. 입력 단계 (Input)"
+    subgraph "1. 입력 단계 (Input)"
         direction TB
         A(["사용자/공격자"]) -- "악의적 프롬프트\n민감 정보 입력" --> B[입력 가드레일]
         T1["위협: 프롬프트 인젝션<br/>데이터 유출"] -.-> A
     end
 
-    subgraph "2. 모델 및 처리 단계 (Processing)"
+    subgraph "2. 모델 및 처리 단계 (Processing)"
         direction TB
         B -- "정제된 질의" --> C(("생성형 AI 모델"))
         C <== "지식 검색" ==> D["(RAG / 외부 지식 DB)"]
         T2["위협: 데이터 오염(Poisoning)<br/>모델 탈취"] -.-> C
     end
 
-    subgraph "3. 출력 단계 (Output)"
+    subgraph "3. 출력 단계 (Output)"
         direction TB
         C -- "산출물 생성" --> E[출력 가드레일]
         E -- "검증된 결과물" --> F(["최종 사용자"])

@@ -29,19 +29,19 @@ tags:
 
 ```mermaid
 flowchart TD
-    DATA[(원시 데이터<br/>Raw Data)] --> PREP["1. 자동 데이터 전처리<br/>(Auto Data Prep)"]
-    PREP --> FE["2. 자동 특성 공학<br/>(Auto Feature Engineering)"]
+    DATA[(원시 데이터<br/>Raw Data)] --> PREP["1. 자동 데이터 전처리<br/>(Auto Data Prep)"]
+    PREP --> FE["2. 자동 특성 공학<br/>(Auto Feature Engineering)"]
     
     FE --> SEARCH
     
-    subgraph SEARCH ["3. 자동화된 탐색 및 최적화 (Search & Optimize)"]
+    subgraph SEARCH ["3. 자동화된 탐색 및 최적화 (Search & Optimize)"]
         direction LR
         MS["모델 선택<br/>(Model Selection)"] <--> HPO["하이퍼파라미터 최적화<br/>(HPO)"]
         NAS["신경망 구조 탐색<br/>(NAS)"]
         MS -. "딥러닝의 경우" .-> NAS
     end
     
-    SEARCH --> EVAL["4. 모델 평가 및 앙상블<br/>(Evaluation & Ensemble)"]
+    SEARCH --> EVAL["4. 모델 평가 및 앙상블<br/>(Evaluation & Ensemble)"]
     EVAL --> DEPLOY(["최적 모델 생성<br/>(Best Model)"])
 
     style PREP fill:#f9f9f9,stroke:#333

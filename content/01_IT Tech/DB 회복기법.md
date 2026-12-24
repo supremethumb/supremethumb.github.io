@@ -46,7 +46,7 @@ flowchart TB
 
 ```mermaid
 flowchart LR
-    A["1. 분석 (Analysis)<br/>검사점부터 로그 스캔,<br/>Dirty Page·활성 트랜잭션 파악"] --> R["2. REDO<br/>장애 직전 상태를 그대로 재현<br/>(Repeating History)"] --> U["3. UNDO<br/>미완료 트랜잭션을 역순 취소<br/>(CLR 기록)"]
+    A["1. 분석 (Analysis)<br/>검사점부터 로그 스캔,<br/>Dirty Page·활성 트랜잭션 파악"] --> R["2. REDO<br/>장애 직전 상태를 그대로 재현<br/>(Repeating History)"] --> U["3. UNDO<br/>미완료 트랜잭션을 역순 취소<br/>(CLR 기록)"]
 ```
 
 ### 다. 핵심 기술 요소

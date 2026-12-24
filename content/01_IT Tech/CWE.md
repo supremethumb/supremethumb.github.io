@@ -32,19 +32,19 @@ tags:
 flowchart TD
     subgraph Root_Cause ["보안 약점 (Weakness)"]
         direction TB
-        CWE["CWE (Common Weakness Enumeration)<br/>- S/W 결함, 설계 오류, 코딩 실수"]
+        CWE["CWE (Common Weakness Enumeration)<br/>- S/W 결함, 설계 오류, 코딩 실수"]
         SAST["시큐어 코딩 / SAST 검증 도구"]
         CWE -. "사전 검증 기준" .-> SAST
     end
 
     subgraph Instance ["보안 취약점 (Vulnerability)"]
         direction TB
-        CVE["CVE (Common Vulnerabilities & Exposures)<br/>- 특정 제품/버전에서 발견된 취약점 인스턴스"]
+        CVE["CVE (Common Vulnerabilities & Exposures)<br/>- 특정 제품/버전에서 발견된 취약점 인스턴스"]
     end
 
     subgraph Assessment ["위험 평가 (Severity)"]
         direction TB
-        CVSS["CVSS (Common Vulnerability Scoring System)<br/>- 취약점의 파급도 및 심각도 점수화"]
+        CVSS["CVSS (Common Vulnerability Scoring System)<br/>- 취약점의 파급도 및 심각도 점수화"]
     end
 
     Root_Cause == "방치 시 악용 가능한<br/>상태로 발현 (Exploitable)" ===> Instance

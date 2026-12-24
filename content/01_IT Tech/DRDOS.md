@@ -35,14 +35,14 @@ aliases:
 
 ```mermaid
 flowchart LR
-    ATK["공격자 · 봇넷"] ==>|"1. 출발지 = 표적 IP로 위조한 작은 요청"| REF
+    ATK["공격자 · 봇넷"] ==>|"1. 출발지 = 표적 IP로 위조한 작은 요청"| REF
     subgraph REF["반사체 (정상 서버)"]
         direction TB
         D["오픈 리졸버 DNS (UDP 53)"]
         N["NTP (UDP 123)"]
         M["Memcached (UDP 11211)"]
     end
-    REF ==>|"2. 증폭된 응답"| T["표적<br/>대역폭 고갈"]
+    REF ==>|"2. 증폭된 응답"| T["표적<br/>대역폭 고갈"]
 ```
 
 - 봇넷이 표적 IP로 위조한 질의를 반사체에 보내면, 반사체의 큰 응답이 모두 표적으로 전달

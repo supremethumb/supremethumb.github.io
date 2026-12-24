@@ -32,9 +32,9 @@ aliases:
 flowchart TD
     subgraph Debugging_Process ["디버깅 프로세스 4단계"]
         direction LR
-        S1["1. 증상 포착<br/>(Error / Symptom)"] --> S2["2. 격리 및 위치 추적<br/>(Isolation / Localization)"]
-        S2 --> S3["3. 근본 원인 규명<br/>(Root Cause Analysis)"]
-        S3 --> S4["4. 패치 수정 및 재검증<br/>(Fix & Verification)"]
+        S1["1. 증상 포착<br/>(Error / Symptom)"] --> S2["2. 격리 및 위치 추적<br/>(Isolation / Localization)"]
+        S2 --> S3["3. 근본 원인 규명<br/>(Root Cause Analysis)"]
+        S3 --> S4["4. 패치 수정 및 재검증<br/>(Fix & Verification)"]
     end
 
     subgraph Debugging_Tools ["핵심 디버깅 도구 및 기술"]
@@ -72,7 +72,7 @@ flowchart TD
 | **진단 방식** | `print()` 문 삽입 후 재빌드, 로컬 IDE 중단점 의존 | **실행 레코드 역방향 재생(TTD), AI 자동 원인 분석** |
 | **간헐적 버그** | 디버거 부착 시 사라지는 Heisenbug 추적 곤란 | **실행 기록(Trace)을 보존하여 언제든 동일 시점 재현 가능** |
 | **분석 소요 시간** | 개발자의 직관과 수동 로그 대조로 긴 시간 소요 | **AI 모델이 로그와 코드를 대조하여 수정 패치 즉각 제안** |
-| **대상 아키텍처** | 단일 모놀리식 프로세스 응용 프로그램 | **대규모 분산 [[MSA (Micro Service Architecture)|MSA]] 및 [[클라우드 네이티브]] 환경** |
+| **대상 아키텍처** | 단일 모놀리식 프로세스 응용 프로그램 | **대규모 분산 [[MSA (Micro Service Architecture)\|MSA]] 및 [[클라우드 네이티브]] 환경** |
 
 ### 나. 최신 기술 동향 및 발전 방향
 

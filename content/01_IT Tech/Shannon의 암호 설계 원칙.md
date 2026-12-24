@@ -35,12 +35,12 @@ flowchart TD
 
     subgraph Round ["단일 라운드 연산 (Round Function)"]
         direction TB
-        subgraph Confusion_Step ["1. 혼돈 (Confusion)"]
-            Sub["치환 (Substitution / S-Box)<br/>- 비선형 변환으로 키와 암호문의 관계 은닉"]
+        subgraph Confusion_Step ["1. 혼돈 (Confusion)"]
+            Sub["치환 (Substitution / S-Box)<br/>- 비선형 변환으로 키와 암호문의 관계 은닉"]
         end
 
-        subgraph Diffusion_Step ["2. 확산 (Diffusion)"]
-            Perm["순열/전치 (Permutation / P-Box)<br/>- 비트 위치 재배열로 평문 통계적 특성 분산"]
+        subgraph Diffusion_Step ["2. 확산 (Diffusion)"]
+            Perm["순열/전치 (Permutation / P-Box)<br/>- 비트 위치 재배열로 평문 통계적 특성 분산"]
         end
 
         Confusion_Step ==> Diffusion_Step

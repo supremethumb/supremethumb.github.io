@@ -27,10 +27,10 @@ book_page: 384
 ## 연관 개념
 
 - [[위험가중자산, 위험가중치|위험가중자산]]
-- [[보통주자본(Common·Equity·Tier·1)|보통주자본]]
-- [[기타기본자본(Additional·Tier·1)|기타기본자본]]
-- [[기본자본(Tier·1)|기본자본]]
-- [[보완자본(Tier·2)|보완자본]]
+- [[02_Economics/보통주자본(Common Equity Tier 1)|보통주자본]]
+- [[02_Economics/기타기본자본(Additional Tier 1)|기타기본자본]]
+- [[02_Economics/기본자본(Tier 1)|기본자본]]
+- [[02_Economics/보완자본(Tier 2)|보완자본]]
 - [[완충자본]]
 
 ## 출처

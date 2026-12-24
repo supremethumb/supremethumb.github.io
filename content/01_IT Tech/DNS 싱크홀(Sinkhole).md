@@ -16,7 +16,7 @@ tags:
 ### 나. DNS 싱크홀의 등장 배경 및 주요 특징
 | 구분 | 내용 |
 | --- | --- |
-| **등장 배경** | 지능형 지속 위협([[APT(Advanced Persistent Threat) 공격|APT]]) 및 [[랜섬웨어]]의 외부 C&C 통신을 조기 차단하고, 시그니처 탐지를 우회한 감염 자산을 아웃바운드 DNS 트래픽 기반으로 식별 |
+| **등장 배경** | 지능형 지속 위협([[APT(Advanced Persistent Threat) 공격\|APT]]) 및 [[랜섬웨어]]의 외부 C&C 통신을 조기 차단하고, 시그니처 탐지를 우회한 감염 자산을 아웃바운드 DNS 트래픽 기반으로 식별 |
 | **합법적 DNS 조작** | 악성 도메인 요청에 한해 싱크홀 IP를 응답함으로써 악성 행위 명령 수신 및 내부 정보 유출 원천 차단 |
 | **감염 자산 추적** | 싱크홀 서버로 유입되는 접근 요청 로그(출발지 IP, 시각)를 분석하여 조직 내 침해 단말 신속 색출 |
 | **위협 정보 연동** | KISA 등 국가 기관 및 글로벌 위협 인텔리전스([[CTI]])와 실시간 연동하여 악성 도메인 DB 지속 갱신 |
@@ -42,10 +42,10 @@ flowchart LR
         CnC["해커 C&C 서버<br/>(악성 도메인: bad.com)"]
     end
 
-    Client -- "1. 악성 도메인 질의<br/>(bad.com IP 요청)" --> DNS
-    DNS -- "2. DB 매칭 확인<br/>(Sinkhole IP 생성)" --> DNS
-    DNS -- "3. 조작된 IP 응답<br/>(Sinkhole IP 반환)" --> Client
-    Client -- "4. C&C 접속 시도<br/>(Sinkhole로 우회됨)" --> Sink
+    Client -- "1. 악성 도메인 질의<br/>(bad.com IP 요청)" --> DNS
+    DNS -- "2. DB 매칭 확인<br/>(Sinkhole IP 생성)" --> DNS
+    DNS -- "3. 조작된 IP 응답<br/>(Sinkhole IP 반환)" --> Client
+    Client -- "4. C&C 접속 시도<br/>(Sinkhole로 우회됨)" --> Sink
     
     DNS -. "정상 도메인 질의 시<br/>(정상 IP 반환)" .-> ExtDNS
     Sinkhole_Block["Sinkhole 서버에서<br/>악성 통신 차단 및 로그 기록"]

@@ -38,7 +38,7 @@ flowchart TB
     TLD -->|"DS (example.com KSK 해시)"| ZONE["example.com 존<br/>DNSKEY (KSK · ZSK)"]
     ZONE -->|"ZSK로 서명"| RR["RRset + RRSIG"]
     RR --> RES["검증 리졸버"]
-    RES -->|"1. DNSKEY로 RRSIG 검증<br/>2. 상위 DS로 DNSKEY 검증<br/>3. 루트 앵커까지 반복"| OK{"검증 성공"}
+    RES -->|"1. DNSKEY로 RRSIG 검증<br/>2. 상위 DS로 DNSKEY 검증<br/>3. 루트 앵커까지 반복"| OK{"검증 성공"}
 ```
 
 - 각 존은 레코드를 ZSK로 서명하고, 상위 존은 하위 존 KSK의 해시(DS)를 서명해 보관하여 루트까지 이어지는 신뢰 체인 구성

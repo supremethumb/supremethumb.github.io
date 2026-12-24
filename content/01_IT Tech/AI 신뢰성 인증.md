@@ -44,9 +44,9 @@ flowchart TD
         
         subgraph Lifecycle_Verification ["AI 생애주기 기반 검증 (Lifecycle Testing)"]
             direction TB
-            Phase1["1. 요구사항/데이터<br>(편향성/다양성 분석)"]
-            Phase2["2. 모델 학습/최적화<br>(정확도/적대적 검증)"]
-            Phase3["3. 통합 및 운영<br>(레드팀 테스트/모니터링)"]
+            Phase1["1. 요구사항/데이터<br>(편향성/다양성 분석)"]
+            Phase2["2. 모델 학습/최적화<br>(정확도/적대적 검증)"]
+            Phase3["3. 통합 및 운영<br>(레드팀 테스트/모니터링)"]
             
             Phase1 --> Phase2 --> Phase3
         end

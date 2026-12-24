@@ -34,13 +34,13 @@ flowchart TB
     
     subgraph Agentic_Architecture ["에이전틱 AI 코어 (Agent Core)"]
         direction TB
-        LLM["대규모 언어 모델 (LLM)<br/>- 추론 및 인지 엔진"]
+        LLM["대규모 언어 모델 (LLM)<br/>- 추론 및 인지 엔진"]
         
         subgraph Components ["에이전트 모듈"]
             direction LR
-            Memory["메모리 (Memory)<br/>- 단기/장기 기억"]
-            Planning["계획 (Planning)<br/>- 작업 분할 및 반성"]
-            Tools["도구 (Tools)<br/>- API, 검색, 코드 인터프리터"]
+            Memory["메모리 (Memory)<br/>- 단기/장기 기억"]
+            Planning["계획 (Planning)<br/>- 작업 분할 및 반성"]
+            Tools["도구 (Tools)<br/>- API, 검색, 코드 인터프리터"]
         end
         
         LLM <--> Components

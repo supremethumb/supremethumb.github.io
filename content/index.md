@@ -77,7 +77,7 @@ Supreme Note 디지털 가든의 주요 정거장 역할을 하는 핵심 추천
 * **경제 & 자본시장**: [[02_Economics/가치투자|📈 가치투자 철학]] · [[02_Economics/기준금리|🏛️ 기준금리와 통화정책]] · [[02_Economics/인플레이션|🔥 인플레이션 메커니즘]]
 * **경영 & 프로젝트**: [[03_Management/00_03_Management_MOC|📋 PMBOK 7판 12대 원칙 & 8대 성과 영역]] · [[01_IT Tech/IT 거버넌스|🏛️ IT 거버넌스]]
 * **UX & 제품 기획**: [[04_Design/AARRR|🎯 AARRR 그로스 해킹 퍼널]] · [[04_Design/IA|📐 정보구조(IA) 설계]] · [[04_Design/Data Driven UX|📊 데이터 기반 UX]]
-* **소프트웨어 & 아키텍처**: [[01_IT Tech/MSA|🏗️ 마이크로서비스 아키텍처(MSA)]] · [[01_IT Tech/DevOps|♾️ DevOps]] · [[01_IT Tech/Zero Trust|🛡️ Zero Trust]]
+* **소프트웨어 & 아키텍처**: [[01_IT Tech/MSA (Micro Service Architecture)|🏗️ 마이크로서비스 아키텍처(MSA)]] · [[01_IT Tech/DevOps|♾️ DevOps]] · [[01_IT Tech/제로 트러스트 보안모델|🛡️ Zero Trust]]
 
 ---
 

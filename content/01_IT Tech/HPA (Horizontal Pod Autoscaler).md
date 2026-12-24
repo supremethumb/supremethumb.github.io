@@ -45,11 +45,11 @@ flowchart TD
         Pod2(("Pod 2"))
     end
 
-    Pod1 -->|"1. 사용량 수집"| MS
-    Pod2 -->|"1. 사용량 수집"| MS
-    MS -->|"2. 메트릭 조회"| HPA
-    HPA -->|"3. scale 서브리소스 갱신"| API
-    API -->|"4. replicas 반영"| Deploy
+    Pod1 -->|"1. 사용량 수집"| MS
+    Pod2 -->|"1. 사용량 수집"| MS
+    MS -->|"2. 메트릭 조회"| HPA
+    HPA -->|"3. scale 서브리소스 갱신"| API
+    API -->|"4. replicas 반영"| Deploy
     Deploy -.->|"Pod 추가·삭제"| Pod2
 ```
 
@@ -99,4 +99,4 @@ flowchart TD
   - [[Auto Scale Up Auto Scale Out]]
   - [[컨테이너|컨테이너 (Container)]]
   - [[클라우드 네이티브]]
-  - [[처리량]]
+  - [[01_IT Tech/처리량|처리량]]

@@ -20,7 +20,7 @@ aliases:
 | --- | --- |
 | 행위(Behavior) 중심 | 정적 침해지표(IoC: IP, Hash 등)를 넘어 공격자의 실제 의도와 행동 패턴(TTPs) 기반 심층 탐지 |
 | 표준 공통 언어 | 레드팀(공격 훈련)과 블루팀(방어) 간 표준화된 공격 기술 용어 및 커뮤니케이션 프레임워크 제공 |
-| 능동적 방어 검증 | 조직의 보안 커버리지(Coverage) 정량 평가, [[SIEM]]/[[SOAR (Security Orchestration, Automation and Response)|SOAR]] 룰셋 최적화 및 Threat Hunting 표준 활용 |
+| 능동적 방어 검증 | 조직의 보안 커버리지(Coverage) 정량 평가, [[SIEM]]/[[SOAR (Security Orchestration, Automation and Response)\|SOAR]] 룰셋 최적화 및 Threat Hunting 표준 활용 |
 
 ---
 

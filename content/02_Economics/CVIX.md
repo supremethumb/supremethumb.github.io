@@ -20,7 +20,7 @@ CVIX(Currency Volatility Index, 외환시장 변동성 지수)는 향후 30일 �
 
 ## 연관 개념
 
-- [[VIX]]
+- [[02_Economics/VIX Index|VIX Index]]
 - [[MOVE]]
 - [[옵션]]
 

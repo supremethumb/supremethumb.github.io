@@ -32,12 +32,12 @@ tags:
 flowchart TB
     subgraph ToT["Tree of Thoughts Inference Pipeline"]
         direction TB
-        P["입력 문제 (Problem)"] --> G1["1. 생각 생성기 (Thought Generator)<br/>(다중 후보 생각 분기 생성)"]
-        G1 --> E1["2. 상태 평가기 (State Evaluator)<br/>(각 노드의 타당성 채점 및 필터링)"]
-        E1 --> S["3. 탐색 알고리즘 (Search Algorithm)<br/>(BFS / DFS / MCTS)"]
+        P["입력 문제 (Problem)"] --> G1["1. 생각 생성기 (Thought Generator)<br/>(다중 후보 생각 분기 생성)"]
+        G1 --> E1["2. 상태 평가기 (State Evaluator)<br/>(각 노드의 타당성 채점 및 필터링)"]
+        E1 --> S["3. 탐색 알고리즘 (Search Algorithm)<br/>(BFS / DFS / MCTS)"]
         
         S -->|정상 경로| D["다음 단계 진행"]
-        S -->|막힘 / 오류 발생| BT["4. 백트래킹 (Backtracking)<br/>(이전 유효 상태로 복귀)"]
+        S -->|막힘 / 오류 발생| BT["4. 백트래킹 (Backtracking)<br/>(이전 유효 상태로 복귀)"]
         BT --> G1
         
         D -->|목표 도출| OUT["최종 최적 해결안 (Final Solution)"]

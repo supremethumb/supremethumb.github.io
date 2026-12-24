@@ -33,9 +33,9 @@ aliases:
 
 ```mermaid
 flowchart LR
-    C["장애 발생"] --> A["1. 분석<br/>마지막 체크포인트부터 로그 스캔<br/>트랜잭션 테이블·Dirty Page Table 재구성"]
-    A --> R["2. REDO<br/>RedoLSN부터 정방향 재실행<br/>(Repeating History)"]
-    R --> U["3. UNDO<br/>미완료(Loser) 트랜잭션 역방향 취소<br/>CLR 기록"]
+    C["장애 발생"] --> A["1. 분석<br/>마지막 체크포인트부터 로그 스캔<br/>트랜잭션 테이블·Dirty Page Table 재구성"]
+    A --> R["2. REDO<br/>RedoLSN부터 정방향 재실행<br/>(Repeating History)"]
+    R --> U["3. UNDO<br/>미완료(Loser) 트랜잭션 역방향 취소<br/>CLR 기록"]
 ```
 
 - 분석 단계에서 REDO 시작점과 취소 대상 트랜잭션을 정하고, REDO로 장애 직전 상태를 만든 뒤 UNDO로 원자성을 회복

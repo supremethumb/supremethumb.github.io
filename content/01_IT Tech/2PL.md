@@ -39,10 +39,8 @@ aliases:
       <polygon points="0 0, 8 3, 0 6" fill="#6B7280" />
     </marker>
   </defs>
-
   <!-- 전체 배경 (다크모드 대응을 위한 명시적 밝은 배경) -->
   <rect width="700" height="420" fill="#FFFFFF" rx="10" stroke="#E5E7EB" stroke-width="1.5"/>
-
   <!-- ==========================================
        [1] 영역 배경 (확장 단계 / 수축 단계)
        ========================================== -->
@@ -50,7 +48,6 @@ aliases:
   <polygon points="140,360 350,120 350,360" fill="#EFF6FF" />
   <!-- 수축 단계 (노란/주황색 영역) -->
   <polygon points="350,120 560,360 350,360" fill="#FFFBEB" />
-
   <!-- ==========================================
        [2] 안내선 및 그래프 선
        ========================================== -->
@@ -58,12 +55,10 @@ aliases:
   <line x1="80" y1="120" x2="350" y2="120" stroke="#9CA3AF" stroke-width="1.5" stroke-dasharray="4 4" />
   <!-- Lock Point 수직 안내선 (점선) -->
   <line x1="350" y1="120" x2="350" y2="360" stroke="#9CA3AF" stroke-width="1.5" stroke-dasharray="4 4" />
-
   <!-- 확장 단계 그래프 선 (두꺼운 파란선) -->
   <line x1="140" y1="360" x2="350" y2="120" stroke="#3B82F6" stroke-width="3" stroke-linecap="round" />
   <!-- 수축 단계 그래프 선 (두꺼운 주황선) -->
   <line x1="350" y1="120" x2="560" y2="360" stroke="#F59E0B" stroke-width="3" stroke-linecap="round" />
-
   <!-- ==========================================
        [3] X축 / Y축
        ========================================== -->
@@ -71,7 +66,6 @@ aliases:
   <line x1="80" y1="360" x2="650" y2="360" stroke="#6B7280" stroke-width="2" marker-end="url(#axis-arrow)" />
   <!-- Y축 (Number of Locks) -->
   <line x1="80" y1="360" x2="80" y2="60" stroke="#6B7280" stroke-width="2" marker-end="url(#axis-arrow)" />
-
   <!-- ==========================================
        [4] 텍스트 및 라벨
        ========================================== -->
@@ -79,33 +73,26 @@ aliases:
   <text x="80" y="40" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="bold" fill="#374151" text-anchor="middle">Number of Locks</text>
   <!-- X축 라벨 -->
   <text x="650" y="390" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="bold" fill="#374151" text-anchor="end">Time</text>
-  
   <!-- Y축 'Max' 라벨 -->
   <text x="70" y="125" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="bold" fill="#4B5563" text-anchor="end">Max</text>
-
   <!-- X축 하단 구간 라벨 -->
   <text x="140" y="385" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="bold" fill="#4B5563" text-anchor="middle">Start</text>
   <text x="560" y="385" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="bold" fill="#4B5563" text-anchor="middle">End</text>
   <text x="350" y="390" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#6B7280" text-anchor="middle">(연산 수행)</text>
-
   <!-- 확장 단계 라벨 -->
   <text x="245" y="260" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="bold" fill="#1E40AF" text-anchor="middle">[확장 단계]</text>
   <text x="245" y="280" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="500" fill="#2563EB" text-anchor="middle">(Lock Only)</text>
-
   <!-- 수축 단계 라벨 -->
   <text x="455" y="260" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="bold" fill="#92400E" text-anchor="middle">[수축 단계]</text>
   <text x="455" y="280" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="500" fill="#D97706" text-anchor="middle">(Unlock Only)</text>
-
   <!-- ==========================================
        [5] Lock Point 마커 및 강조 라벨
        ========================================== -->
   <!-- Lock Point 빨간색 점 -->
   <circle cx="350" cy="120" r="5" fill="#EF4444" />
-  
   <!-- Lock Point 라벨 박스 -->
   <rect x="230" y="70" width="240" height="30" rx="15" fill="#FEF2F2" stroke="#F87171" stroke-width="1.5" />
   <text x="350" y="90" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="bold" fill="#991B1B" text-anchor="middle">Lock Point: 모든 Lock 획득 시점</text>
-
 </svg>
 
 - 시간에 따른 보유 Lock 수가 Lock Point에서 정점을 찍는 삼각형 형태

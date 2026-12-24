@@ -33,10 +33,10 @@ tags:
 flowchart TB
     subgraph TestLifecycle["소프트웨어 테스트 생애주기 프로세스"]
         direction LR
-        P1["1. 정적 테스트<br/>(코드 리뷰 / 정적 분석)"] --> P2["2. 단위 테스트<br/>(Unit Test / Mock)"]
-        P2 --> P3["3. 통합 테스트<br/>(API / Contract Test)"]
-        P3 --> P4["4. 시스템/인수 테스트<br/>(E2E 자동화 / UAT)"]
-        P4 --> P5["5. 운영 및 피드백<br/>(Shift-Right / Observability)"]
+        P1["1. 정적 테스트<br/>(코드 리뷰 / 정적 분석)"] --> P2["2. 단위 테스트<br/>(Unit Test / Mock)"]
+        P2 --> P3["3. 통합 테스트<br/>(API / Contract Test)"]
+        P3 --> P4["4. 시스템/인수 테스트<br/>(E2E 자동화 / UAT)"]
+        P4 --> P5["5. 운영 및 피드백<br/>(Shift-Right / Observability)"]
     end
 
     REQ["요구사항 / 소스코드"] --> P1

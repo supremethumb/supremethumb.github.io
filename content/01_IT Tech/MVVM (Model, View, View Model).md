@@ -39,12 +39,12 @@ flowchart TB
         M["Model<br/>(Repository, Entity, Data Source)"]
     end
 
-    User -- "1. UI 상호작용 (이벤트 발생)" --> V
-    V -- "2. Command / 메서드 호출" --> VM
-    VM -- "3. 데이터 조회 및 가공 요청" --> M
-    M -- "4. 결과 도메인 데이터 반환" --> VM
-    VM -- "5. 상태(State) 값 갱신" --> V
-    V -. "6. Data Binding (자동 렌더링)" .- V
+    User -- "1. UI 상호작용 (이벤트 발생)" --> V
+    V -- "2. Command / 메서드 호출" --> VM
+    VM -- "3. 데이터 조회 및 가공 요청" --> M
+    M -- "4. 결과 도메인 데이터 반환" --> VM
+    VM -- "5. 상태(State) 값 갱신" --> V
+    V -. "6. Data Binding (자동 렌더링)" .- V
 ```
 
 사용자 입력 이벤트가 발생하면 View는 ViewModel의 메서드를 호출하고, ViewModel은 Model을 통해 데이터를 가공한 후 관찰 가능한 상태(State)를 갱신하며, View는 데이터 바인딩을 통해 변경된 상태를 자동으로 화면에 반영한다.
@@ -68,7 +68,7 @@ flowchart TB
 
 ### 가. MVP vs MVVM 비교
 
-| 비교 항목 | [[MVP]] (Model-View-Presenter) | MVVM (Model-View-ViewModel) |
+| 비교 항목 | [[01_IT Tech/MVP\|MVP]] (Model-View-Presenter) | MVVM (Model-View-ViewModel) |
 | --- | --- | --- |
 | **중재자 역할** | **Presenter** (View의 1:1 대리자) | **ViewModel** (View 상태 모델) |
 | **View와의 결합** | 1:1 강결합 (View 인터페이스 직접 참조/제어) | **느슨한 결합** (View를 직접 참조하지 않고 상태만 노출) |
@@ -90,6 +90,6 @@ flowchart TB
 - **핵심 연관 토픽**:
   - [[MVC 패턴 (Model-View-Controller Pattern)]]
   - [[MVI (Model-View-Intent) 패턴]]
-  - [[MVP]]
+  - [[01_IT Tech/MVP|MVP]]
   - [[디자인 패턴]]
   - [[프레임워크]]

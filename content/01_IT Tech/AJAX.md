@@ -36,10 +36,10 @@ flowchart LR
         JS["JavaScript 엔진"]
         Engine["AJAX 엔진<br/>(XHR / Fetch API)"]
         
-        UI -- "1. 사용자 이벤트 발생" --> JS
-        JS -- "4. DOM 조작 (화면 일부 갱신)" --> UI
-        JS -- "2. 비동기 데이터 요청" --> Engine
-        Engine -- "3. Callback / Promise 반환" --> JS
+        UI -- "1. 사용자 이벤트 발생" --> JS
+        JS -- "4. DOM 조작 (화면 일부 갱신)" --> UI
+        JS -- "2. 비동기 데이터 요청" --> Engine
+        Engine -- "3. Callback / Promise 반환" --> JS
     end
 
     subgraph Server["웹 / WAS 서버 (Server)"]

@@ -40,8 +40,8 @@ flowchart TD
         
         subgraph Heads ["RPN 예측 헤드 (1x1 Conv)"]
             direction LR
-            Cls["분류층 (cls layer)<br/>- 객체 여부 확률 (Objectness)"]
-            Reg["회귀층 (reg layer)<br/>- 바운딩 박스 좌표 미세 조정"]
+            Cls["분류층 (cls layer)<br/>- 객체 여부 확률 (Objectness)"]
+            Reg["회귀층 (reg layer)<br/>- 바운딩 박스 좌표 미세 조정"]
         end
         
         Slide --> Anchors
@@ -50,7 +50,7 @@ flowchart TD
 
     FeatMap --> Slide
     
-    Cls & Reg --> NMS["NMS (비최대 억제)<br/>- 중복 박스 제거"]
+    Cls & Reg --> NMS["NMS (비최대 억제)<br/>- 중복 박스 제거"]
     NMS --> Proposals["최종 후보 영역<br/>(Region Proposals)"]
     
     Proposals --> RoI["RoI Pooling"]
@@ -70,7 +70,7 @@ flowchart TD
 | 분류 | 요소기술(키워드) | 세부 설명 |
 | --- | --- | --- |
 | **참조 틀** | 앵커 박스 (Anchor Box) | 이미지의 각 픽셀 위치마다 씌워보는 사전 정의된 다양한 크기(Scale)와 비율(Aspect Ratio)의 바운딩 박스 (보통 3가지 스케일 x 3가지 비율 = 9개 사용) |
-| **예측 1** | 객체성 점수 (Objectness Score) | 해당 앵커 박스 내부에 특정 [[클래스]](개, 고양이 등)가 아닌, **'어떤 객체든 존재하는가(Object)' 아니면 '배경(Background)인가'**를 판단하는 이진 분류 확률 (cls layer) |
+| **예측 1** | 객체성 점수 (Objectness Score) | 해당 앵커 박스 내부에 특정 [[클래스]](개, 고양이 등)가 아닌, <strong>'어떤 객체든 존재하는가(Object)' 아니면 '배경(Background)인가'</strong>를 판단하는 이진 분류 확률 (cls layer) |
 | **예측 2** | 바운딩 박스 회귀 (Bbox Regression) | 앵커 박스의 중심 좌표(x, y)와 너비/높이(w, h)를 정답(Ground Truth) 상자에 최대한 밀착되도록 미세하게 보정하는 위치 조정 오프셋 연산 (reg layer) |
 | **후처리** | NMS (Non-Maximum Suppression) | 동일한 객체를 가리키는 여러 개의 겹치는(IoU가 높은) 후보 박스들 중, 가장 객체성 점수가 높은 하나의 박스만 남기고 나머지는 제거하는 비최대 억제 [[알고리즘]] |
 

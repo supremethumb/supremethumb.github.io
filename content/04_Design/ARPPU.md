@@ -11,7 +11,8 @@ ARPPU(Average Revenue Per Paying User, 결제자 인당 평균 매출)는 *돈�
 
 ```text
 ARPPU = 총 매출 / 결제 사용자 수
-```text
+```
+
 예: 한 달 매출 1,000 만 원, 결제자 1,000 명이면 ARPPU 는 10,000 원.
 
 ## ARPU 와 ARPPU 비교
@@ -36,7 +37,7 @@ ARPPU 는 매출이 큰 일부 고객(아웃라이어)에 의해 쉽게 왜곡�
 
 ## 관련 노트
 
-- [[04_Marketing_Business/CAC|CAC]] — 공유 키워드: `가치`, `계산식`
-- [[04_Marketing_Business/ROAS|ROAS]] — 공유 키워드: `계산식`, `매출`
-- [[04_Marketing_Business/마진|마진]] — 공유 키워드: `KPI`, `매출`
+- [[04_Design/CAC|CAC]] — 공유 키워드: `가치`, `계산식`
+- [[04_Design/ROAS|ROAS]] — 공유 키워드: `계산식`, `매출`
+- [[04_Design/마진|마진]] — 공유 키워드: `KPI`, `매출`
 

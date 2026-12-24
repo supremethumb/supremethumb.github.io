@@ -23,7 +23,7 @@ aliases:
 | --- | --- |
 | 필요성 | 프로그램 I/O·인터럽트 I/O는 워드마다 CPU가 개입해 대용량 전송 시 부담 큼 |
 | CPU 부하 감소 | CPU는 전송 시작 설정과 완료 인터럽트 처리만 담당 |
-| 병렬성 | CPU 연산과 I/O 전송을 동시에 진행해 [[처리량]] 향상 |
+| 병렬성 | CPU 연산과 I/O 전송을 동시에 진행해 [[01_IT Tech/처리량\|처리량]] 향상 |
 | 버스 공유 | DMAC가 버스 마스터가 되므로 CPU와 버스 사용 경쟁 발생 |
 
 ---
@@ -38,12 +38,12 @@ sequenceDiagram
     participant DMAC
     participant IO as I/O 장치
     participant MEM as 주기억장치
-    CPU->>DMAC: 1. 초기화 (메모리 주소, 워드 수, 방향)
-    IO->>DMAC: 2. DMA 요청 (DREQ)
-    DMAC->>CPU: 3. 버스 요청 (BR / HOLD)
-    CPU->>DMAC: 4. 버스 허가 (BG / HLDA)
-    DMAC->>MEM: 5. 데이터 블록 직접 전송
-    DMAC->>CPU: 6. 완료 인터럽트
+    CPU->>DMAC: 1. 초기화 (메모리 주소, 워드 수, 방향)
+    IO->>DMAC: 2. DMA 요청 (DREQ)
+    DMAC->>CPU: 3. 버스 요청 (BR / HOLD)
+    CPU->>DMAC: 4. 버스 허가 (BG / HLDA)
+    DMAC->>MEM: 5. 데이터 블록 직접 전송
+    DMAC->>CPU: 6. 완료 인터럽트
 ```
 
 - 워드 카운터가 0이 되면 DMAC가 버스를 반납하고 인터럽트로 완료를 알림

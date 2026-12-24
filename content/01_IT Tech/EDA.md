@@ -36,7 +36,7 @@ flowchart LR
     end
 
     subgraph Broker["이벤트 브로커 (Event Broker)"]
-        EB["이벤트 스트림 버스<br/>(Apache Kafka, RabbitMQ)<br/>- 토픽 라우팅 & 버퍼링<br/>- 메시지 영속화 & 재현"]
+        EB["이벤트 스트림 버스<br/>(Apache Kafka, RabbitMQ)<br/>- 토픽 라우팅 & 버퍼링<br/>- 메시지 영속화 & 재현"]
     end
 
     subgraph Consumer["이벤트 소비자 (Event Consumers)"]
@@ -76,7 +76,7 @@ flowchart LR
 | --- | --- | --- |
 | **통신 방식** | **동기식(Synchronous)** 점대점(P2P) 직접 호출 | **비동기식(Asynchronous)** 발행-구독(Pub/Sub) |
 | **결합도** | 서비스 간 IP, 포트, API 규격 종속 (강결합) | 브로커를 매개로 논리적·시간적 분리 (**느슨한 결합**) |
-| **장애 전파** | 피호출 서비스 장애 시 호출 서비스로 연쇄 전파 | 브로커 큐잉으로 **장애가 격리(Fault Isolation)**됨 |
+| **장애 전파** | 피호출 서비스 장애 시 호출 서비스로 연쇄 전파 | 브로커 큐잉으로 **장애가 격리**(Fault Isolation)됨 |
 | **트래픽 급증** | 순간 트래픽 폭주 시 서버 다운 및 병목 발생 | 브로커가 버퍼링하여 소비자가 가용 용량만큼 처리 |
 | **데이터 정합성** | 2PC 등 강한 일관성(ACID) 구현에 유리 | **결과적 일관성(Eventual Consistency)** 모델 수용 |
 

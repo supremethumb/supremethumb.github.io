@@ -85,7 +85,7 @@ classDiagram
 | **결합도** | **낮음** (인터페이스를 통해 주체와 관찰자가 상호 인지) | **완전 분리** (Publisher와 Subscriber가 서로의 존재를 모름) |
 | **통신 매개체** | 객체 간 **직접 메서드 호출** (Direct Call) | 중간에 **이벤트 브로커 / 메시지 큐** 존재 (Kafka, RabbitMQ) |
 | **동기성** | 대부분 단일 프로세스 내 **동기식(Synchronous)** 처리 | 주로 분산 네트워크 환경의 **비동기식(Asynchronous)** 처리 |
-| **적용 범위** | 단일 애플리케이션 내 GUI 이벤트, MVC 아키텍처 | 분산 시스템, [[MSA (Micro Service Architecture)|MSA]], 대규모 이벤트 스트리밍 |
+| **적용 범위** | 단일 애플리케이션 내 GUI 이벤트, MVC 아키텍처 | 분산 시스템, [[MSA (Micro Service Architecture)\|MSA]], 대규모 이벤트 스트리밍 |
 
 ### 나. 최신 기술 동향 및 발전 방향
 

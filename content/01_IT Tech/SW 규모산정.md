@@ -39,9 +39,9 @@ flowchart TD
 
     subgraph SizingProcess["SW Sizing & Estimation Pipeline (규모 산정 파이프라인)"]
         direction TB
-        FP_Measure["1. 기능점수(FP) 측정<br/>- 데이터 기능 (ILF / EIF)<br/>- 트랜잭션 기능 (EI / EO / EQ)"]
-        Complexity["2. 복잡도 및 보정계수 적용<br/>- 기술적 복잡도 보정 (TCC)<br/>- 환경 특성 보정 (ECF)"]
-        Effort["3. 공수 및 비용 산정<br/>- 보정 기능점수 × 원가 단가<br/>- Man-Month(MM) 산출"]
+        FP_Measure["1. 기능점수(FP) 측정<br/>- 데이터 기능 (ILF / EIF)<br/>- 트랜잭션 기능 (EI / EO / EQ)"]
+        Complexity["2. 복잡도 및 보정계수 적용<br/>- 기술적 복잡도 보정 (TCC)<br/>- 환경 특성 보정 (ECF)"]
+        Effort["3. 공수 및 비용 산정<br/>- 보정 기능점수 × 원가 단가<br/>- Man-Month(MM) 산출"]
         
         FP_Measure --> Complexity
         Complexity --> Effort

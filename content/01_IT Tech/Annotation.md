@@ -20,7 +20,7 @@ aliases:
 | --- | --- |
 | **개념** | `@` 기호를 접두사로 사용하여 클래스, 메서드, 필드 등에 부가적인 제어 정보를 부여하고, 리플렉션이나 컴파일러 도구를 통해 해석되는 메타데이터 체계 |
 | **등장 배경** | 기존 [[XML]] 기반의 방대하고 파편화된 외부 설정 파일 관리의 복잡성 극복, 설정 정보와 비즈니스 로직의 응집도 향상 요구 |
-| **핵심 특징** | 보일러플레이트 코드 감소, 의존성 주입(DI) 및 관점 지향 프로그래밍([[AOP (Aspect Oriented Programming)|AOP]])의 기반 제공, 컴파일 타임 검증 지원 |
+| **핵심 특징** | 보일러플레이트 코드 감소, 의존성 주입(DI) 및 관점 지향 프로그래밍([[AOP (Aspect Oriented Programming)\|AOP]])의 기반 제공, 컴파일 타임 검증 지원 |
 
 ---
 
@@ -34,7 +34,7 @@ flowchart TB
         direction TB
         Source["소스 코드 (*.java)"]
         Annotation["@CustomAnnotation 선언"]
-        APT["APT (Annotation Processing Tool)<br/>- 코드 생성 및 문법 검사"]
+        APT["APT (Annotation Processing Tool)<br/>- 코드 생성 및 문법 검사"]
         Compiler["컴파일러 (javac)"]
         
         Source & Annotation --> APT --> Compiler
@@ -68,7 +68,7 @@ flowchart TB
 | **유지 정책** | Retention Policy | 어노테이션의 생명주기를 규정 (SOURCE: 컴파일 시 제거, CLASS: 바이트코드 유지, RUNTIME: JVM 실행 중 참조) |
 | **적용 대상** | Target | 어노테이션을 부착할 수 있는 문법적 위치 지정 (TYPE, METHOD, FIELD, PARAMETER 등) |
 | **런타임 해석** | Reflection API | JVM 런타임에 클래스의 메타데이터 및 어노테이션 정보를 동적으로 조회하여 인스턴스를 제어하는 기법 |
-| **부가기능 주입** | [[AOP (Aspect Oriented Programming)|AOP]] 포인트컷 | 특정 어노테이션을 포인트컷 기준으로 지정하여 트랜잭션, 로깅 등 횡단 관심사 로직을 대상 메서드에 위빙 |
+| **부가기능 주입** | [[AOP (Aspect Oriented Programming)\|AOP]] 포인트컷 | 특정 어노테이션을 포인트컷 기준으로 지정하여 트랜잭션, 로깅 등 횡단 관심사 로직을 대상 메서드에 위빙 |
 | **객체 관리** | 의존성 주입 (DI) | `@Autowired`, `@Inject` 등을 통해 IoC 컨테이너가 런타임에 객체 생명주기와 의존성을 동적 결합 |
 | **컴파일 도구** | APT (Annotation Processor) | 컴파일 타임에 어노테이션을 스캔하여 소스 코드를 자동 생성하는 전처리기 (Lombok, MapStruct 등) |
 

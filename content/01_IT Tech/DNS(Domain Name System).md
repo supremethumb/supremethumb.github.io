@@ -40,15 +40,15 @@ sequenceDiagram
     participant R as 루트 서버
     participant T as TLD 서버 (.com)
     participant A as 권한 서버 (example.com)
-    C->>L: 1. www.example.com? (재귀 질의)
-    L->>R: 2. 반복 질의
-    R-->>L: 3. .com 서버 위임 (NS)
-    L->>T: 4. 반복 질의
-    T-->>L: 5. example.com 서버 위임 (NS)
-    L->>A: 6. 반복 질의
-    A-->>L: 7. A 레코드 응답
-    Note over L: 8. TTL 동안 캐싱
-    L-->>C: 9. IP 주소 응답
+    C->>L: 1. www.example.com? (재귀 질의)
+    L->>R: 2. 반복 질의
+    R-->>L: 3. .com 서버 위임 (NS)
+    L->>T: 4. 반복 질의
+    T-->>L: 5. example.com 서버 위임 (NS)
+    L->>A: 6. 반복 질의
+    A-->>L: 7. A 레코드 응답
+    Note over L: 8. TTL 동안 캐싱
+    L-->>C: 9. IP 주소 응답
 ```
 
 - 클라이언트는 리졸버에 재귀 질의를 하고, 리졸버는 캐시에 없으면 루트부터 권한 서버까지 반복 질의로 찾음

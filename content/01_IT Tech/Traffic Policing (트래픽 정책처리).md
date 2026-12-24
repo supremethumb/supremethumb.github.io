@@ -31,14 +31,14 @@ aliases:
 ```mermaid
 flowchart TB
     subgraph Bucket["Token Bucket Engine"]
-        TB["토큰 버킷 (Token Bucket)<br/>- 일정 속도(CIR)로 토큰 누적<br/>- 최대 크기(CBS) 제한"]
+        TB["토큰 버킷 (Token Bucket)<br/>- 일정 속도(CIR)로 토큰 누적<br/>- 최대 크기(CBS) 제한"]
     end
 
     subgraph Process["Traffic Processing Flow"]
         direction LR
         IN["입력 트래픽<br/>(Incoming Packets)"] --> CHK{"토큰 잔여량<br/>충분 여부?"}
         CHK -->|"충분 (Conform)"| PASS["정상 전송<br/>(토큰 차감 후 통과)"]
-        CHK -->|"부족 (Exceed)"| ACT["위반 조치<br/>- 패킷 즉시 폐기(Drop)<br/>- 또는 우선순위 강등(Mark-Down)"]
+        CHK -->|"부족 (Exceed)"| ACT["위반 조치<br/>- 패킷 즉시 폐기(Drop)<br/>- 또는 우선순위 강등(Mark-Down)"]
     end
 
     IN --> CHK
@@ -55,7 +55,7 @@ flowchart TB
 | **대역폭 기준** | CIR (Committed Information Rate) | 고객 및 서비스와 약정한 보장 전송 속도로, 토큰이 버킷에 지속 충전되는 기준 속도 |
 | **버스트 수용** | CBS (Committed Burst Size) | 토큰 버킷의 최대 저장 용량으로, 순간적으로 유입되는 단기 버스트 트래픽의 수용 한계치 |
 | **피크 대역폭** | PIR / PBS | Peak Information Rate 및 Peak Burst Size로, 이중 토큰 버킷(trTCM)에서 최대 허용 한계 규정 |
-| **위반 조치** | 드롭 (Drop) / 마킹 (Mark-Down) | 규격을 초과한 트래픽을 즉시 버리거나, IP 헤더 내 [[DiffServ (Differentiated Services)|DiffServ]] DSCP 값을 낮춰 후속 처리 |
+| **위반 조치** | 드롭 (Drop) / 마킹 (Mark-Down) | 규격을 초과한 트래픽을 즉시 버리거나, IP 헤더 내 [[DiffServ (Differentiated Services)\|DiffServ]] DSCP 값을 낮춰 후속 처리 |
 | **다색 마커** | srTCM / trTCM | 단일/이중 속도 토큰 버킷을 통해 트래픽을 Green(적합), Yellow(초과), Red(위반) 3색으로 분류 |
 | **품질 연계** | [[QoS]] 아키텍처 | 전체 네트워크 QoS 프레임워크 내에서 트래픽 분류기(Classifier) 및 측정기(Meter)와 연계 동작 |
 

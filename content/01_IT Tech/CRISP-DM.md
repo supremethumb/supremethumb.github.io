@@ -31,12 +31,12 @@ tags:
 flowchart TD
     subgraph CRISP_DM_Lifecycle ["CRISP-DM 6단계 생명주기 (반복적 프로세스)"]
         direction TB
-        BU["1. 비즈니스 이해<br/>(Business Understanding)"]
-        DU["2. 데이터 이해<br/>(Data Understanding)"]
-        DP["3. 데이터 준비<br/>(Data Preparation)"]
-        MOD["4. 모델링<br/>(Modeling)"]
-        EVAL["5. 평가<br/>(Evaluation)"]
-        DEP["6. 전개<br/>(Deployment)"]
+        BU["1. 비즈니스 이해<br/>(Business Understanding)"]
+        DU["2. 데이터 이해<br/>(Data Understanding)"]
+        DP["3. 데이터 준비<br/>(Data Preparation)"]
+        MOD["4. 모델링<br/>(Modeling)"]
+        EVAL["5. 평가<br/>(Evaluation)"]
+        DEP["6. 전개<br/>(Deployment)"]
 
         BU <==>|피드백/반복| DU
         DU --> DP

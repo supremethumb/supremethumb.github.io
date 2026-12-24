@@ -30,6 +30,6 @@ description: "회사의 주요 경영정보를 통합관리하는 실시간 기�
 ## 관련 노트
 
 - [[CRM|CRM]] — 공유 키워드: `CRM`, `실제`
-- [[SCM|SCM]] — 공유 키워드: `SCM`, `실제`
+- [[01_IT Tech/SCM (Supply Chain Management)|SCM]] — 공유 키워드: `SCM`, `실제`
 - [[RPN|RPN]] — 공유 키워드: `빠른`, `실제`
 

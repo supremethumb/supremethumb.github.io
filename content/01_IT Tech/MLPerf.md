@@ -63,7 +63,7 @@ flowchart TB
 
 ```
 
-* MLPerf는 벤치마크 스위트(학습/추론), 디비전(Closed/Open)으로 체계화되어 있으며, 결과는 훈련 시간(Time to Train)이나 [[처리량]](Throughput) 등의 정량적 지표로 도출됨
+* MLPerf는 벤치마크 스위트(학습/추론), 디비전(Closed/Open)으로 체계화되어 있으며, 결과는 훈련 시간(Time to Train)이나 [[01_IT Tech/처리량|처리량]](Throughput) 등의 정량적 지표로 도출됨
 * 최신 버전에서는 실제 산업 트렌드를 반영하여 RAG 파이프라인 및 [[MOE(Mixture of Experts)|MoE]](Mixture-of-Expert) 모델의 평가 비중이 대폭 확대됨
 
 ### 나. MLPerf의 핵심 기술 및 구성 요소

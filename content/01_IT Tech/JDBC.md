@@ -44,9 +44,9 @@ flowchart TB
         STMT["Statement / PreparedStatement"]
         RS["ResultSet"]
         
-        DM -->|"1. 연결 수립"| CONN
-        CONN -->|"2. 쿼리 생성"| STMT
-        STMT -->|"3. 결과 반환"| RS
+        DM -->|"1. 연결 수립"| CONN
+        CONN -->|"2. 쿼리 생성"| STMT
+        STMT -->|"3. 결과 반환"| RS
     end
 
     subgraph Driver_Layer ["JDBC 드라이버 계층 (Type 4)"]

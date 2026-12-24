@@ -71,7 +71,7 @@ flowchart TD
 | **데이터 인프라** | Vector DB ([[벡터 데이터베이스]]) | 비정형 텍스트를 고차원 임베딩 벡터로 변환 및 저장하여, 코사인 [[유사도]] 기반의 초고속 의미 검색 지원 (예: Pinecone, Milvus) |
 | **인터페이스 관리** | Prompt Management | 다양한 프롬프트 템플릿의 버전 관리, A/B 테스트 및 실험(Tracing) 이력을 관리하는 [[프레임워크]] (예: LangChain, PromptFlow) |
 | **추론 최적화** | 양자화 (Quantization) | FP16/FP32 형태의 모델 가중치를 INT8/INT4 수준으로 압축하여 메모리 사용량을 줄이고 추론 속도를 극대화 |
-| **추론 최적화** | PagedAttention (vLLM) | OS의 [[가상 메모리]] 페이징 기법을 차용하여 KV 캐시(Key-Value Cache)의 메모리 단편화를 제거, [[처리량]](Throughput) 향상 |
+| **추론 최적화** | PagedAttention (vLLM) | OS의 [[가상 메모리]] 페이징 기법을 차용하여 KV 캐시(Key-Value Cache)의 메모리 단편화를 제거, [[01_IT Tech/처리량\|처리량]](Throughput) 향상 |
 | **모델 평가** | LLM Evaluation Metrics | 정답이 없는 생성형 텍스트 품질을 평가하기 위한 지표 (BLEU, ROUGE, LLM-as-a-Judge 기법 적용) |
 | **운영 모니터링** | Cost & GPU Monitoring | 토큰(Token) 단위의 API 사용 비용 산정, GPU 가동률 및 메모리 병목 현상 실시간 추적 |
 

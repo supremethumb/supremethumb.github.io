@@ -27,45 +27,35 @@ tags:
       <polygon points="0 0, 8 3, 0 6" fill="#4B5563" />
     </marker>
   </defs>
-  
   <!-- 배경 카드 -->
   <rect width="620" height="310" fill="#F9FAFB" rx="8" stroke="#E5E7EB" stroke-width="1"/>
-  
   <!-- 왼쪽 영역: 전통적 SW 사업 -->
   <rect x="40" y="30" width="220" height="40" rx="6" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
   <text x="150" y="55" font-family="system-ui, sans-serif" font-size="14" font-weight="bold" fill="#1E40AF" text-anchor="middle">전통적 SW 사업</text>
-  
   <rect x="60" y="100" width="180" height="170" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
   <text x="150" y="160" font-family="system-ui, sans-serif" font-size="16" font-weight="bold" fill="#1E3A8A" text-anchor="middle">기능 구현 중심</text>
   <text x="150" y="185" font-family="system-ui, sans-serif" font-size="12" fill="#3B82F6" text-anchor="middle">명확한 입출력 기반</text>
   <rect x="80" y="210" width="140" height="30" rx="15" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1"/>
   <text x="150" y="230" font-family="system-ui, sans-serif" font-size="12" font-weight="bold" fill="#1D4ED8" text-anchor="middle">기능점수(FP) 방식</text>
-
   <!-- 화살표 -->
   <line x1="280" y1="160" x2="335" y2="160" stroke="#4B5563" stroke-width="2" marker-end="url(#arrow)"/>
   <text x="310" y="145" font-family="system-ui, sans-serif" font-size="12" font-weight="bold" fill="#4B5563" text-anchor="middle">패러다임 변화</text>
-
   <!-- 오른쪽 영역: AI 시스템 구축 사업 -->
   <rect x="360" y="30" width="220" height="40" rx="6" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.5"/>
   <text x="470" y="55" font-family="system-ui, sans-serif" font-size="14" font-weight="bold" fill="#92400E" text-anchor="middle">AI 시스템 구축 사업</text>
-  
   <!-- AI 4대 요소 스택 -->
   <rect x="380" y="90" width="180" height="35" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
   <text x="430" y="112" font-family="system-ui, sans-serif" font-size="12" font-weight="bold" fill="#1E3A8A">1. 응용 SW 구현</text>
   <text x="535" y="112" font-family="system-ui, sans-serif" font-size="10" fill="#2563EB">(FP)</text>
-
   <rect x="380" y="140" width="180" height="35" rx="4" fill="#FEE2E2" stroke="#EF4444" stroke-width="1.2"/>
   <text x="420" y="162" font-family="system-ui, sans-serif" font-size="12" font-weight="bold" fill="#991B1B">2. 모델 개발/학습</text>
   <text x="530" y="162" font-family="system-ui, sans-serif" font-size="10" fill="#EF4444">(M/M)</text>
-
   <rect x="380" y="190" width="180" height="35" rx="4" fill="#FEE2E2" stroke="#EF4444" stroke-width="1.2"/>
   <text x="430" y="212" font-family="system-ui, sans-serif" font-size="12" font-weight="bold" fill="#991B1B">3. 데이터 구축</text>
   <text x="515" y="212" font-family="system-ui, sans-serif" font-size="10" fill="#EF4444">(단가, M/M)</text>
-
   <rect x="380" y="240" width="180" height="35" rx="4" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
   <text x="430" y="262" font-family="system-ui, sans-serif" font-size="12" font-weight="bold" fill="#4B5563">4. 인프라 구축</text>
   <text x="515" y="262" font-family="system-ui, sans-serif" font-size="10" fill="#4B5563">(실비, M/M)</text>
-
   <!-- 불확실성 브라켓 -->
   <path d="M 570 140 L 580 140 L 580 225 L 570 225" fill="none" stroke="#DC2626" stroke-width="1.5"/>
   <text x="590" y="180" font-family="system-ui, sans-serif" font-size="11" font-weight="bold" fill="#DC2626" transform="rotate(90, 590, 180)" text-anchor="middle">고도의 불확실성</text>

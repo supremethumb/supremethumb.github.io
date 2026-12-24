@@ -36,15 +36,15 @@ flowchart TB
         
         subgraph Plus1["+1 View (End-User / Validation)"]
         direction LR
-            SCEN["시나리오 / 유즈케이스 뷰<br/>(Scenarios / Use Cases)<br/>- 아키텍처 검증 및 통합"]
+            SCEN["시나리오 / 유즈케이스 뷰<br/>(Scenarios / Use Cases)<br/>- 아키텍처 검증 및 통합"]
         end
 
         subgraph FourViews["4 Core Views (Concurrent Architecture Perspectives)"]
             direction TB
-            LOG["1. 논리 뷰 (Logical View)<br/>- 기능 요구사항<br/>- 클래스 / 객체 다이어그램"]
-            PRO["2. 프로세스 뷰 (Process View)<br/>- 동시성 및 비기능 제어<br/>- 시퀀스 / 활동 다이어그램"]
-            DEV["3. 개발 뷰 (Development View)<br/>- 프로그램 관리 및 모듈<br/>- 컴포넌트 / 패키지 다이어그램"]
-            PHY["4. 물리 뷰 (Physical View)<br/>- 하드웨어 토폴로지<br/>- 배치 다이어그램"]
+            LOG["1. 논리 뷰 (Logical View)<br/>- 기능 요구사항<br/>- 클래스 / 객체 다이어그램"]
+            PRO["2. 프로세스 뷰 (Process View)<br/>- 동시성 및 비기능 제어<br/>- 시퀀스 / 활동 다이어그램"]
+            DEV["3. 개발 뷰 (Development View)<br/>- 프로그램 관리 및 모듈<br/>- 컴포넌트 / 패키지 다이어그램"]
+            PHY["4. 물리 뷰 (Physical View)<br/>- 하드웨어 토폴로지<br/>- 배치 다이어그램"]
         end
     end
 

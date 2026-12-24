@@ -47,7 +47,7 @@ flowchart LR
         
         Mul1((x))
         Mul2((x))
-        Add1((+))
+        Add1(("#43;"))
         Tanh1["tanh"]
         Mul3((x))
         

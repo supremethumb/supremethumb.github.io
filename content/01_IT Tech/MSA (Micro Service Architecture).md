@@ -67,7 +67,7 @@ flowchart TB
 | | CQRS / Event Sourcing | 읽기·쓰기 모델 분리, 상태 변경을 이벤트로 저장 |
 | 통신 | [[서비스 매쉬\|Service Mesh]] | 사이드카 프록시로 mTLS·트래픽 제어를 로직과 분리 |
 | | Service Discovery | 동적으로 바뀌는 IP·Port 자동 등록·탐색 |
-| 회복성 | [[서킷브레이커\|Circuit Breaker]] | 장애 서비스 호출 차단으로 연쇄 장애 방지 |
+| 회복성 | [[01_IT Tech/서킷브레이커\|Circuit Breaker]] | 장애 서비스 호출 차단으로 연쇄 장애 방지 |
 | 운영 | Container / [[쿠버네티스\|Kubernetes]] | 독립 패키징, [[무중단 배포]], 자동 확장 |
 | 관측성 | 분산 추적 | Trace ID로 서비스 간 요청 흐름·병목 추적 (OpenTelemetry, Jaeger) |
 

@@ -38,11 +38,11 @@ aliases:
 sequenceDiagram
     participant C as 클라이언트
     participant S as 서버 (LISTEN)
-    C->>S: 1. SYN (seq=x)
+    C->>S: 1. SYN (seq=x)
     Note over C: SYN_SENT
-    S-->>C: 2. SYN+ACK (seq=y, ack=x+1)
+    S-->>C: 2. SYN+ACK (seq=y, ack=x+1)
     Note over S: SYN_RCVD
-    C->>S: 3. ACK (ack=y+1)
+    C->>S: 3. ACK (ack=y+1)
     Note over C,S: ESTABLISHED
     C->>S: 데이터 (윈도우 범위 내 연속 전송)
     S-->>C: ACK (rwnd 광고)

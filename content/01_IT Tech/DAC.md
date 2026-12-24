@@ -35,10 +35,10 @@ aliases:
 
 ```mermaid
 flowchart LR
-    OW(("소유자 A")) ==>|"1. 권한 부여 (Grant)"| ACL["ACL<br/>A: rwx · B: rw · dev: r"]
-    SB(("사용자 B")) -->|"2. 접근 요청"| RM{"참조 모니터"}
-    RM -->|"3. ID · 권한 확인"| ACL
-    RM ==>|"4. 허용"| OBJ[("객체 file.txt")]
+    OW(("소유자 A")) ==>|"1. 권한 부여 (Grant)"| ACL["ACL<br/>A: rwx · B: rw · dev: r"]
+    SB(("사용자 B")) -->|"2. 접근 요청"| RM{"참조 모니터"}
+    RM -->|"3. ID · 권한 확인"| ACL
+    RM ==>|"4. 허용"| OBJ[("객체 file.txt")]
 ```
 
 - 소유자가 ACL을 직접 수정해 권한을 주고, 참조 모니터는 요청마다 주체 ID와 ACL을 대조

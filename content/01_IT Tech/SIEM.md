@@ -29,7 +29,7 @@ tags:
 
 ```mermaid
 flowchart TD
-    subgraph Data_Sources ["1. 데이터 소스 (Data Sources)"]
+    subgraph Data_Sources ["1. 데이터 소스 (Data Sources)"]
         direction LR
         Net["네트워크 장비<br/>(방화벽, IPS)"]
         Sys["서버/OS/클라우드<br/>(Windows, AWS)"]
@@ -37,7 +37,7 @@ flowchart TD
         EP["엔드포인트 보안<br/>(EDR, 백신)"]
     end
 
-    subgraph SIEM_Core ["2. SIEM 코어 엔진 (SIEM Platform)"]
+    subgraph SIEM_Core ["2. SIEM 코어 엔진 (SIEM Platform)"]
         direction TB
         Collect["수집 및 정규화<br/>(Collection & Normalization)"]
         Store[("빅데이터 저장소<br/>(Data Lake / Elastic Search)")]
@@ -48,7 +48,7 @@ flowchart TD
         Store <--> Correlate
     end
 
-    subgraph SOC_Operations ["3. 보안 관제 운영 (SOC)"]
+    subgraph SOC_Operations ["3. 보안 관제 운영 (SOC)"]
         direction TB
         Dash["대시보드 및 리포팅<br/>(가시성 확보)"]
         Alert["실시간 경고 알람<br/>(티켓 생성)"]

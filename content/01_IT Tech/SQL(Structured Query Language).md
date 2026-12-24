@@ -40,9 +40,9 @@ flowchart LR
     
     subgraph Engine ["RDBMS 쿼리 엔진"]
         direction TB
-        Parser["1. Parser<br/>(구문/의미 분석 · 파스 트리 생성)"]
-        Optimizer["2. Optimizer (CBO)<br/>(통계 기반 최적 실행 계획 도출)"]
-        Executor["3. Execution Engine<br/>(물리 연산자 실행)"]
+        Parser["1. Parser<br/>(구문/의미 분석 · 파스 트리 생성)"]
+        Optimizer["2. Optimizer (CBO)<br/>(통계 기반 최적 실행 계획 도출)"]
+        Executor["3. Execution Engine<br/>(물리 연산자 실행)"]
         
         Parser --> Optimizer --> Executor
     end

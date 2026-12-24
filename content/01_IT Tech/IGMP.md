@@ -38,17 +38,17 @@ sequenceDiagram
     participant H2 as Host B
     participant SW as L2 스위치 (Snooping)
     participant R as 멀티캐스트 라우터
-    R->>SW: 1. General Query (224.0.0.1)
+    R->>SW: 1. General Query (224.0.0.1)
     SW->>H1: Query 전달
     SW->>H2: Query 전달
-    H1->>SW: 2. Report (그룹 G 가입)
-    Note over SW: 3. Snooping: 그룹 G ↔ 포트 매핑
+    H1->>SW: 2. Report (그룹 G 가입)
+    Note over SW: 3. Snooping: 그룹 G ↔ 포트 매핑
     SW->>R: Report 전달
-    R->>SW: 4. 그룹 G 트래픽
+    R->>SW: 4. 그룹 G 트래픽
     SW->>H1: 가입 포트로만 전달
-    H1->>SW: 5. Leave (224.0.0.2)
+    H1->>SW: 5. Leave (224.0.0.2)
     SW->>R: Leave 전달
-    R->>SW: 6. Group-Specific Query
+    R->>SW: 6. Group-Specific Query
     Note over R: 응답 없으면 그룹 G 전달 중단
 ```
 

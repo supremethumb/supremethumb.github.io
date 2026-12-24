@@ -44,7 +44,7 @@ flowchart TD
     end
     subgraph EH["확장 헤더 체인 (선택)"]
         direction LR
-        E1["Routing (43)"] -. "Next Header" .-> E2["ESP (50)"] -. "Next Header" .-> P["TCP (6) · UDP (17)"]
+        E1["Routing (43)"] -. "Next Header" .-> E2["ESP (50)"] -. "Next Header" .-> P["TCP (6) · UDP (17)"]
     end
     R4 == "Next Header" ==> E1
 ```

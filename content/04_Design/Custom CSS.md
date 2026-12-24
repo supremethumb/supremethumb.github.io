@@ -5,10 +5,9 @@ tags: ["UX", "디자인", "기획"]
 description: "@import url('https://cdn"
 ---
 
-- 
-- Template
-    - ```css
+## Template
 
+```css
 /* Global */
 @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css');
 body {
@@ -115,10 +114,7 @@ document-sidebar {
 .document-sidebar__buttons {
 }
 
-```text
-- 
--
-
+```
 ## 관련 노트
 
 - [[UI|UI]] — 공유 키워드: `UI`, `UX`, `기획`

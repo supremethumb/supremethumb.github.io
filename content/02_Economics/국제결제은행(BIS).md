@@ -21,5 +21,11 @@ BIS(BIS; Bank for International Settlements)는 1930년 헤이그협정을 모�
 
 ---
 
+## 연관 개념
+
+- [[중앙은행]]
+- [[한국은행]]
+- [[02_Economics/00_02_Economics_MOC|📈 경제 & 금융 마스터 MOC]]
+
 ## 출처
 - 한국은행 『경제금융용어 800선』 (도서 44페이지)

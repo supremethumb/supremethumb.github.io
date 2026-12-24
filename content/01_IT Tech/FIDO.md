@@ -90,7 +90,7 @@ sequenceDiagram
 
 | 비교 항목 | [[FIDO 1.0 (Fast IDentity Online 1.0)\|FIDO 1.0]] (UAF / U2F) | FIDO2 |
 | --- | --- | --- |
-| **주요 목적** | 모바일 앱 중심의 패스워드 대체(UAF) 및 2차 인증(U2F) | **웹 브라우저 및 PC [[OS(운영체제)\|운영체제]]**로의 인증 환경 확장 |
+| **주요 목적** | 모바일 앱 중심의 패스워드 대체(UAF) 및 2차 인증(U2F) | <strong>웹 브라우저 및 PC [[OS(운영체제)\|운영체제]]</strong>로의 인증 환경 확장 |
 | **핵심 프로토콜** | UAF (비밀번호 없음), U2F (비밀번호 + 보안키) | **WebAuthn** (웹 API) + **CTAP** (외부 기기 연동) |
 | **지원 환경** | 모바일 네이티브 앱 중심 | 모바일 웹, PC 데스크톱 웹, 주요 OS (Windows, macOS) |
 | **표준화 주체** | FIDO Alliance 단독 | FIDO Alliance + **W3C (World Wide Web Consortium)** |

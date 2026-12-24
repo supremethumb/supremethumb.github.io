@@ -34,8 +34,8 @@ flowchart TD
 
     subgraph Agent ["에이전트 (Agent)"]
         direction TB
-        Action["1. 행동 선택 (Action A_t)<br/>- ε-greedy 정책 활용"]
-        Update["3. Q-값 갱신 (Q-learning Update)<br/>- 벨만 최적 방정식 적용"]
+        Action["1. 행동 선택 (Action A_t)<br/>- ε-greedy 정책 활용"]
+        Update["3. Q-값 갱신 (Q-learning Update)<br/>- 벨만 최적 방정식 적용"]
     end
 
     subgraph Q_Table ["Q-테이블 (Q-Table)"]
@@ -78,7 +78,7 @@ flowchart TD
 | **정책 유형** | **오프 폴리시 (Off-Policy)** | 온 폴리시 (On-Policy) | 오프 폴리시 (Off-Policy) |
 | **갱신 기준** | 다음 상태에서의 **최대 Q값 ($\max Q$)** 이용 | 다음 상태에서 실제 취할 **행동의 Q값 ($Q(s', a')$)** 이용 | 신경망(Neural Network) 기반 비선형 Q함수 근사 |
 | **대상 공간** | 이산적(Discrete) 상태-행동 공간 (테이블 형태) | 이산적 상태-행동 공간 | **고차원 연속적 상태 공간 (아타리 게임 등)** |
-| **안정성** | 수렴성 보장되나 상태가 커지면 메모리 한계 | 정책 내 탐험 요소가 반영되어 안전한 경로 학습 | **경험 재현(Experience Replay)**과 타겟 네트워크로 안정성 확보 |
+| **안정성** | 수렴성 보장되나 상태가 커지면 메모리 한계 | 정책 내 탐험 요소가 반영되어 안전한 경로 학습 | **경험 재현**(Experience Replay)과 타겟 네트워크로 안정성 확보 |
 
 ### 나. 한계 극복 및 최신 발전 동향
 

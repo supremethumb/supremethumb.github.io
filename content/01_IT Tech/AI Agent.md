@@ -19,7 +19,7 @@ tags:
 | 구분 | 주요 내용 |
 | --- | --- |
 | 자율 계획 (Planning) | ReAct(추론+행동), Reflection(자기성찰) 메커니즘을 통해 복잡한 작업을 세부 하위 단계로 자율 분해 및 실행 |
-| 동적 도구 활용 (Tools) | Function Calling 및 [[MCP|MCP(Model Context Protocol)]] 표준 규약을 통해 API, 데이터베이스, 웹 도구 능동 호출 |
+| 동적 도구 활용 (Tools) | Function Calling 및 [[MCP\|MCP(Model Context Protocol)]] 표준 규약을 통해 API, 데이터베이스, 웹 도구 능동 호출 |
 | 맥락 유지 (Memory) | 대화 컨텍스트 윈도우(단기 기억)와 벡터 DB 기반 지식 임베딩(장기 기억)을 결합하여 일관된 맥락 유지 |
 | 다중 협업 (Multi-Agent) | 리서치, 코딩, 검증 등 전문화된 복수 에이전트 간의 역할 분담과 상호 통신을 통한 집단 지성 달성 |
 
@@ -35,9 +35,9 @@ flowchart TB
     
     subgraph Agent["AI Agent (Agentic AI)"]
         direction TB
-        LLM["추론 엔진 (Foundation Model)<br/>- 의사결정 및 인지"]
-        Plan["Planning (계획)<br/>- Task 분할<br/>- ReAct, Reflection"]
-        Mem["Memory (기억)<br/>- 단기(Context Window)<br/>- 장기(Vector DB)"]
+        LLM["추론 엔진 (Foundation Model)<br/>- 의사결정 및 인지"]
+        Plan["Planning (계획)<br/>- Task 분할<br/>- ReAct, Reflection"]
+        Mem["Memory (기억)<br/>- 단기(Context Window)<br/>- 장기(Vector DB)"]
         
         LLM <--> Plan
         LLM <--> Mem

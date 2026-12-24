@@ -32,10 +32,10 @@ tags:
 flowchart LR
     subgraph DevSecOps_Pipeline ["DevSecOps 통합 파이프라인 및 Shift-Left 보안"]
         direction LR
-        Code["1. Code / SCM<br/>- SCA (오픈소스 검사)"] --> Build["2. Build / CI<br/>- SAST (정적 코드 분석)<br/>- IaC 보안 검사"]
-        Build --> Test["3. Test / Staging<br/>- DAST (동적 웹 취약점)<br/>- 컨테이너 이미지 스캔"]
-        Test --> Deploy["4. Deploy / CD<br/>- 정책형 보안 (Policy as Code)<br/>- 자동 보안 게이트"]
-        Deploy --> Monitor["5. Monitor / Runtime<br/>- 런타임 보안 (SIEM / EDR)<br/>- 실시간 위협 탐지"]
+        Code["1. Code / SCM<br/>- SCA (오픈소스 검사)"] --> Build["2. Build / CI<br/>- SAST (정적 코드 분석)<br/>- IaC 보안 검사"]
+        Build --> Test["3. Test / Staging<br/>- DAST (동적 웹 취약점)<br/>- 컨테이너 이미지 스캔"]
+        Test --> Deploy["4. Deploy / CD<br/>- 정책형 보안 (Policy as Code)<br/>- 자동 보안 게이트"]
+        Deploy --> Monitor["5. Monitor / Runtime<br/>- 런타임 보안 (SIEM / EDR)<br/>- 실시간 위협 탐지"]
         Monitor -.-> Code
     end
 

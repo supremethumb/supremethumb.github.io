@@ -35,13 +35,13 @@ aliases:
 
 ```mermaid
 flowchart LR
-    subgraph Ingress ["1. 진입 계층 (Ingress)"]
+    subgraph Ingress ["1. 진입 계층 (Ingress)"]
         direction TB
         In["입력 패킷<br/>(Voice · Video · Data)"] --> Class["Classification<br/>(L3/L4/L7 패킷 식별)"]
         Class --> Mark["Marking<br/>(CoS / DSCP 태깅)"]
     end
 
-    subgraph Queuing ["2. 큐잉 및 스케줄링"]
+    subgraph Queuing ["2. 큐잉 및 스케줄링"]
         direction TB
         Q["큐 관리 엔진"]
         PQ["우선순위 큐 (PQ)<br/>실시간 트래픽 즉시 전송"]
@@ -49,7 +49,7 @@ flowchart LR
         Q --> PQ & WFQ
     end
 
-    subgraph Congestion ["3. 트래픽 제어 및 혼잡 관리"]
+    subgraph Congestion ["3. 트래픽 제어 및 혼잡 관리"]
         direction TB
         Shape["Shaping / Policing<br/>(속도 제한 및 버스트 제어)"]
         Drop["WRED<br/>(임계치 기반 선제적 폐기)"]

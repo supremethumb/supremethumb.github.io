@@ -13,7 +13,7 @@ aliases:
 ## I. 엔터프라이즈 맞춤형 AI 및 온디바이스 AI 실현, sLLM의 개요
 
 ### 가. sLLM의 정의
-- 수십억~수백억 개(통상 1B~20B) 규모의 매개변수를 가지며, 거대 언어 모델([[초거대 언어 모델|LLM]]) 대비 학습·추론 비용을 최소화하면서도 특정 도메인 작업에 최적화된 소형 언어 모델이다.
+- 수십억\~수백억 개(통상 1B\~20B) 규모의 매개변수를 가지며, 거대 언어 모델([[초거대 언어 모델|LLM]]) 대비 학습·추론 비용을 최소화하면서도 특정 도메인 작업에 최적화된 소형 언어 모델이다.
 
 ### 나. sLLM의 등장 배경 및 주요 특징
 
@@ -34,18 +34,18 @@ aliases:
 
 ```mermaid
 flowchart LR
-    subgraph "1. Model Compression (모델 경량화)"
+    subgraph "1. Model Compression (모델 경량화)"
         direction TB
         T_LLM["Teacher LLM<br/>(100B+ Parameters)"] -->|Knowledge Distillation| S_LLM["Student sLLM<br/>(Base Model)"]
         Weights["Model Weights<br/>(FP32/FP16)"] -->|Quantization| S_LLM
     end
 
-    subgraph "2. Domain Adaptation (미세 조정)"
+    subgraph "2. Domain Adaptation (미세 조정)"
         direction TB
         Data["Enterprise Data<br/>(Private Data)"] -->|PEFT / LoRA| S_LLM
     end
 
-    subgraph "3. Deployment & Inference (추론 및 배포)"
+    subgraph "3. Deployment & Inference (추론 및 배포)"
         direction TB
         S_LLM -->|API 연동| RAG["RAG System<br/>(환각 최소화)"]
         S_LLM -->|On-Device| Edge["Mobile / PC / IoT<br/>(NPU 가속)"]
@@ -67,7 +67,7 @@ flowchart LR
 | **모델 경량화** | Pruning (가지치기) | 모델의 성능에 미치는 영향이 적은 가중치(파라미터)나 뉴런의 연결을 제거하여 모델 크기 압축 |
 | **미세 조정** | PEFT | Parameter-Efficient [[Fine-Tuning]], 전체 가중치를 동결하고 극히 일부의 파라미터만 업데이트하여 학습 자원 최소화 |
 | **미세 조정** | LoRA / QLoRA | [[LoRA(Low-rank adaptation)\|Low-Rank Adaptation]], 가중치 행렬을 저랭크(Low-Rank) 행렬로 분해하여 학습 파라미터 수를 획기적으로 축소 |
-| **추론 최적화** | vLLM (PagedAttention) | OS의 [[가상 메모리]] 페이징 기법을 차용하여 KV [[캐시 메모리]] 파편화를 방지하고 추론 [[처리량]](Throughput) 극대화 |
+| **추론 최적화** | vLLM (PagedAttention) | OS의 [[가상 메모리]] 페이징 기법을 차용하여 KV [[캐시 메모리]] 파편화를 방지하고 추론 [[01_IT Tech/처리량\|처리량]](Throughput) 극대화 |
 | **데이터 보강** | RAG (검색 증강 생성) | sLLM의 부족한 지식을 보완하기 위해 외부 벡터 DB에서 관련 문서를 검색·프롬프트에 주입하여 환각(Hallucination) 억제 |
 | **하드웨어 가속** | NPU / 신경망 처리 장치 | 스마트폰, PC 등 엣지 디바이스 내부에 탑재되어 저전력으로 sLLM의 행렬 곱 연산을 고속 처리 |
 
@@ -79,7 +79,7 @@ flowchart LR
 
 | 비교 항목 | 범용 LLM (Large Language Model) | 특화 sLLM (Smaller Large Language Model) |
 | --- | --- | --- |
-| **파라미터 규모** | 1,000억 개(100B) 이상 | 통상 10억 ~ 200억 개 (1B ~ 20B) 수준 |
+| **파라미터 규모** | 1,000억 개(100B) 이상 | 통상 10억 \~ 200억 개 (1B \~ 20B) 수준 |
 | **구축 및 운영 비용** | 대규모 GPU 클러스터 필요 (천문학적 비용) | 단일 GPU 또는 디바이스 처리 (비용 매우 낮음) |
 | **데이터 보안/프라이버시** | 퍼블릭 클라우드 의존 (보안 취약점 존재) | 온프레미스 / 온디바이스 구축 (완벽한 보안) |
 | **응답 지연성 (Latency)** | 클라우드 네트워크 왕복 지연 발생 | 로컬 처리로 초저지연 (Real-time) 응답 보장 |

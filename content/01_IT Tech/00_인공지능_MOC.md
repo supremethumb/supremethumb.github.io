@@ -16,11 +16,11 @@ tags:
 
 ```mermaid
 flowchart TD
-    A["1. 수학/통계 & 데이터 전처리"] --> B["2. 머신러닝 알고리즘"]
-    B --> C["3. 딥러닝 핵심 아키텍처"]
-    C --> D["4. 거대언어모델 (LLM) & 생성형 AI"]
-    C --> E["5. 컴퓨터 비전 & 음성/자연어"]
-    D & E --> F["6. XAI & AI 신뢰성/윤리/거버넌스"]
+    A["1. 수학/통계 & 데이터 전처리"] --> B["2. 머신러닝 알고리즘"]
+    B --> C["3. 딥러닝 핵심 아키텍처"]
+    C --> D["4. 거대언어모델 (LLM) & 생성형 AI"]
+    C --> E["5. 컴퓨터 비전 & 음성/자연어"]
+    D & E --> F["6. XAI & AI 신뢰성/윤리/거버넌스"]
 ```
 
 ---
@@ -83,7 +83,7 @@ flowchart TD
 - [[할루시네이션|할루시네이션(Hallucination)]]
 - [[합성 데이터|합성 데이터(Synthetic Data)]]
 - [[확률분포|확률분포]]
-- [[회귀분석|회귀분석(Regression Analysis)]]
+- [[01_IT Tech/회귀분석|회귀분석(Regression Analysis)]]
 - [[AI 시스템 테스트|AI 시스템 테스트]]
 - [[AIC(Akaike information Criterion) & BIC(Bayesian information Criterion)|AIC(Akaike information Criterion) & BIC(Bayesian information Criterion)]]
 - [[ANOVA(Analysis of variance)|ANOVA(Analysis of variance)]]

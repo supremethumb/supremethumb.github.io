@@ -29,19 +29,19 @@ tags:
 
 ```mermaid
 flowchart TD
-    subgraph "1. Business Value (AX 목표)"
+    subgraph "1. Business Value (AX 목표)"
         BM[비즈니스 모델 혁신] --- CX[초개인화 고객경험] --- OP[지능형 오토메이션]
     end
     
-    subgraph "2. AI Application Layer"
+    subgraph "2. AI Application Layer"
         AGENT[AI Agent / 자율 에이전트] --- COPILOT[Copilot / 업무 보조]
     end
     
-    subgraph "3. AI Model & Platform Layer"
+    subgraph "3. AI Model & Platform Layer"
         LLM[Foundation Model / sLLM] <--> RAG[RAG / Prompt Engineering]
     end
     
-    subgraph "4. Data & Infra Layer"
+    subgraph "4. Data & Infra Layer"
         DB[(Vector DB / Data Fabric)] --- HW[GPU / NPU / AI Cloud]
     end
     
@@ -94,7 +94,7 @@ flowchart TD
 | **핵심 기술 엔진** | 클라우드(Cloud), 빅데이터(Big Data), IoT | **생성형 AI(Generative AI), 초거대 언어모델(LLM)** |
 | **데이터 활용** | 정형 데이터 중심의 통계 및 대시보드 시각화 | **비정형 데이터** 중심의 의미론적 분석 및 콘텐츠 생성 |
 | **자동화 수준** | **Rule-based** (RPA 등 사전 정의된 규칙 기반) | **Context-driven** (자연어 맥락 이해 및 자율적 판단) |
-| **조직 내 역할** | IT 부서 중심의 인프라 및 시스템 혁신 주도 | **현업 중심(Citizen Developer)**의 프로세스 및 서비스 혁신 |
+| **조직 내 역할** | IT 부서 중심의 인프라 및 시스템 혁신 주도 | **현업 중심**(Citizen Developer)의 프로세스 및 서비스 혁신 |
 
 ### 나. AX의 최신 트렌드 및 향후 전망
 

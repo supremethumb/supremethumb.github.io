@@ -44,11 +44,11 @@ flowchart TB
     end
 
     Input --> Brain
-    Brain -- "1. 고수준 작업 단계 분할<br/>(Step-by-step Planning)" --> Body
-    Body -- "2. 실행 가능한 명령어 생성<br/>(Action Primitives)" --> Robot
+    Brain -- "1. 고수준 작업 단계 분할<br/>(Step-by-step Planning)" --> Body
+    Body -- "2. 실행 가능한 명령어 생성<br/>(Action Primitives)" --> Robot
     Robot --> State
-    State -- "3. Closed-loop Feedback<br/>(실행 오류 및 상태 전달)" --> Brain
-    Brain -. "4. 실시간 재계획<br/>(Replanning)" .-> Body
+    State -- "3. Closed-loop Feedback<br/>(실행 오류 및 상태 전달)" --> Brain
+    Brain -. "4. 실시간 재계획<br/>(Replanning)" .-> Body
 
 ```
 

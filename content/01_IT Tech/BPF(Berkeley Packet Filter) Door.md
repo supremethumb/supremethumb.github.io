@@ -46,14 +46,14 @@ flowchart TB
         end
     end
 
-    Attacker -- "1. Magic Packet 발송<br/>(ICMP/TCP/UDP)" --> NIC
+    Attacker -- "1. Magic Packet 발송<br/>(ICMP/TCP/UDP)" --> NIC
     NIC --> BPF
     NIC --> FW
-    BPF -- "2. 특정 바이트 조건부 캡처" --> Malware
+    BPF -- "2. 특정 바이트 조건부 캡처" --> Malware
     FW -. "비인가 트래픽 차단" .-> FW
-    Malware -- "3. Payload 추출" --> Auth
-    Auth -- "4. 인증 성공" --> Shell
-    Shell -- "5. 제어 세션 연결" --> Attacker
+    Malware -- "3. Payload 추출" --> Auth
+    Auth -- "4. 인증 성공" --> Shell
+    Shell -- "5. 제어 세션 연결" --> Attacker
 
 ```
 

@@ -42,12 +42,12 @@ flowchart TD
     Chain["Blockchain<br/>(Ethereum 등)"]
     Buyer["구매자"]
 
-    Creator -->|"1. 원본·메타데이터 업로드"| IPFS
-    IPFS -->|"2. CID 반환"| Creator
-    Creator -->|"3. 발행 요청"| DApp
-    DApp -->|"4. mint(tokenURI)"| SC
-    SC -->|"5. 소유자 기록"| Chain
-    Buyer -->|"6. 구매 · transfer"| SC
+    Creator -->|"1. 원본·메타데이터 업로드"| IPFS
+    IPFS -->|"2. CID 반환"| Creator
+    Creator -->|"3. 발행 요청"| DApp
+    DApp -->|"4. mint(tokenURI)"| SC
+    SC -->|"5. 소유자 기록"| Chain
+    Buyer -->|"6. 구매 · transfer"| SC
 ```
 
 - 대용량 원본은 오프체인(IPFS 등)에 두고, 온체인에는 Token ID·소유자·tokenURI만 기록하여 수수료(Gas) 절감

@@ -33,11 +33,11 @@ flowchart TB
     subgraph CMMI_Maturity["CMMI 성숙도 레벨 (Maturity Levels) 진화 경로"]
         direction TB
         
-        L5["Level 5: Optimizing (최적화)<br/>- 지속적 프로세스 혁신 및 개선<br/>- 결함 예방 (Defect Prevention)"]
-        L4["Level 4: Quantitatively Managed (정량적 관리)<br/>- 통계적 공정 관리 (SPC)<br/>- 정량적 품질 목표 통제"]
-        L3["Level 3: Defined (정의됨)<br/>- 조직 표준 프로세스(OSP) 확립<br/>- 프로젝트별 테일러링(Tailoring) 규정"]
-        L2["Level 2: Managed (관리됨)<br/>- 프로젝트 단위 프로세스 관리<br/>- 요구사항, 형상, 품질 관리 통제"]
-        L1["Level 1: Initial (초기)<br/>- 체계 부재, 영웅적 개인 역량 의존<br/>- 임기응변식 프로세스"]
+        L5["Level 5: Optimizing (최적화)<br/>- 지속적 프로세스 혁신 및 개선<br/>- 결함 예방 (Defect Prevention)"]
+        L4["Level 4: Quantitatively Managed (정량적 관리)<br/>- 통계적 공정 관리 (SPC)<br/>- 정량적 품질 목표 통제"]
+        L3["Level 3: Defined (정의됨)<br/>- 조직 표준 프로세스(OSP) 확립<br/>- 프로젝트별 테일러링(Tailoring) 규정"]
+        L2["Level 2: Managed (관리됨)<br/>- 프로젝트 단위 프로세스 관리<br/>- 요구사항, 형상, 품질 관리 통제"]
+        L1["Level 1: Initial (초기)<br/>- 체계 부재, 영웅적 개인 역량 의존<br/>- 임기응변식 프로세스"]
         
         L1 -->|"프로젝트 통제"| L2
         L2 -->|"조직 표준화"| L3

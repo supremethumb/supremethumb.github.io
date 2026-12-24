@@ -35,9 +35,9 @@ flowchart TB
 
     subgraph WAAP["WAAP 플랫폼 (Cloud Edge / Reverse Proxy)"]
         direction TB
-        DDOS["1. DDoS 방어<br/>(네트워크/L7 볼류메트릭 차단)"] --> BOT["2. 봇 관리 (Bot Mitigation)<br/>(자동화 악성 스크래핑/봇 필터링)"]
-        BOT --> WAF["3. 차세대 WAF<br/>(SQLi, XSS 등 OWASP Top 10 차단)"]
-        WAF --> API["4. API 보안 및 스키마 검증<br/>(REST/GraphQL 인증 및 인가 검증)"]
+        DDOS["1. DDoS 방어<br/>(네트워크/L7 볼류메트릭 차단)"] --> BOT["2. 봇 관리 (Bot Mitigation)<br/>(자동화 악성 스크래핑/봇 필터링)"]
+        BOT --> WAF["3. 차세대 WAF<br/>(SQLi, XSS 등 OWASP Top 10 차단)"]
+        WAF --> API["4. API 보안 및 스키마 검증<br/>(REST/GraphQL 인증 및 인가 검증)"]
     end
 
     subgraph Origin["백엔드 서버 / MSA 인프라"]

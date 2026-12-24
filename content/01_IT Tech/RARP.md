@@ -37,9 +37,9 @@ flowchart LR
     C["Diskless 단말<br/>(MAC AA:BB:CC:DD:EE:FF)"]
     S["RARP 서버"]
     DB[("MAC ↔ IP 매핑 표")]
-    C -- "1. RARP Request (브로드캐스트)<br/>내 MAC의 IP는?" --> S
-    S -- "2. 조회" --> DB
-    S -- "3. RARP Reply (유니캐스트)<br/>IP 전달" --> C
+    C -- "1. RARP Request (브로드캐스트)<br/>내 MAC의 IP는?" --> S
+    S -- "2. 조회" --> DB
+    S -- "3. RARP Reply (유니캐스트)<br/>IP 전달" --> C
 ```
 
 - 부팅 시 단말이 자신의 MAC을 담아 브로드캐스트하면, 서버가 매핑 표를 조회해 해당 IP를 응답

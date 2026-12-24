@@ -20,7 +20,7 @@ MOVE(Merrill Lynch Option Volatility Estimate)는 미국 채권시장의 단기 
 
 ## 연관 개념
 
-- [[VIX]]
+- [[02_Economics/VIX Index|VIX Index]]
 - [[CVIX]]
 - [[옵션]]
 

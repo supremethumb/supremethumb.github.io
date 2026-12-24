@@ -32,11 +32,11 @@ tags:
 flowchart TB
     subgraph Process["TF-IDF Computation & Retrieval Pipeline"]
         direction LR
-        P1["1. 텍스트 정제 및 토큰화<br/>(Tokenization & Stopword)"] --> P2["2. TF 계산<br/>(단어 출현 빈도)"]
-        P1 --> P3["3. IDF 계산<br/>(역문서 빈도 Log(N/df))"]
-        P2 --> P4["4. TF-IDF 가중치 산출<br/>(TF × IDF)"]
+        P1["1. 텍스트 정제 및 토큰화<br/>(Tokenization & Stopword)"] --> P2["2. TF 계산<br/>(단어 출현 빈도)"]
+        P1 --> P3["3. IDF 계산<br/>(역문서 빈도 Log(N/df))"]
+        P2 --> P4["4. TF-IDF 가중치 산출<br/>(TF × IDF)"]
         P3 --> P4
-        P4 --> P5["5. 희소 벡터 생성 및<br/>하이브리드 검색(RAG) 활용"]
+        P4 --> P5["5. 희소 벡터 생성 및<br/>하이브리드 검색(RAG) 활용"]
     end
 
     CORPUS["텍스트 코퍼스 (Corpus)"] --> P1

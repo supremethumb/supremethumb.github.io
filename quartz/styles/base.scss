@@ -35,7 +35,7 @@ body {
 
 p,
 ul,
-text,
+text:where(:not([fill], g[fill] *)),
 a,
 tr,
 td,

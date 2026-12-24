@@ -34,9 +34,9 @@ aliases:
 
 ```mermaid
 flowchart LR
-    M["1. 모니터링<br/>(AWR·대기 이벤트·Slow Query)"] --> B["2. 병목 식별<br/>(Top SQL·I/O·락)"]
-    B --> T["3. 개선 적용<br/>SQL → 설계 → 인스턴스 → HW"]
-    T --> V["4. 검증<br/>(전후 비교)"]
+    M["1. 모니터링<br/>(AWR·대기 이벤트·Slow Query)"] --> B["2. 병목 식별<br/>(Top SQL·I/O·락)"]
+    B --> T["3. 개선 적용<br/>SQL → 설계 → 인스턴스 → HW"]
+    T --> V["4. 검증<br/>(전후 비교)"]
     V -.-> M
 ```
 

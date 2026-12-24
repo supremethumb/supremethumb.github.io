@@ -13,7 +13,8 @@ TTFB(Time To First Byte)는 사용자가 요청을 보낸 시점부터 *서버�
 [DNS 조회] → [TCP/TLS 연결] → [요청 전송] → [서버 처리] → [첫 바이트 수신]
                                                        ↑
                                            이 시점까지가 TTFB
-```text
+```
+
 - **DNS 조회 시간**
 - **연결 설정 시간** (TCP + TLS 핸드셰이크)
 - **요청 전송 시간**
@@ -43,7 +44,7 @@ Google Web Vitals 가이드라인:
 - TLS 세션 재사용
 
 ### 아키텍처 단
-- 엣지 컴퓨팅 ([[Edge Device]])
+- 엣지 컴퓨팅 ([[01_IT Tech/Mobile Edge Computing|Edge Device]])
 - 정적 콘텐츠 분리
 - 적절한 로드 밸런싱
 

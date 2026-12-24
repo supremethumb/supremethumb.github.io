@@ -30,15 +30,15 @@ flowchart TD
     subgraph CVSS_v4_0_Framework ["CVSS v4.0 평가 메커니즘"]
         direction TB
         
-        subgraph Base_Metrics ["기본 지표 (Base Metrics)<br/>- 취약점 고유의 변하지 않는 특성"]
+        subgraph Base_Metrics ["기본 지표 (Base Metrics)<br/>- 취약점 고유의 변하지 않는 특성"]
             direction LR
             Exploitability["공격 용이성 (Exploitability)"]
             Impact["영향도 (Impact)<br/>(Vulnerable Sys / Subsequent Sys)"]
         end
         
-        Threat_Metrics["위협 지표 (Threat Metrics)<br/>- 시간 흐름에 따른 공격 가능성(Maturity)"]
-        Env_Metrics["환경 지표 (Environmental Metrics)<br/>- 조직 특유의 보안 환경 및 자원 중요도"]
-        Supp_Metrics["보조 지표 (Supplemental Metrics)<br/>- 점수에 미반영되나 대응에 참고할 부가 정보"]
+        Threat_Metrics["위협 지표 (Threat Metrics)<br/>- 시간 흐름에 따른 공격 가능성(Maturity)"]
+        Env_Metrics["환경 지표 (Environmental Metrics)<br/>- 조직 특유의 보안 환경 및 자원 중요도"]
+        Supp_Metrics["보조 지표 (Supplemental Metrics)<br/>- 점수에 미반영되나 대응에 참고할 부가 정보"]
         
         Base_Metrics --> Calc1{"CVSS-B 점수 산출"}
         Base_Metrics --> Threat_Metrics
@@ -62,12 +62,12 @@ flowchart TD
 | 분류 (지표) | 요소기술(키워드) | 세부 설명 |
 | --- | --- | --- |
 | **기본 (Base)** | 공격 용이성 (Exploitability) | 공격 벡터(AV), 공격 복잡도(AC), 요구 권한(PR), 사용자 상호작용(UI) 기반 평가 |
-| **기본 (Base)** | 시스템 영향도 (Impact) | v4.0에서 **취약 시스템(VC, IC, AC)**과 **후속 시스템(SC, SI, SA)**의 [[기밀성]]/[[무결성]]/[[HA(High Availability)\|가용성]] 영향도로 세분화 |
+| **기본 (Base)** | 시스템 영향도 (Impact) | v4.0에서 **취약 시스템**(VC, IC, AC)과 **후속 시스템**(SC, SI, SA)의 [[기밀성]]/[[무결성]]/[[HA(High Availability)\|가용성]] 영향도로 세분화 |
 | **위협 (Threat)** | 공격 성숙도 ([[Exploit]] Maturity) | 기존 Temporal 지표를 개편, 현재 공격 코드(PoC)의 존재 여부 및 실제 악용 상태를 반영 (E) |
 | **환경 (Env.)** | 보안 요구사항 (Security Req.) | 해당 취약점이 존재하는 조직 내 자산의 기밀성(CR), 무결성(IR), 가용성(AR) 중요도 반영 |
 | **보조 (Supp.)** | 안전성 (Safety) | (v4.0 신설) 취약점 악용 시 인명 피해나 물리적 손상(OT/ICS 환경)을 유발할 수 있는지 평가 (S) |
 | **보조 (Supp.)** | 자동화/복구 (Automatable / Recovery) | (v4.0 신설) 공격의 자동화 가능성(A) 및 취약점 악용 후 시스템의 자동/수동 복구 가능성(R) 여부 |
-| **심각도 등급** | 정량적 평가 척도 (Severity) | None(0.0), Low(0.1~3.9), Medium(4.0~6.9), High(7.0~8.9), **Critical(9.0~10.0)** 로 구분 |
+| **심각도 등급** | 정량적 평가 척도 (Severity) | None(0.0), Low(0.1\~3.9), Medium(4.0\~6.9), High(7.0\~8.9), **Critical(9.0\~10.0)** 로 구분 |
 | **표현 방식** | Vector String (벡터 문자열) | 평가된 각 항목의 요약값을 문자열로 표기하여 공유 (예: `CVSS:4.0/AV:N/AC:L/PR:N/UI:N/VC:H/...`) |
 
 ---
@@ -80,7 +80,7 @@ flowchart TD
 | --- | --- | --- |
 | **지표 구성** | Base, Temporal, Environmental | Base, **Threat**, Environmental, **Supplemental** (추가) |
 | **Impact(영향도) 범위** | Scope(권한 변경) 필드로 후속 영향 간접 평가 | **Vulnerable System**과 **Subsequent System**으로 명시적 분리 |
-| **Temporal(위협) 지표** | 공격 코드 성숙도, 패치 수준, 보고 신뢰도 | 패치 및 신뢰도 항목 제거, **Exploit Maturity(공격 성숙도)**로 단순화 및 명칭 변경(Threat) |
+| **Temporal(위협) 지표** | 공격 코드 성숙도, 패치 수준, 보고 신뢰도 | 패치 및 신뢰도 항목 제거, **Exploit Maturity**(공격 성숙도)로 단순화 및 명칭 변경(Threat) |
 | **주요 지원 환경** | IT(Web, Network, SW) 환경 중심 | IT뿐만 아니라 **OT(운영기술), ICS, IoT 환경(Safety 지표)** 지원 강화 |
 
 ### 나. 주요 동향 및 발전 전망

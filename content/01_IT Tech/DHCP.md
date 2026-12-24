@@ -37,11 +37,11 @@ sequenceDiagram
     participant C as 클라이언트 (UDP 68)
     participant R as Relay Agent (라우터)
     participant S as DHCP 서버 (UDP 67)
-    C->>R: 1. DISCOVER (브로드캐스트)
+    C->>R: 1. DISCOVER (브로드캐스트)
     R->>S: 유니캐스트 중계 (giaddr 기록)
-    S-->>C: 2. OFFER (제안 IP · 임대 기간)
-    C->>S: 3. REQUEST (브로드캐스트, 선택한 서버 명시)
-    S-->>C: 4. ACK (할당 확정)
+    S-->>C: 2. OFFER (제안 IP · 임대 기간)
+    C->>S: 3. REQUEST (브로드캐스트, 선택한 서버 명시)
+    S-->>C: 4. ACK (할당 확정)
     Note over C: ARP로 주소 중복 확인 후 사용
 ```
 

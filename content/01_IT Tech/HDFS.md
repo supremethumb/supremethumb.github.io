@@ -34,9 +34,9 @@ aliases:
 
 ```mermaid
 flowchart TB
-    C["클라이언트"] <-->|"1. 메타데이터 요청<br/>(블록 위치)"| NN["NameNode<br/>(네임스페이스·블록 맵)"]
-    C ==>|"2. 데이터 직접 읽기·쓰기"| D1[("DataNode 1 · Rack 1")]
-    D1 -.->|"3. 파이프라인 복제"| D2[("DataNode 2 · Rack 2")]
+    C["클라이언트"] <-->|"1. 메타데이터 요청<br/>(블록 위치)"| NN["NameNode<br/>(네임스페이스·블록 맵)"]
+    C ==>|"2. 데이터 직접 읽기·쓰기"| D1[("DataNode 1 · Rack 1")]
+    D1 -.->|"3. 파이프라인 복제"| D2[("DataNode 2 · Rack 2")]
     D2 -.-> D3[("DataNode 3 · Rack 2")]
     D1 & D2 & D3 -. "Heartbeat · Block Report" .-> NN
     NN <-.->|"체크포인트 (FsImage + EditLog)"| SN["Secondary·Standby NameNode"]

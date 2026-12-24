@@ -38,7 +38,7 @@ flowchart LR
     MO -- "피드백" --> PL
 ```
 
-- 개발(Plan~Test)과 운영(Release~Monitor)이 하나의 루프로 순환하고, 모니터링 지표가 다음 계획에 반영
+- 개발(Plan\~Test)과 운영(Release\~Monitor)이 하나의 루프로 순환하고, 모니터링 지표가 다음 계획에 반영
 
 ### 나. 구성요소
 

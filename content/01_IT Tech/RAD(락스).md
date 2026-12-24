@@ -35,10 +35,10 @@ aliases:
 
 ```mermaid
 flowchart LR
-    P1["1. 요구 계획<br/>(Requirements Planning)"] --> P2["2. 사용자 설계<br/>(User Design)"]
-    P2 --> P3["3. 구축<br/>(Construction)"]
+    P1["1. 요구 계획<br/>(Requirements Planning)"] --> P2["2. 사용자 설계<br/>(User Design)"]
+    P2 --> P3["3. 구축<br/>(Construction)"]
     P3 -. "프로토타입 피드백" .-> P2
-    P3 --> P4["4. 전환<br/>(Cutover)"]
+    P3 --> P4["4. 전환<br/>(Cutover)"]
 ```
 
 - 업무 범위를 정한 뒤 사용자와 설계·구축을 반복해 요구를 확정하고, 시험·교육·데이터 전환을 거쳐 운영에 투입

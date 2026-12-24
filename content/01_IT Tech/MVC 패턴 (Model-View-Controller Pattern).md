@@ -39,12 +39,12 @@ flowchart TB
         V["View<br/>(데이터 기반 UI 렌더링)"]
     end
 
-    Client -- "1. HTTP Request (이벤트/입력)" --> C
-    C -- "2. 데이터 조작 및 상태 변경" --> M
-    M -- "3. 결과 도메인 데이터 반환" --> C
-    C -- "4. 모델 데이터 전달 및 렌더링 지시" --> V
-    V -- "5. HTTP Response (HTML/JSON 화면)" --> Client
-    V -. "6. (Active MVC) 상태 변화 직접 감지" .-> M
+    Client -- "1. HTTP Request (이벤트/입력)" --> C
+    C -- "2. 데이터 조작 및 상태 변경" --> M
+    M -- "3. 결과 도메인 데이터 반환" --> C
+    C -- "4. 모델 데이터 전달 및 렌더링 지시" --> V
+    V -- "5. HTTP Response (HTML/JSON 화면)" --> Client
+    V -. "6. (Active MVC) 상태 변화 직접 감지" .-> M
 ```
 
 사용자의 입력은 Controller로 진입하며, Controller는 Model을 호출하여 비즈니스 로직을 수행하고, 갱신된 데이터를 View에 전달하여 최종 렌더링된 화면이나 데이터를 사용자에게 회신한다.
@@ -68,7 +68,7 @@ flowchart TB
 
 ### 가. UI 아키텍처 진화 비교 (MVC vs MVP vs MVVM)
 
-| 비교 항목 | MVC (Model-View-Controller) | [[MVP]] (Model-View-Presenter) | [[MVVM (Model, View, View Model)\|MVVM]] (Model-View-ViewModel) |
+| 비교 항목 | MVC (Model-View-Controller) | [[01_IT Tech/MVP\|MVP]] (Model-View-Presenter) | [[MVVM (Model, View, View Model)\|MVVM]] (Model-View-ViewModel) |
 | --- | --- | --- | --- |
 | **중재자 역할** | **Controller** (사용자 입력 진입점) | **Presenter** (View와 1:1 결합 중재) | **ViewModel** (View 상태를 추상화한 모델) |
 | **View-Model 결합** | 간접 의존성 존재 가능 (Active MVC) | 완전 분리 (Presenter 인터페이스 중재) | 완전 분리 (데이터 바인딩 기반 중재) |
@@ -77,7 +77,7 @@ flowchart TB
 
 ### 나. 최신 기술 동향 및 발전 방향
 
-* **프론트엔드와 백엔드의 완전한 분리(Headless/SPA)**: 현대 웹 환경에서는 백엔드 MVC의 View 렌더링 역할이 사라지고, REST/GraphQL 기반의 JSON API만 제공하는 **Model-Controller(API 서버)**와 React/Vue 중심의 클라이언트 컴포넌트 아키텍처로 분리됨.
+* **프론트엔드와 백엔드의 완전한 분리(Headless/SPA)**: 현대 웹 환경에서는 백엔드 MVC의 View 렌더링 역할이 사라지고, REST/GraphQL 기반의 JSON API만 제공하는 **Model-Controller**(API 서버)와 React/Vue 중심의 클라이언트 컴포넌트 아키텍처로 분리됨.
 * **단방향 데이터 흐름(Flux/Redux/MVI)의 보편화**: 화면이 복잡해질수록 상태 추적이 어려운 양방향 바인딩의 한계를 극복하기 위해, 예측 가능한 단방향 아키텍처(Flux, Redux, MVI)가 프론트엔드 UI의 표준으로 안착됨.
 
 ---
@@ -88,7 +88,7 @@ flowchart TB
 - **세부 분류**: `4. 아키텍처 스타일 & 객체지향 설계 원리`
 - **핵심 연관 토픽**:
   - [[MVVM (Model, View, View Model)]]
-  - [[MVP]]
+  - [[01_IT Tech/MVP|MVP]]
   - [[디자인 패턴]]
   - [[Observer (상태 변화 통지)]]
   - [[모듈화]]

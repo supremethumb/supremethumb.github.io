@@ -43,9 +43,9 @@ flowchart LR
         Adapt["Adaptation<br/>(Fine-Tuning / Prompting)"]
         
         subgraph Tasks ["실제 수행 태스크"]
-            T1["자연어 이해 (NLU)<br/>- 감성 분석, NER"]
-            T2["자연어 생성 (NLG)<br/>- 요약, 기계 번역"]
-            T3["비전 (Vision)<br/>- 객체 탐지, 분할"]
+            T1["자연어 이해 (NLU)<br/>- 감성 분석, NER"]
+            T2["자연어 생성 (NLG)<br/>- 요약, 기계 번역"]
+            T3["비전 (Vision)<br/>- 객체 탐지, 분할"]
         end
         
         Data2 --> Adapt

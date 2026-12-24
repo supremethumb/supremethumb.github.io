@@ -35,14 +35,14 @@ sequenceDiagram
     participant AS as Authorization Server<br/>(인가 서버)
     participant RS as Resource Server<br/>(자원 서버)
 
-    RO->>Client: 1. 서비스 이용 및 접근 요청
-    Client->>RO: 2. 권한 부여 요청 (AS로 Redirect)
-    RO->>AS: 3. 로그인 및 권한 승인 (Consent)
-    AS->>Client: 4. Authorization Code 반환
-    Client->>AS: 5. Access Token 요청 (Code, Client Secret 전달)
-    AS->>Client: 6. Access Token (+Refresh Token) 발급
-    Client->>RS: 7. API 자원 요청 (HTTP Header에 Token 포함)
-    RS->>Client: 8. Token 검증 후 보호된 자원(Resource) 응답
+    RO->>Client: 1. 서비스 이용 및 접근 요청
+    Client->>RO: 2. 권한 부여 요청 (AS로 Redirect)
+    RO->>AS: 3. 로그인 및 권한 승인 (Consent)
+    AS->>Client: 4. Authorization Code 반환
+    Client->>AS: 5. Access Token 요청 (Code, Client Secret 전달)
+    AS->>Client: 6. Access Token (+Refresh Token) 발급
+    Client->>RS: 7. API 자원 요청 (HTTP Header에 Token 포함)
+    RS->>Client: 8. Token 검증 후 보호된 자원(Resource) 응답
 
 ```
 

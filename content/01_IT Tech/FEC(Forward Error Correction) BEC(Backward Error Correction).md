@@ -43,8 +43,8 @@ flowchart TD
     end
     subgraph BEC["BEC (ARQ)"]
         direction LR
-        Tx2["송신측<br/>Data + 검출 코드"] ==>|"1. 데이터 전송"| Rx2["수신측<br/>오류 검출"]
-        Rx2 -.->|"2. NAK / 타임아웃 → 재전송 요구"| Tx2
+        Tx2["송신측<br/>Data + 검출 코드"] ==>|"1. 데이터 전송"| Rx2["수신측<br/>오류 검출"]
+        Rx2 -.->|"2. NAK / 타임아웃 → 재전송 요구"| Tx2
     end
 ```
 

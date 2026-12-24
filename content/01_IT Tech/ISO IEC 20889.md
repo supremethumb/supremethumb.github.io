@@ -30,9 +30,9 @@ tags:
 flowchart LR
     subgraph Original["원본 데이터 (Original Data)"]
         direction TB
-        ID["직접 식별자 (Direct ID)<br/>- 성명, 주민번호"]
-        QID["준식별자 (Quasi-ID)<br/>- 성별, 나이, 지역"]
-        SA["민감 속성 (Sensitive)<br/>- 병력, 소득 수준"]
+        ID["직접 식별자 (Direct ID)<br/>- 성명, 주민번호"]
+        QID["준식별자 (Quasi-ID)<br/>- 성별, 나이, 지역"]
+        SA["민감 속성 (Sensitive)<br/>- 병력, 소득 수준"]
         ID ~~~ QID ~~~ SA
     end
 

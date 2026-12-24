@@ -36,7 +36,7 @@ flowchart TB
     end
 
     subgraph Validation["유효성 검증 영역"]
-        SCHEMA["XML Schema (XSD) / DTD<br/>- 문법 및 데이터 무결성 규칙 검증"]
+        SCHEMA["XML Schema (XSD) / DTD<br/>- 문법 및 데이터 무결성 규칙 검증"]
     end
 
     subgraph Parser["XML 파서 (Parser) / 프로세서"]

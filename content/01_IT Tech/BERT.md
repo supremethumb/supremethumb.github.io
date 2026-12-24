@@ -48,7 +48,7 @@ flowchart TD
         FFN --> ADD2
     end
 
-    T & S & P -- "합산(Element-wise Sum)" --> SUM((+))
+    T & S & P -- "합산(Element-wise Sum)" --> SUM(("#43;"))
     SUM --> MHA
 
     OUT["Contextualized Representations<br/>(문맥이 반영된 최종 출력 벡터)"]

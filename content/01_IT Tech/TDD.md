@@ -34,8 +34,8 @@ aliases:
 
 ```mermaid
 flowchart LR
-    R["1. Red<br/>실패하는 테스트 작성"] --> G["2. Green<br/>통과하는 최소 코드"]
-    G --> F["3. Refactor<br/>중복 제거 · 구조 개선"]
+    R["1. Red<br/>실패하는 테스트 작성"] --> G["2. Green<br/>통과하는 최소 코드"]
+    G --> F["3. Refactor<br/>중복 제거 · 구조 개선"]
     F --> R
 ```
 

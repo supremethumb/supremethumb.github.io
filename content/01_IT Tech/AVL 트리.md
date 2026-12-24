@@ -35,7 +35,7 @@ aliases:
 
 ```mermaid
 flowchart LR
-    subgraph LL_State ["1. LL 불균형 (BF > 1)"]
+    subgraph LL_State ["1. LL 불균형 (BF > 1)"]
         direction TB
         A((30<br/>BF: 2)) --> B((20<br/>BF: 1))
         A --> C((40<br/>BF: 0))
@@ -43,7 +43,7 @@ flowchart LR
         B --> E((25<br/>BF: 0))
     end
     
-    subgraph Rotated_State ["2. 단일 우회전(Right Rotation) 후"]
+    subgraph Rotated_State ["2. 단일 우회전(Right Rotation) 후"]
         direction TB
         R_B((20<br/>BF: 0)) --> R_D((10<br/>BF: 0))
         R_B --> R_A((30<br/>BF: 0))

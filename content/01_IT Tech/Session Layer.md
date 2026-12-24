@@ -38,19 +38,19 @@ tags:
 sequenceDiagram
     participant A as 호스트 A (응용)
     participant B as 호스트 B (응용)
-    Note over A,B: 1. 세션 설정
+    Note over A,B: 1. 세션 설정
     A->>B: 연결 요청 · 대화 방식 협상
     B->>A: 수락
-    Note over A,B: 2. 데이터 전송
+    Note over A,B: 2. 데이터 전송
     A->>B: 블록 1~50
     Note over A,B: 동기점 1 확인
     A->>B: 블록 51~100
     Note over A,B: 연결 단절
-    Note over A,B: 3. 재동기화
+    Note over A,B: 3. 재동기화
     A->>B: 재연결 요청
     B->>A: 동기점 1 이후부터 요청
     A->>B: 블록 51부터 재전송
-    Note over A,B: 4. 세션 종료
+    Note over A,B: 4. 세션 종료
     A->>B: 정상 종료 요청
     B->>A: 종료 확인
 ```

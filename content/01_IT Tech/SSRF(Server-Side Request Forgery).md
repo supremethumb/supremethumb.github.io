@@ -32,7 +32,7 @@ tags:
 ```mermaid
 flowchart TD
     subgraph Attacker["공격자 (Attacker)"]
-        Payload["악의적 URL 요청 주입<br/>(예: http://169.254.169.254/latest/meta-data/)"]
+        Payload["악의적 URL 요청 주입<br/>(예: 169.254.169.254/latest/meta-data/ 로 HTTP 호출)"]
     end
 
     subgraph Server["취약한 웹 애플리케이션 서버"]

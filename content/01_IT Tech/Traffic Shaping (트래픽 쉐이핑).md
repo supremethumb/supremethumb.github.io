@@ -32,8 +32,8 @@ aliases:
 flowchart TB
     subgraph Shaping["Traffic Shaping Pipeline"]
         direction LR
-        IN["입력 트래픽<br/>(불규칙한 버스트 트래픽)"] --> BUF["트래픽 버퍼 (Queue / Bucket)<br/>- 초과 패킷 큐잉 및 대기"]
-        BUF --> SCH["스케줄러 (Scheduler)<br/>- 정해진 율(Rate)로 인출"]
+        IN["입력 트래픽<br/>(불규칙한 버스트 트래픽)"] --> BUF["트래픽 버퍼 (Queue / Bucket)<br/>- 초과 패킷 큐잉 및 대기"]
+        BUF --> SCH["스케줄러 (Scheduler)<br/>- 정해진 율(Rate)로 인출"]
         SCH --> OUT["균등한 출력 트래픽<br/>(Smooth & Shaped Traffic)"]
     end
 ```
@@ -50,7 +50,7 @@ flowchart TB
 | **큐잉 기법** | [[WFQ]] (Weighted Fair Queuing) | 플로우별 대역폭 가중치를 부여하여 고용량 트래픽의 독점을 막고 공정한 전송 및 지연 제어 |
 | **지연 특성** | 큐잉 딜레이 (Buffering Delay) | 초과 패킷을 폐기하지 않고 버퍼링하므로 손실은 방지되나 전송 지연 시간이 다소 증가 |
 | **적용 인터페이스** | 송신 측 (Egress Interface) | 패킷이 스위치·라우터의 송신 인터페이스를 빠져나가 외부 회선으로 전달되기 직전에 적용 |
-| **품질 연계** | [[QoS]] / [[DiffServ (Differentiated Services)|DiffServ]] | DiffServ DSCP 및 MPLS 트래픽 엔지니어링과 연계하여 종단 간 대역폭 SLA 보장 체계 구축 |
+| **품질 연계** | [[QoS]] / [[DiffServ (Differentiated Services)\|DiffServ]] | DiffServ DSCP 및 MPLS 트래픽 엔지니어링과 연계하여 종단 간 대역폭 SLA 보장 체계 구축 |
 
 ---
 

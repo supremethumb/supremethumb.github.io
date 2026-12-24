@@ -41,19 +41,19 @@ flowchart TD
     
     subgraph AI_Software_Stack ["SW & 모델 경량화 계층"]
         direction LR
-        sLLM["소형 언어 모델 (sLLM)<br/>- Llama 3 (8B), Phi-3 등"]
-        Opt["모델 압축 체계<br/>- 양자화(INT4), 가지치기"]
-        Runtime["추론 런타임/프레임워크<br/>- ExecuTorch, QNN, CoreML"]
+        sLLM["소형 언어 모델 (sLLM)<br/>- Llama 3 (8B), Phi-3 등"]
+        Opt["모델 압축 체계<br/>- 양자화(INT4), 가지치기"]
+        Runtime["추론 런타임/프레임워크<br/>- ExecuTorch, QNN, CoreML"]
         
         sLLM --> Opt --> Runtime
     end
     
     subgraph Hardware_Layer ["H/W 가속 및 처리 계층 (SoC)"]
         direction LR
-        NPU["NPU (신경망망처리장치)<br/>- AI 전용 저전력 가속"]
-        CPU["CPU<br/>- 스케줄링 및 제어"]
-        GPU["GPU<br/>- 고성능 병렬 연산"]
-        RAM["고속 메모리<br/>- LPDDR5X (대역폭 확보)"]
+        NPU["NPU (신경망망처리장치)<br/>- AI 전용 저전력 가속"]
+        CPU["CPU<br/>- 스케줄링 및 제어"]
+        GPU["GPU<br/>- 고성능 병렬 연산"]
+        RAM["고속 메모리<br/>- LPDDR5X (대역폭 확보)"]
     end
 
     Device_Application ==>|"추론 요청 (Prompt)"| AI_Software_Stack

@@ -33,14 +33,14 @@ flowchart TD
     INPUT["동일한 테스트 입력 데이터<br/>(Test Input Vectors)"]
     
     subgraph "테스트 실행 환경 (Execution Environment)"
-        SYS_A["시스템 A (기준 시스템 / Reference)<br/>- 레거시 시스템<br/>- 시뮬레이션 모델 (MIL)"]
-        SYS_B["시스템 B (검증 대상 / Target)<br/>- 차세대 신규 시스템<br/>- 자동 생성 소스코드 (SIL/PIL)"]
+        SYS_A["시스템 A (기준 시스템 / Reference)<br/>- 레거시 시스템<br/>- 시뮬레이션 모델 (MIL)"]
+        SYS_B["시스템 B (검증 대상 / Target)<br/>- 차세대 신규 시스템<br/>- 자동 생성 소스코드 (SIL/PIL)"]
     end
     
     OUT_A["출력 결과 A"]
     OUT_B["출력 결과 B"]
     
-    COMP{"비교기 (Comparator)<br/>- 델타 분석 및 오차 판별"}
+    COMP{"비교기 (Comparator)<br/>- 델타 분석 및 오차 판별"}
     PASS["Pass<br/>(완전 일치 또는 허용 오차 범위 내)"]
     FAIL["Fail<br/>(불일치 발생 ➔ 원인 추적 및 디버깅)"]
     

@@ -35,9 +35,9 @@ aliases:
 
 ```mermaid
 flowchart LR
-    CA["alice@example.com"] <== "C2S<br/>(TCP 5222 · WebSocket, TLS · SASL)" ==> SA["XMPP 서버<br/>example.com"]
+    CA["alice#64;example.com"] <== "C2S<br/>(TCP 5222 · WebSocket, TLS · SASL)" ==> SA["XMPP 서버<br/>example.com"]
     SA <== "S2S 연합<br/>(TCP 5269)" ==> SB["XMPP 서버<br/>domain.org"]
-    SB <== "C2S" ==> CB["bob@domain.org"]
+    SB <== "C2S" ==> CB["bob#64;domain.org"]
 ```
 
 - 클라이언트는 자신의 도메인 서버와 연결하고, 서버는 수신자 도메인의 서버를 DNS SRV로 찾아 스탠자를 전달

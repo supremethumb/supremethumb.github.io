@@ -33,10 +33,10 @@ tags:
 flowchart TB
     subgraph Process["SW 아키텍처 구축 절차"]
         direction LR
-        P1["1. 요구사항 분석<br/>(Business Drivers)"] --> P2["2. 아키텍처 드라이버 도출<br/>(Quality Attributes)"]
-        P2 --> P3["3. 아키텍처 후보 생성 및 선택<br/>(Pattern & Viewpoint)"]
-        P3 --> P4["4. 아키텍처 상세 설계 및 정의<br/>(C4 Model & Component)"]
-        P4 --> P5["5. 평가 및 검증<br/>(ATAM / ArchUnit)"]
+        P1["1. 요구사항 분석<br/>(Business Drivers)"] --> P2["2. 아키텍처 드라이버 도출<br/>(Quality Attributes)"]
+        P2 --> P3["3. 아키텍처 후보 생성 및 선택<br/>(Pattern & Viewpoint)"]
+        P3 --> P4["4. 아키텍처 상세 설계 및 정의<br/>(C4 Model & Component)"]
+        P4 --> P5["5. 평가 및 검증<br/>(ATAM / ArchUnit)"]
     end
 
     REQ["이해관계자 요구사항 /<br/>비즈니스 목표"] --> P1

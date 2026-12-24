@@ -83,7 +83,7 @@ flowchart TB
 
 | 비교 항목 | CPU | [[GPU]] |
 | --- | --- | --- |
-| 설계 철학 | 지연 시간 최소화 (Low Latency) | [[처리량]] 극대화 (High Throughput) |
+| 설계 철학 | 지연 시간 최소화 (Low Latency) | [[01_IT Tech/처리량\|처리량]] 극대화 (High Throughput) |
 | 코어 구조 | 소수의 고성능 대형 코어 | 수천 개 이상의 단순 코어 |
 | 칩 면적 배분 | 캐시와 제어 로직 비중 큼 | 연산 유닛(ALU) 비중 큼 |
 | 실행 모델 | SISD/SIMD, 직렬 중심 | SIMT, 대규모 병렬 |

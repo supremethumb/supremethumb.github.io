@@ -52,7 +52,7 @@ flowchart LR
     end
 
     subgraph LMM["대형 멀티모달 모델 (Large Multimodal Model)"]
-        TRANS["Multimodal Transformer<br/>- Self/Cross Attention<br/>- Feature Fusion"]
+        TRANS["Multimodal Transformer<br/>- Self/Cross Attention<br/>- Feature Fusion"]
     end
 
     subgraph Outputs["출력 모달리티 (Any-to-Any Outputs)"]

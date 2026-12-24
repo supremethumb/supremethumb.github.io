@@ -38,15 +38,15 @@ sequenceDiagram
     participant SW as L2 스위치
     participant B as Host B (10.0.0.2 / BB)
     participant C as Host C (10.0.0.3 / CC)
-    Note over A: 1. ARP 캐시 조회 → 없음
-    A->>SW: 2. ARP Request (브로드캐스트)<br/>Who has 10.0.0.2?
+    Note over A: 1. ARP 캐시 조회 → 없음
+    A->>SW: 2. ARP Request (브로드캐스트)<br/>Who has 10.0.0.2?
     SW->>B: 플러딩
     SW->>C: 플러딩
     Note over C: IP 불일치 → 폐기
-    Note over B: 3. A의 IP/MAC 캐시 저장
-    B->>SW: 4. ARP Reply (유니캐스트)<br/>10.0.0.2 is BB
+    Note over B: 3. A의 IP/MAC 캐시 저장
+    B->>SW: 4. ARP Reply (유니캐스트)<br/>10.0.0.2 is BB
     SW->>A: 전달
-    Note over A: 5. B의 매핑 캐시 저장 후 데이터 전송
+    Note over A: 5. B의 매핑 캐시 저장 후 데이터 전송
 ```
 
 - 요청은 같은 브로드캐스트 도메인 전체에 전달되고, 해당 IP를 가진 호스트만 자신의 MAC으로 응답

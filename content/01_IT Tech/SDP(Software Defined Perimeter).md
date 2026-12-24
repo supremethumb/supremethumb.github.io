@@ -48,11 +48,11 @@ flowchart TD
         Gateway --- App
     end
 
-    Client == "1. 상호 인증 및 장치 상태 보고 (mTLS)" === Controller
-    Controller -. "2. 접근 정책 평가 후 인가(Authorization)" .-> Controller
-    Controller -. "3. 게이트웨이에 클라이언트 접속 허용 지시" .-> Gateway
-    Controller -. "4. 클라이언트에 게이트웨이 IP 및 토큰 발급" .-> Client
-    Client == "5. SPA 패킷 전송 및 암호화 데이터 터널(mTLS) 연결" === Gateway
+    Client == "1. 상호 인증 및 장치 상태 보고 (mTLS)" === Controller
+    Controller -. "2. 접근 정책 평가 후 인가(Authorization)" .-> Controller
+    Controller -. "3. 게이트웨이에 클라이언트 접속 허용 지시" .-> Gateway
+    Controller -. "4. 클라이언트에 게이트웨이 IP 및 토큰 발급" .-> Client
+    Client == "5. SPA 패킷 전송 및 암호화 데이터 터널(mTLS) 연결" === Gateway
 
     style Control_Plane fill:#e3f2fd,stroke:#1e88e5,stroke-width:2px
     style Data_Plane fill:#e8f5e9,stroke:#43a047,stroke-width:2px

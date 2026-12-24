@@ -38,13 +38,13 @@ flowchart TD
     
     ClearingHouse["클리어링 하우스<br/>(Clearing House)"]
     
-    CP -- "1. 콘텐츠 등록" --> Packager
-    Packager -- "2. 패키징된 DRM 콘텐츠 배포" --> Distributor
-    Distributor -- "3. 암호화된 콘텐츠 다운로드" --> Consumer
+    CP -- "1. 콘텐츠 등록" --> Packager
+    Packager -- "2. 패키징된 DRM 콘텐츠 배포" --> Distributor
+    Distributor -- "3. 암호화된 콘텐츠 다운로드" --> Consumer
     
     Packager -- "라이선스/키 등록" --> ClearingHouse
-    Consumer -- "4. 라이선스 요청 및 결제" --> ClearingHouse
-    ClearingHouse -- "5. 라이선스(복호화 키) 발급" --> Consumer
+    Consumer -- "4. 라이선스 요청 및 결제" --> ClearingHouse
+    ClearingHouse -- "5. 라이선스(복호화 키) 발급" --> Consumer
     
     subgraph Consumer_Device ["사용자 기기 (DRM 환경)"]
         Consumer
@@ -84,7 +84,7 @@ flowchart TD
 | **적용 관계** | 사전 예방적 접근 제어 및 라이선스 강제 | 복호화/재생 이후 소유권 입증을 위한 2차 방어선 | 불법 유출 발생 시 최초 유출자 추적을 위한 2차 방어선 |
 
 ### 나. 주요 동향 및 발전 전망
-* **[[블록체인]] 및 스마트 컨트랙트 결합**: 중앙 집중형 클리어링 하우스의 수수료 및 단일 장애점(SPOF)을 해소하기 위해 분산 원장 기반 자동 권리 증명 및 로열티 정산 체계 도입
+* **[[01_IT Tech/블록체인|블록체인]] 및 스마트 컨트랙트 결합**: 중앙 집중형 클리어링 하우스의 수수료 및 단일 장애점(SPOF)을 해소하기 위해 분산 원장 기반 자동 권리 증명 및 로열티 정산 체계 도입
 * **클라우드 기반 Multi-DRM 보편화**: 애플 FairPlay, 구글 Widevine, MS PlayReady 등 파편화된 플랫폼 환경을 단일 API로 통합 관리하는 클라우드 SaaS형 Multi-DRM 도입 필수화
 * **문서 보안(E-DRM)과 제로 트러스트 연계**: 엔터프라이즈 환경에서 DLP, EDR과 연동하여 재택근무 및 외부 협업 시 문서 열람 권한을 동적으로 회수하는 실시간 세션 통제 확립
 

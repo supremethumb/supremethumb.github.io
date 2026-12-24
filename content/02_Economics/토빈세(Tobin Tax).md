@@ -23,5 +23,10 @@ book_page: 340
 
 ---
 
+## 연관 개념
+
+- [[G7(Group of Seven)]]
+- [[02_Economics/00_02_Economics_MOC|📈 경제 & 금융 마스터 MOC]]
+
 ## 출처
 - 한국은행 『경제금융용어 800선』 (도서 340페이지)

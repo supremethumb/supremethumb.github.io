@@ -52,8 +52,8 @@ flowchart TB
         M -->|상태 관찰 및 렌더링| V
     end
 
-    User -- "1. UI 상호작용 (버튼 클릭 등)" --> I
-    V -- "2. 상태 기반 화면 렌더링" --> User
+    User -- "1. UI 상호작용 (버튼 클릭 등)" --> I
+    V -- "2. 상태 기반 화면 렌더링" --> User
 ```
 
 사용자 입력은 오직 Intent로만 전달되며, 비즈니스 로직(Reducer)은 이전 상태와 Intent를 결합하여 완전히 새로운 불변 Model(State)을 생성하고, View는 이 단일 상태를 구독하여 화면을 재구성(Recomposition)한다.

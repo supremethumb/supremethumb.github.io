@@ -37,9 +37,9 @@ flowchart TD
     Cond1 -->|False| Cond2{"4: while 반복문 (P2)"}
     
     Block1 --> Merge1((5: 병합 노드))
-    Cond2 -->|True (반복)| Block2["6: 처리 블록 B"]
+    Cond2 -->|"True (반복)"| Block2["6: 처리 블록 B"]
     Block2 --> Cond2
-    Cond2 -->|False (탈출)| Merge1
+    Cond2 -->|"False (탈출)"| Merge1
     
     Merge1 --> End((7: 종료))
 ```

@@ -87,7 +87,7 @@ flowchart LR
 - **세부 분류**: `1. 수학 · 통계학 & 데이터 전처리`
 - **핵심 연관 토픽**:
   - [[과적합 문제|과적합 (overfitting)문제]]
-  - [[회귀분석|회귀분석(Regression Analysis)]]
+  - [[01_IT Tech/회귀분석|회귀분석(Regression Analysis)]]
   - [[추정 이론|추정 이론(Estimation Theory)]]
   - [[시계열분석]]
   - [[베이즈 추론]]

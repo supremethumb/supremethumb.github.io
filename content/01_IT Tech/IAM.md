@@ -35,7 +35,7 @@ flowchart TD
         direction TB
         User["사용자 / 디바이스 / 애플리케이션"]
         
-        subgraph Ident_Auth ["1. 신원 식별 및 인증 (Authentication)"]
+        subgraph Ident_Auth ["1. 신원 식별 및 인증 (Authentication)"]
             direction LR
             IdP["IdP (신원 제공자)"]
             SSO["SSO (단일 로그인)"]
@@ -43,7 +43,7 @@ flowchart TD
             IdP --- SSO & MFA
         end
         
-        subgraph Access_Auth ["2. 인가 및 접근 제어 (Authorization)"]
+        subgraph Access_Auth ["2. 인가 및 접근 제어 (Authorization)"]
             direction LR
             Policy["보안 정책 (Policy)"]
             RBAC["RBAC (역할 기반)"]
@@ -51,7 +51,7 @@ flowchart TD
             Policy --- RBAC & ABAC
         end
         
-        subgraph Prov_Lifecycle ["3. 프로비저닝 및 수명주기 관리"]
+        subgraph Prov_Lifecycle ["3. 프로비저닝 및 수명주기 관리"]
             direction LR
             SCIM["SCIM (자동 생성)"]
             Deprov["Deprovisioning (권한 회수)"]

@@ -31,13 +31,13 @@ tags:
 flowchart TD
     subgraph Generator ["생성자 (Generator) - [역합성곱 기반]"]
         direction LR
-        Noise["Latent Vector<br/>(무작위 노이즈 z)"] --> Deconv1["Fractionally-Strided Conv<br/>+ BatchNorm + ReLU"]
+        Noise["Latent Vector<br/>(무작위 노이즈 z)"] --> Deconv1["Fractionally-Strided Conv<br/>+ BatchNorm + ReLU"]
         Deconv1 --> Deconv2["최종 고해상도 이미지 생성<br/>(Tanh 활성화 함수)"]
     end
 
     subgraph Discriminator ["판별자 (Discriminator) - [합성곱 기반]"]
         direction LR
-        ImageInput["이미지 입력<br/>(진짜 이미지 / 가짜 이미지)"] --> Conv1["Strided Conv<br/>+ BatchNorm + LeakyReLU"]
+        ImageInput["이미지 입력<br/>(진짜 이미지 / 가짜 이미지)"] --> Conv1["Strided Conv<br/>+ BatchNorm + LeakyReLU"]
         Conv1 --> Conv2["Sigmoid 출력<br/>(진짜: 1 / 가짜: 0)"]
     end
 

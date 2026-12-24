@@ -47,9 +47,9 @@ flowchart TB
     Consumer["최종 사용자<br/>(브라우저, 뷰어, SNS 플랫폼)"]
     CR_Icon["Content Credentials (CR 로고)<br/>시각적 인증 및 출처 확인"]
 
-    Creator -- "1. 콘텐츠 생성 및 이력 추가" --> C2PA_Standard
-    C2PA_Standard -- "2. 서명된 파일 배포" --> Consumer
-    Consumer -- "3. 무결성 및 서명 검증" --> CR_Icon
+    Creator -- "1. 콘텐츠 생성 및 이력 추가" --> C2PA_Standard
+    C2PA_Standard -- "2. 서명된 파일 배포" --> Consumer
+    Consumer -- "3. 무결성 및 서명 검증" --> CR_Icon
 
 ```
 

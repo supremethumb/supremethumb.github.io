@@ -60,7 +60,7 @@ flowchart TB
 | | 스위치 | 여러 Endpoint로 패킷을 라우팅 |
 | | Endpoint | GPU·NVMe·NIC 등 실제 장치 |
 | 물리 계층 | 레인 (Lane) | 송신 차동 쌍 + 수신 차동 쌍 (선 4가닥) |
-| | 인코딩·신호 | 1.0·2.0 8b/10b, 3.0~5.0 128b/130b (NRZ), 6.0~ PAM4 신호 + FLIT 모드 |
+| | 인코딩·신호 | 1.0·2.0 8b/10b, 3.0\~5.0 128b/130b (NRZ), 6.0\~ PAM4 신호 + FLIT 모드 |
 | 링크 계층 | DLLP · LCRC | 링크 관리 패킷, 오류 검출과 재전송 |
 | 트랜잭션 계층 | TLP | Memory·I/O·Configuration·Message 트랜잭션 |
 | | 흐름 제어 | 크레딧 기반으로 수신 버퍼 넘침 방지 |

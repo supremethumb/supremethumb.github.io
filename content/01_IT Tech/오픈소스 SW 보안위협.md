@@ -29,21 +29,21 @@ tags:
 
 ```mermaid
 flowchart TB
-    subgraph Dev_Phase ["1. 개발 및 기여 단계 (Upstream)"]
+    subgraph Dev_Phase ["1. 개발 및 기여 단계 (Upstream)"]
         direction TB
         Maint["오픈소스 프로젝트<br/>(GitHub, GitLab)"]
         Attack1(("위협 1:<br/>악성 커밋 주입<br/>계정 탈취"))
         Attack1 -.-> Maint
     end
 
-    subgraph Dist_Phase ["2. 배포 및 저장소 단계 (Registry)"]
+    subgraph Dist_Phase ["2. 배포 및 저장소 단계 (Registry)"]
         direction TB
         Registry["패키지 매니저<br/>(npm, PyPI, Maven)"]
         Attack2(("위협 2:<br/>타이포스쿼팅<br/>종속성 혼동"))
         Attack2 -.-> Registry
     end
 
-    subgraph Build_Phase ["3. 빌드 및 통합 단계 (Downstream)"]
+    subgraph Build_Phase ["3. 빌드 및 통합 단계 (Downstream)"]
         direction TB
         CICD["기업 내부 CI/CD<br/>빌드 파이프라인"]
         Attack3(("위협 3:<br/>감염된 패키지 반입<br/>취약점(CVE) 방치"))

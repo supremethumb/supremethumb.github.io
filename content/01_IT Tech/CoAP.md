@@ -41,10 +41,10 @@ flowchart LR
     subgraph NET["인터넷"]
         W["HTTP 클라이언트 · 서버"]
     end
-    W -- "1. HTTP GET /temp" --> P
-    P -- "2. CON GET /temp" --> S
-    S -- "3. ACK 2.05 Content" --> P
-    P -- "4. HTTP 200 OK" --> W
+    W -- "1. HTTP GET /temp" --> P
+    P -- "2. CON GET /temp" --> S
+    S -- "3. ACK 2.05 Content" --> P
+    P -- "4. HTTP 200 OK" --> W
 ```
 
 - 프록시가 HTTP 요청을 CoAP로 바꿔 센서에 전달하고, 센서는 ACK에 응답을 실어(Piggyback) 회신

@@ -32,22 +32,22 @@ tags:
 ```mermaid
 flowchart TB
     subgraph Client["클라이언트 / API Gateway"]
-        C_REQ["1. 요청 전송<br/>(Deadline: 3s)"]
+        C_REQ["1. 요청 전송<br/>(Deadline: 3s)"]
     end
 
     subgraph ServiceA["서비스 A (BFF)"]
-        S_A["2. 타이머 구동<br/>(잔여 시간: 2.5s 전파)"]
+        S_A["2. 타이머 구동<br/>(잔여 시간: 2.5s 전파)"]
     end
 
     subgraph ServiceB["서비스 B (Backend)"]
-        S_B["3. DB / 외부 API 연동<br/>(잔여 시간 초과 시즉시 차단)"]
+        S_B["3. DB / 외부 API 연동<br/>(잔여 시간 초과 시즉시 차단)"]
     end
 
     C_REQ -->|HTTP / gRPC| S_A
     S_A -->|Deadline Propagation| S_B
 
     subgraph Monitoring["Resilience & Fault Isolation"]
-        CB["회로차단기 (Circuit Breaker)<br/>- 반복 타임아웃 시 Fail-Fast 수행"]
+        CB["회로차단기 (Circuit Breaker)<br/>- 반복 타임아웃 시 Fail-Fast 수행"]
     end
 
     S_B -.->|Timeout Exceeded| CB
@@ -76,8 +76,8 @@ flowchart TB
 | 비교 항목 | 전통적 고정 타임아웃 (Static Timeout) | 최신 동적/적응형 타임아웃 (Adaptive Timeout) |
 | --- | --- | --- |
 | **설정 방식** | 모든 서비스와 구간에 일괄적인 고정 시간(예: 3초) 적용 | 실시간 네트워크 RTT, 시스템 부하 및 p99 지연 기반 동적 산정 |
-| **네트워크 [[변동성]]** | 네트워크 지연 변동 시 불필요한 타임아웃 또는 장애 확산 발생 | 환경 변화에 유연하게 대응하여 오탐지 및 장애 전파 최소화 |
-| **리소스 효율성** | 획일적 대기로 인해 순간적 부하 분산 처리 능력 저하 | 빠른 Fail-Fast 및 적응형 조절로 시스템 [[처리량]](Throughput) 극대화 |
+| **네트워크 [[01_IT Tech/변동성\|변동성]]** | 네트워크 지연 변동 시 불필요한 타임아웃 또는 장애 확산 발생 | 환경 변화에 유연하게 대응하여 오탐지 및 장애 전파 최소화 |
+| **리소스 효율성** | 획일적 대기로 인해 순간적 부하 분산 처리 능력 저하 | 빠른 Fail-Fast 및 적응형 조절로 시스템 [[01_IT Tech/처리량\|처리량]](Throughput) 극대화 |
 
 ### 나. 최신 동향 및 발전 방향
 
@@ -95,5 +95,5 @@ flowchart TB
   - [[MSA (Micro Service Architecture)]]
   - [[클라우드 네이티브]]
   - [[신뢰성]]
-  - [[처리량]]
+  - [[01_IT Tech/처리량|처리량]]
   - [[EDA|EDA (Event-Driven Architecture)]]

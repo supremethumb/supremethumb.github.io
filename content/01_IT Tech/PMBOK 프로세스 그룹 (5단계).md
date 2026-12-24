@@ -34,10 +34,10 @@ aliases:
 
 ```mermaid
 flowchart LR
-    Init["1. 착수<br/>(Initiating)"] --> Plan["2. 기획<br/>(Planning)"]
-    Plan --> Exec["3. 실행<br/>(Executing)"]
-    Exec --> Close["5. 종료<br/>(Closing)"]
-    subgraph MC ["4. 감시 및 통제 (전 기간)"]
+    Init["1. 착수<br/>(Initiating)"] --> Plan["2. 기획<br/>(Planning)"]
+    Plan --> Exec["3. 실행<br/>(Executing)"]
+    Exec --> Close["5. 종료<br/>(Closing)"]
+    subgraph MC ["4. 감시 및 통제 (전 기간)"]
         direction LR
         M1["성과 측정, 변경 통제"]
     end

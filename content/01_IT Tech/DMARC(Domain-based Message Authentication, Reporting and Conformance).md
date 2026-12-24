@@ -17,7 +17,7 @@ tags:
 | 구분 | 내용 |
 | --- | --- |
 | **등장 배경** | SPF(봉투 발신자 검증)와 DKIM(전자서명 검증)만으로는 사용자에게 노출되는 'Header From' 위조 메일을 완전 차단하기 어려운 한계 극복 |
-| **도메인 소유자 정책 통제** | 인증 실패 메일에 대한 처리 정책(모니터링 `none`, 스팸 격리 `quarantine`, 수신 거부 `reject`)을 [[DNS(Domain Name System)|DNS]] TXT 레코드로 직접 지정 |
+| **도메인 소유자 정책 통제** | 인증 실패 메일에 대한 처리 정책(모니터링 `none`, 스팸 격리 `quarantine`, 수신 거부 `reject`)을 [[DNS(Domain Name System)\|DNS]] TXT 레코드로 직접 지정 |
 | **보고 및 피드백 체계** | 인증 통계 종합 보고서(RUA) 및 위조 시도 포렌식 보고서(RUF)를 수신 서버로부터 제공받아 지속 관리 가능 |
 | **글로벌 의무화 표준** | 구글 Gmail, 야후 등 주요 글로벌 이메일 서비스 사업자의 대량 발송자 대상 DMARC 필수 적용 정책 시행 |
 
@@ -35,14 +35,14 @@ flowchart TD
     Receiver["수신자 메일 서버<br/>(Receiver)"]
     DNS["DNS 서버<br/>(TXT Records)"]
     
-    Sender -- "1. 이메일 발송<br/>(Header From)" --> Receiver
-    Receiver -- "2. 도메인 DNS 질의<br/>(SPF, DKIM, DMARC)" --> DNS
-    DNS -- "3. 레코드 반환<br/>(IP, 공개키, 정책)" --> Receiver
+    Sender -- "1. 이메일 발송<br/>(Header From)" --> Receiver
+    Receiver -- "2. 도메인 DNS 질의<br/>(SPF, DKIM, DMARC)" --> DNS
+    DNS -- "3. 레코드 반환<br/>(IP, 공개키, 정책)" --> Receiver
     
     subgraph DMARC_Validation ["수신 서버 DMARC 검증 프로세스"]
         direction TB
-        Align["4. Identifier Alignment 검증<br/>(Header From ↔ SPF/DKIM 도메인 일치 확인)"]
-        Decision{"5. DMARC 정책 (p=) 적용"}
+        Align["4. Identifier Alignment 검증<br/>(Header From ↔ SPF/DKIM 도메인 일치 확인)"]
+        Decision{"5. DMARC 정책 (p=) 적용"}
         Pass["통과 (Inbox 전달)"]
         Quarantine["격리 (p=quarantine)<br/>스팸함 이동"]
         Reject["거부 (p=reject)<br/>메일 수신 거부"]
@@ -53,7 +53,7 @@ flowchart TD
         Decision -- "Fail" --> Reject
     end
     
-    Receiver -. "6. 인증 결과 보고서 발송<br/>(RUA / RUF)" .-> Sender
+    Receiver -. "6. 인증 결과 보고서 발송<br/>(RUA / RUF)" .-> Sender
 
 ```
 

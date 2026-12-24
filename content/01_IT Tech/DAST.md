@@ -32,9 +32,9 @@ tags:
 flowchart LR
     subgraph DAST_Tool ["DAST 스캐너 (보안 점검 도구)"]
         direction TB
-        Crawler["크롤러 (Web Spider)<br/>- URL 및 파라미터 수집"]
-        Fuzzer["퍼저 (Fuzzer)<br/>- 악성 페이로드 생성"]
-        Analyzer["응답 분석기<br/>- HTTP 상태 및 취약점 판별"]
+        Crawler["크롤러 (Web Spider)<br/>- URL 및 파라미터 수집"]
+        Fuzzer["퍼저 (Fuzzer)<br/>- 악성 페이로드 생성"]
+        Analyzer["응답 분석기<br/>- HTTP 상태 및 취약점 판별"]
         
         Crawler --> Fuzzer
         Fuzzer --> Analyzer
@@ -47,11 +47,11 @@ flowchart LR
         WebApp <--> DB
     end
 
-    Crawler -- "1. 표면 탐색 (Get / Post)" --> WebApp
-    Fuzzer == "2. 공격 페이로드 주입 (SQLi, XSS 등)" ===> WebApp
-    WebApp == "3. 처리 결과 응답 (Error, DB Leak 등)" ===> Analyzer
+    Crawler -- "1. 표면 탐색 (Get / Post)" --> WebApp
+    Fuzzer == "2. 공격 페이로드 주입 (SQLi, XSS 등)" ===> WebApp
+    WebApp == "3. 처리 결과 응답 (Error, DB Leak 등)" ===> Analyzer
     
-    Analyzer -. "4. 취약점 보고서 생성" .-> Report["취약점 리포트<br/>(Vulnerability Report)"]
+    Analyzer -. "4. 취약점 보고서 생성" .-> Report["취약점 리포트<br/>(Vulnerability Report)"]
     
     classDef major fill:#f9f9f9,stroke:#333,stroke-width:2px;
     class DAST_Tool,Target_Env major;

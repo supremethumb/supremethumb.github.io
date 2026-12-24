@@ -39,7 +39,7 @@ flowchart LR
         HA["IPv6 호스트"] -- "IPv6 패킷" --> RA["경계 라우터<br/>(듀얼 스택)"]
     end
     subgraph V4["IPv4 백본"]
-        T["IPv4 헤더 (Protocol 41)<br/>+ IPv6 패킷"]
+        T["IPv4 헤더 (Protocol 41)<br/>+ IPv6 패킷"]
     end
     subgraph V6B["IPv6 망 B"]
         RB["경계 라우터<br/>(듀얼 스택)"] -- "IPv6 패킷" --> HB["IPv6 호스트"]
