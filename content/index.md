@@ -11,7 +11,7 @@ description: "Supreme Note 디지털 가든에 오신 것을 환영합니다. 5�
 <div class="index-intro">
 
 **Welcome to Supreme Note Digital Garden.** 생각의 씨앗을 심고, 연결하고, 키워가는 지식 정원입니다.<br/>
-상단의 3D 지식 은하(Galaxy View)에서 성간 노드를 탐색하거나, 아래 5대 지식 도메인과 10대 IT 테크 마스터 MOC를 통해 체계적인 지식 지도를 확인하세요.
+상단의 지식 지구본에서 노트와 프로젝트를 둘러보거나, 아래 5대 지식 도메인과 10대 IT 테크 마스터 MOC를 통해 체계적인 지식 지도를 확인하세요.
 
 </div>
 

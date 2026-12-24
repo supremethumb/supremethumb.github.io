@@ -6,10 +6,21 @@ import MobileOnly from "./MobileOnly"
 import Flex from "./Flex"
 import ConditionalRender from "./ConditionalRender"
 import GalaxyView from "./GalaxyView"
+import GlobeHero from "./GlobeHero"
 
 export { componentRegistry, defineComponent } from "./registry"
 export { External } from "./external"
 export type { ComponentManifest, RegisteredComponent } from "./registry"
 export type { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
 
-export { Head, Spacer, DesktopOnly, MobileOnly, NotFound, Flex, ConditionalRender, GalaxyView }
+export {
+  Head,
+  Spacer,
+  DesktopOnly,
+  MobileOnly,
+  NotFound,
+  Flex,
+  ConditionalRender,
+  GalaxyView,
+  GlobeHero,
+}
