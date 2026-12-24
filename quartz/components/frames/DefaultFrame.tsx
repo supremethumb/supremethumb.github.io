@@ -1,11 +1,11 @@
 import { PageFrame, PageFrameProps } from "./types"
 import HeaderConstructor from "../Header"
-import GalaxyViewConstructor from "../GalaxyView"
+import GlobeHeroConstructor from "../GlobeHero"
 import { componentRegistry } from "../registry"
 
 const Header = HeaderConstructor()
-const GalaxyView = GalaxyViewConstructor()
-componentRegistry.register("GalaxyView", GalaxyViewConstructor, "internal")
+const GlobeHero = GlobeHeroConstructor()
+componentRegistry.register("GlobeHero", GlobeHeroConstructor, "internal")
 
 /**
  * The default page frame — three-column layout with left sidebar, center
@@ -29,7 +29,7 @@ export const DefaultFrame: PageFrame = {
 
     return (
       <>
-        {isIndex && <GalaxyView {...componentData} />}
+        {isIndex && <GlobeHero {...componentData} />}
         <div class="left sidebar">
           {left.map((BodyComponent) => (
             <BodyComponent {...componentData} />
