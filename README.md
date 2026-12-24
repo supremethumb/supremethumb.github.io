@@ -1,17 +1,42 @@
-# Quartz v5
+# Supreme Note
 
-> “[One] who works with the door open gets all kinds of interruptions, but [they] also occasionally gets clues as to what the world is and what might be important.” — Richard Hamming
+**https://supremethumb.github.io/**
 
-Quartz is a set of tools that helps you publish your [digital garden](https://jzhao.xyz/posts/networked-thought) and notes as a website for free.
+검색과 서비스 경험을 기획하고, AI와 함께 직접 만들어 보는 기획자 SupremeThumb의 디지털 가든입니다.
+지금은 공부하며 정리한 지식 노트가 중심이고, 앞으로는 AI와 함께 만든 것과 그 과정의 경험을 하나씩 더해 갑니다.
 
-🔗 Read the documentation and get started: https://quartz.jzhao.xyz/
+## 무엇이 있나
 
-[Join the Discord Community](https://discord.gg/cRFFHYye7t)
+| 영역                 | 내용                                                        | 노트 수  |
+| -------------------- | ----------------------------------------------------------- | -------- |
+| IT & 테크            | 정보관리기술사 10대 지식 체계 (AI, 보안, 소프트웨어공학 등) | 약 1,050 |
+| 경제 & 금융          | 거시경제 지표, 통화정책, 금리·채권, 환율, 가치투자          | 약 830   |
+| 경영 & 프로젝트 관리 | PMBOK 7판 원칙과 성과 영역                                  | 약 400   |
+| UX & UI 디자인       | 사용자 리서치, 서비스 기획(IA·CJM·Flow), 성장 지표          | 약 200   |
+| 인문학 & 철학        | 제텔카스텐, 문명사, 고전, 심리학                            | 약 60    |
 
-## Sponsors
+메인 화면의 **3D 지식 은하**에서는 노트 하나가 별 하나이고, 서로 연결된 노트는 빛의 선으로 이어집니다.
 
-<p align="center">
-  <a href="https://github.com/sponsors/jackyzha0">
-    <img src="https://cdn.jsdelivr.net/gh/jackyzha0/jackyzha0/sponsorkit/sponsors.svg" />
-  </a>
-</p>
+## 앞으로 더할 것
+
+- **만든 것 (Lab)**: AI와 함께 만든 게임, 앱, 도구의 프로젝트 카드와 제작 기록
+- 각 제작 기록은 문제, AI에게 맡긴 것, 직접 판단한 것, 결과, 다음 순서로 씁니다
+- 제작 기록은 관련된 지식 노트와 연결되어, 은하에서도 함께 보이게 할 예정입니다
+
+## 만든 방법
+
+- [Quartz v5](https://quartz.jzhao.xyz/) 기반 정적 사이트, GitHub Pages로 배포
+- 원고는 Obsidian에서 쓰고 `content/` 폴더에 둡니다
+- 3D 지식 은하는 three.js로 직접 만든 컴포넌트입니다 (`quartz/components/GalaxyView.tsx`)
+
+## 로컬에서 실행
+
+```bash
+npm ci
+npm run install-plugins
+npx quartz build --serve
+```
+
+## 라이선스
+
+사이트 코드는 [Quartz](https://github.com/jackyzha0/quartz)를 바탕으로 하며 MIT 라이선스를 따릅니다 (`LICENSE.txt`).
