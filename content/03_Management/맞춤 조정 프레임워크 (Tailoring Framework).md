@@ -45,4 +45,4 @@ book_page: 137
 - [[방법론]]
 - [[프로젝트]]
 - [[불확실성]]
-- [[00_03_Management_MOC|📋 03. Management MOC (색인)]]
+- [[00_03_Management_MOC|03. Management MOC (색인)]]

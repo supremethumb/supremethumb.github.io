@@ -91,9 +91,9 @@ flowchart TB
 
 ---
 
-### 🔗 연관 토픽
+### 연관 토픽
 
-- **소속 도메인**: [[00_컴퓨터구조_MOC|💻 컴퓨터구조]]
+- **소속 도메인**: [[00_컴퓨터구조_MOC|컴퓨터구조]]
 - **세부 분류**: `2. 캐시 & 메모리 계층 구조 · 스토리지`
 - **핵심 연관 토픽**:
   - [[PCI Express (Peripheral Component Interconnect Express)]]

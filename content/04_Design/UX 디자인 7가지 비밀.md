@@ -211,7 +211,7 @@ description: "시스템 관점에서 UX 디자인을 넓게 본다"
 
 ## 관련 노트
 
-- [[04_Design/00_04_Design_MOC|🎨 UX & UI 디자인 마스터 MOC]]
+- [[04_Design/00_04_Design_MOC|UX & UI 디자인 마스터 MOC]]
 - [[Custom CSS|Custom CSS]] — 공유 키워드: `UI`, `UX`, `디자인`
 - [[GUI|GUI]] — 공유 키워드: `UI`, `UX`, `ux`
 - [[UI|UI]] — 공유 키워드: `UI`, `UX`, `디자인`

@@ -42,4 +42,4 @@ book_page: 243
 - [[프로젝트관리지식체계(PMBOK)]]
 - [[요구사항]]
 - [[이해관계자]]
-- [[00_03_Management_MOC|📋 03. Management MOC (색인)]]
+- [[00_03_Management_MOC|03. Management MOC (색인)]]

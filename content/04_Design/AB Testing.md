@@ -24,4 +24,4 @@ description: "마케팅과 웹 분석에서, A/B 테스트(버킷 테스트 또�
 
 ## 관련 노트
 
-- [[04_Design/00_04_Design_MOC|🎨 UX & UI 디자인 마스터 MOC]]
+- [[04_Design/00_04_Design_MOC|UX & UI 디자인 마스터 MOC]]

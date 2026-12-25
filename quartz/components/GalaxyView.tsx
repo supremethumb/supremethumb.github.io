@@ -146,7 +146,7 @@ export default (() => {
               class="action-pill-btn"
               title="5대 도메인 & MOC 대시보드로 스크롤"
             >
-              <span>📚 지식 허브</span>
+              <span>지식 허브</span>
             </button>
             <button id="btn-wander" class="action-pill-btn" title="랜덤 지식 노드로 날아가기">
               <span>Wander 탐험</span>

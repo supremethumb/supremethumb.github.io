@@ -46,4 +46,4 @@ book_page: 239
 - [[이해관계자]]
 - [[기획 성과영역]]
 - [[측정 성과영역]]
-- [[00_03_Management_MOC|📋 03. Management MOC (색인)]]
+- [[00_03_Management_MOC|03. Management MOC (색인)]]
