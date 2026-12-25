@@ -25,7 +25,7 @@ book_page: 329
 
 - [[인플레이션]]
 - [[통화정책]]
-- [[02_Economics/00_02_Economics_MOC|📈 경제 & 금융 마스터 MOC]]
+- [[02_Economics/00_02_Economics_MOC|경제 & 금융 마스터 MOC]]
 
 ## 출처
 - 한국은행 『경제금융용어 800선』 (도서 329페이지)

@@ -39,4 +39,4 @@ book_page: 161
 ## 연관 개념 (Related Concepts)
 
 - [[변경관리]]
-- [[00_03_Management_MOC|📋 03. Management MOC (색인)]]
+- [[00_03_Management_MOC|03. Management MOC (색인)]]

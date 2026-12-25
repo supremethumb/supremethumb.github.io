@@ -10,14 +10,14 @@ tags:
 description: "제텔카스텐 지식 관리 철학, 사피엔스 문명사, 동서양 철학 고전 및 심리학·자기성찰을 포괄하는 61개 인문 지식 노트 통합 인덱스"
 ---
 
-# 📖 인문학 & 철학 마스터 MOC (Master Map of Content)
+# 인문학 & 철학 마스터 MOC (Master Map of Content)
 
 > **Welcome to Humanities & Philosophy Knowledge Base**  
 > 생각의 씨앗을 심고 상호 연결하는 **제텔카스텐(Zettelkasten)** 지식 관리 철학과 인류 문명사, 동서양 철학 고전, 인간 심리 및 자기성찰을 집대성한 **61개** 인문 지식 노트의 통합 인덱스입니다.
 
 ---
 
-## 🗺️ 지식 탐구 및 사유 체계
+## 지식 탐구 및 사유 체계
 
 ```mermaid
 flowchart TD
@@ -29,7 +29,7 @@ flowchart TD
 
 ---
 
-## 📑 핵심 분류 체계 및 주요 토픽
+## 핵심 분류 체계 및 주요 토픽
 
 ### 1. 지식 관리 & 생각의 도구 (Knowledge Thinking)
 * **디지털 가든 & 제텔카스텐**: [[05_Humanities/제텔카스텐|제텔카스텐 지식 관리 원칙]], [[05_Humanities/생각의 탄생|생각의 탄생]]
@@ -52,7 +52,7 @@ flowchart TD
 
 ---
 
-## 🔤 전체 노트 색인 (61개)
+## 전체 노트 색인 (61개)
 
 이 도메인의 모든 노트를 첫 글자 순으로 연결한 색인입니다.
 
@@ -114,7 +114,7 @@ flowchart TD
 
 ---
 
-## 🧭 빠른 이동 및 관련 도메인
-- [[index|🏠 Supreme Note 디지털 가든 홈]]
-- [[01_IT Tech/00_02_IT_Tech_MOC|🌐 IT & 테크 10대 도메인 마스터 MOC]]
-- [[02_Economics/00_02_Economics_MOC|📈 경제 & 금융 마스터 MOC]]
+## 빠른 이동 및 관련 도메인
+- [[index|Supreme Note 디지털 가든 홈]]
+- [[01_IT Tech/00_02_IT_Tech_MOC|IT & 테크 10대 도메인 마스터 MOC]]
+- [[02_Economics/00_02_Economics_MOC|경제 & 금융 마스터 MOC]]

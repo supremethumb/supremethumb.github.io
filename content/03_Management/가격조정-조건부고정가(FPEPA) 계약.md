@@ -46,4 +46,4 @@ Contract(FPEPA). 고정가 계약의 일종이면서 특정 상품의 원가 상
 - [[이해관계자]]
 - [[기획 성과영역]]
 - [[측정 성과영역]]
-- [[00_03_Management_MOC|📋 03. Management MOC (색인)]]
+- [[00_03_Management_MOC|03. Management MOC (색인)]]

@@ -26,7 +26,7 @@ COFIX(Cost of Funds Index)는 은행이 조달한 자금의 평균금리를 나�
 - [[양도성예금증서(CD)]]
 - [[전환사채(CB)]]
 - [[금융채]]
-- [[02_Economics/00_02_Economics_MOC|📈 경제 & 금융 마스터 MOC]]
+- [[02_Economics/00_02_Economics_MOC|경제 & 금융 마스터 MOC]]
 
 ## 출처
 - 한국은행 『경제금융용어 800선』 (도서 261페이지)

@@ -48,4 +48,4 @@ book_page: 253
 - [[요구사항]]
 - [[이해관계자]]
 - [[팀 성과영역]]
-- [[00_03_Management_MOC|📋 03. Management MOC (색인)]]
+- [[00_03_Management_MOC|03. Management MOC (색인)]]

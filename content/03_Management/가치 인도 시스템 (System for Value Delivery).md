@@ -39,4 +39,4 @@ book_page: 7
 - [[포트폴리오]]
 - [[프로그램]]
 - [[프로젝트]]
-- [[00_03_Management_MOC|📋 03. Management MOC (색인)]]
+- [[00_03_Management_MOC|03. Management MOC (색인)]]

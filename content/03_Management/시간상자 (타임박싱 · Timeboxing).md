@@ -40,4 +40,4 @@ book_page: 61
 - [[일일 스탠드업]]
 - [[프로젝트]]
 - [[스프린트]]
-- [[00_03_Management_MOC|📋 03. Management MOC (색인)]]
+- [[00_03_Management_MOC|03. Management MOC (색인)]]
