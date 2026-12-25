@@ -13,10 +13,11 @@ import {
   ground,
   noteU,
   still,
+  CELL,
   strHash,
 } from "./world"
 import { FOLDERS, MOC, readNotes } from "./notes"
-import { make } from "./sprites"
+import { GEM } from "./sprites"
 
 const PLACES = {
   about: {
@@ -53,7 +54,6 @@ export function startHome(hero, index) {
   hero.querySelectorAll("[data-total]").forEach((e) => (e.textContent = total))
 
   const w = new World($("world"), hero, {
-    depth: 150,
     clouds: [0.4, 0.74],
     scale: (a, b) => (a < 700 ? 2 : Math.max(2, Math.round(Math.min(a / 460, b / 290)))),
     top: (a) => (a < 700 ? 0.62 : 0.63),
@@ -93,13 +93,13 @@ export function startHome(hero, index) {
     else if (PLACES[o.id]) Object.assign(o, PLACES[o.id])
   }
 
-  const me = new Walker(20, "kid", 17),
-    cub = new Walker(-6, "tiger", 11)
+  const me = new Walker(24, "kid"),
+    cub = new Walker(-6, "tiger")
   const herd = LANDS.flatMap((L) =>
     L.pet === "tiger"
       ? []
       : [0.3, 0.7].map((k) =>
-          Object.assign(new Walker(L.a + L.len * k, L.pet, 11), {
+          Object.assign(new Walker(L.a + L.len * k, L.pet), {
             home: L.a + L.len * k,
             wait: hash(L.a + k) * 4,
           }),
@@ -126,67 +126,45 @@ export function startHome(hero, index) {
   } catch {}
   if (back) {
     const n = NOTES.findIndex((x) => x.slug === back)
-    const u = n >= 0 ? (gems[n].up ? gems[n].up.u - 14 : gems[n].u) : Number(back)
+    const u = n >= 0 ? (gems[n].up ? gems[n].up.u - 20 : gems[n].u) : Number(back)
     if (Number.isFinite(u)) {
       me.u = u
-      cub.u = u - 25
+      cub.u = u - 30
     }
   }
   w.cam = me.u
-  const gemArt = LANDS.map((L) =>
-    make(
-      12,
-      14,
-      (g) => {
-        g.t(6, 0, 5, 5, "#fffbe0", -1)
-        g.t(6, 0, 5, 5, L.gem, 1)
-        for (let j = 0; j < 8; j++) {
-          const k = Math.max(1, Math.round(5 * (1 - j / 8)))
-          g.r(6 - k, 5 + j, k, 1, L.gem)
-          g.r(6, 5 + j, k, 1, L.top[1])
-        }
-        g.r(3, 4, 1, 4, "#ffffff")
-      },
-      0.8,
-      6,
-      7,
-    ),
-  )
+  const gemArt = LANDS.map((L) => GEM(L.gem, L.top[1]))
 
   function draw() {
     w.drawSky()
     w.drawThings(false)
     w.drawGround()
-    const { cx, W, H, K, time } = w,
-      s = Math.max(1, Math.round(K * 0.9))
+    const { cx, W, H, K, C, time } = w
     for (let i = 0; i < gems.length; i++) {
       const g = gems[i]
       if (Math.abs(near(g.u, w.cam)) * K > W * 0.8) {
         g.x = null
         continue
       }
-      const [x, y] = w.at(g.u, -g.d)
+      const [x, y, a] = w.at(g.u, -g.d)
       g.x = x
       g.y = y
       if (x < 0 || y < 0 || x >= W || y >= H) continue
       const got = found.has(NOTES[i].slug),
-        tw = 0.5 + 0.5 * Math.sin(time * 0.9 + g.p * 4),
-        X = Math.round(x),
-        Y = Math.round(y)
+        on = got || i === hover,
+        tw = on ? 1 : (0.5 + 0.5 * Math.sin(time * 0.9 + g.p * 4)) ** 4,
+        s = C * (0.42 + 0.5 * tw)
+      cx.setTransform(1, 0, 0, 1, x, y)
+      cx.rotate(a)
       cx.fillStyle = got ? "#fffbe0" : LANDS[NOTES[i].land].gem
-      cx.globalAlpha = got || i === hover ? 1 : 0.3 + 0.7 * tw ** 4
-      cx.fillRect(X, Y, s, s)
-      if (got || i === hover || tw > 0.97) {
-        cx.globalAlpha *= 0.7
-        cx.fillRect(X - s, Y, s * 3, s)
-        cx.fillRect(X, Y - s, s, s * 3)
-      }
+      cx.globalAlpha = 0.3 + 0.7 * tw
+      cx.fillRect(-s / 2, -s / 2, s, s)
       if (i === hover) {
-        cx.fillRect(X - s * 3, Y, s * 7, s)
-        cx.fillRect(X, Y - s * 3, s, s * 7)
+        cx.fillRect(-C * 1.5, -C / 2, C * 3, C)
+        cx.fillRect(-C / 2, -C * 1.5, C, C * 3)
       }
     }
-    cx.globalAlpha = 1
+    w.home()
     for (const h of herd) h.draw(w)
     cub.draw(w)
     me.draw(w)
@@ -196,7 +174,7 @@ export function startHome(hero, index) {
       const q = Math.min(1, pop.t / 0.55),
         e = 1 + 2.2 * (q - 1) ** 3 + 1.2 * (q - 1) ** 2
       w.put(gemArt[pop.land], me.u + me.dir * 9 * (1 - e), {
-        lift: 34 * e + Math.sin(time * 3) * 1.2,
+        lift: 40 * e + Math.sin(time * 3) * 1.2,
         tilt: Math.sin(time * 2) * 0.12,
       })
     }
@@ -213,12 +191,12 @@ export function startHome(hero, index) {
       if ((was < 0.56 && me.dig >= 0.56) || (was < 0 && q >= 0.56))
         for (let i = 0; i < 12; i++)
           w.puff({
-            u: me.u + me.dir * 13,
+            u: me.u + me.dir * 20,
             h: ground(me.u) - R0,
             vu: me.dir * (6 - Math.random() * 34),
-            vh: 34 + Math.random() * 40,
+            vh: 40 + Math.random() * 44,
             g: 150,
-            size: 1 + Math.random() * 1.4,
+            size: 0.6 + Math.random() * 0.7,
             life: 0.9,
             c: Math.random() < 0.3 ? LANDS[landAt(me.u)].top[1] : LANDS[landAt(me.u)].soil,
           })
@@ -234,7 +212,7 @@ export function startHome(hero, index) {
             vu: (Math.random() - 0.5) * 46,
             vh: 26 + Math.random() * 36,
             g: 60,
-            size: 1,
+            size: 0.6,
             life: 0.9,
             c: i % 2 ? LANDS[NOTES[k].land].gem : "#fffbe0",
           })
@@ -265,8 +243,8 @@ export function startHome(hero, index) {
           h: ground(me.u) - R0 + 0.5,
           vu: -me.dir * (5 + Math.random() * 8),
           vh: 4 + Math.random() * 6,
-          size: 1.2,
-          grow: 1,
+          size: 0.7,
+          grow: 0.9,
           life: 0.45,
           c: LANDS[landAt(me.u)].top[1],
           a: 0.7,
@@ -302,7 +280,7 @@ export function startHome(hero, index) {
     w.rush = Math.abs(me.v) > 120
 
     let hit = null,
-      hd = 18
+      hd = 24
     for (const o of things) {
       if (!o.title) continue
       const d = Math.abs(near(o.u, me.u)) - (o.big ? 8 : 0)
@@ -320,7 +298,10 @@ export function startHome(hero, index) {
     if (tagged) {
       const [x, y] = w.at(
           tagged.u,
-          ground(tagged.u) - R0 + tagged.img.h + (tagged.sails || tagged.flag ? 14 : 5),
+          // 이름표가 아이 얼굴을 가리지 않게 머리 위로 띄운다
+          ground(tagged.u) -
+            R0 +
+            Math.max(42, tagged.img.h * CELL + (tagged.sails || tagged.flag ? 10 : 4)),
         ),
         half = $("tag").offsetWidth / 2 + 8
       $("tag").style.transform =
@@ -395,7 +376,7 @@ export function startHome(hero, index) {
     closeCard()
     const s = Math.sign(near(o.u, me.u)) || 1
     walk(
-      o.u - s * 14,
+      o.u - s * 20,
       () => {
         me.dir = s
         openThing(o)
@@ -446,13 +427,18 @@ export function startHome(hero, index) {
       u = w.cam + Math.atan2(dx, -dy) * R0
     const g = ground(u) - R0
     for (const b of [...herd, cub])
-      if (Math.abs(near(b.u, u)) < 11 && h > g - 2 && h < g + 17) return { pet: b }
+      if (Math.abs(near(b.u, u)) < 13 && h > g - 2 && h < g + 24) return { pet: b }
     let hit = null,
       hd = 99
     for (const o of things) {
       if (!o.title) continue
       const d = Math.abs(near(o.u, u)) * (1 + h / R0)
-      if (d < o.img.w / 2 && d < hd && h > g - 3 && h < ground(o.u) - R0 + o.img.h + 2) {
+      if (
+        d < (o.img.w * CELL) / 2 &&
+        d < hd &&
+        h > g - 3 &&
+        h < ground(o.u) - R0 + o.img.h * CELL + 2
+      ) {
         hit = o
         hd = d
       }
@@ -564,7 +550,7 @@ export function startHome(hero, index) {
       b.onclick = () => {
         closeCard()
         const s = things.find((t) => t.id === "map" && t.land === i)
-        walk(s ? s.u + 16 : L.a + L.len / 2, null, true)
+        walk(s ? s.u + 22 : L.a + L.len / 2, null, true)
       }
       return b
     }),

@@ -12,13 +12,11 @@ import {
   R0,
   still,
   BAYER,
-  pack,
-  mod,
 } from "./world"
 import { SIGN, FLAG } from "./sprites"
 import { landOfSlug } from "./notes"
 
-const PAGE = [29, 23, 36] // --pl-page와 같은 색
+const PAGE = "rgb(29,23,36)" // --pl-page와 같은 색
 export function startNote(box, slug) {
   const known = landOfSlug(slug),
     land = known < 0 ? 4 : known,
@@ -42,27 +40,38 @@ export function startNote(box, slug) {
     } catch {}
   })
 
+  let fog = null
   const w = new World(box.querySelector("canvas"), box, {
     depth: 46,
-    radius: 6000,
+    flat: true,
     clouds: [0.12, 0.42],
     noSun: false,
-    scale: (a) => (a > 2400 ? 3 : 2),
+    scale: (a) => Math.max(2, Math.ceil(a / 1300)),
     top: (a) => (a < 700 ? 0.6 : 0.62),
     lowSun: () => -24,
     // 흙이 글 읽는 바탕색으로 녹아든다
     melt(w) {
-      const n = Math.round(24 * w.K)
-      for (let y = Math.max(0, w.H - n); y < w.H; y++) {
-        const q = (y - (w.H - n)) / (n - 2)
-        for (let x = 0; x < w.W; x++)
-          if (q > BAYER[(y & 3) * 4 + (x & 3)]) w.buf[y * w.W + x] = pack(...PAGE)
+      const n = 7,
+        y = Math.round(w.H - n * w.C)
+      if (fog?.width !== w.W || fog.C !== w.C) {
+        fog = document.createElement("canvas")
+        fog.width = w.W
+        fog.height = Math.ceil(n * w.C)
+        fog.C = w.C
+        const x = fog.getContext("2d"),
+          s = Math.ceil(w.C)
+        x.fillStyle = PAGE
+        for (let j = 0; j < n; j++)
+          for (let i = 0; i * w.C < w.W; i++)
+            if (j === n - 1 || (j + 0.5) / (n - 1) > BAYER[(j & 3) * 4 + (i & 3)])
+              x.fillRect(Math.round(i * w.C), Math.round(j * w.C), s, s)
       }
+      w.cx.drawImage(fog, 0, y)
     },
   })
-  const me = new Walker(u, "kid", 17),
-    cub = new Walker(u - 25, "tiger", 11)
-  const pet = L.pet === "tiger" ? null : Object.assign(new Walker(u + 62, L.pet, 11), { wait: 1 })
+  const me = new Walker(u, "kid"),
+    cub = new Walker(u - 30, "tiger")
+  const pet = L.pet === "tiger" ? null : Object.assign(new Walker(u + 62, L.pet), { wait: 1 })
   w.cam = u
   let rest = 2.5
   function top(dt) {
@@ -95,8 +104,8 @@ export function startNote(box, slug) {
     article = document.querySelector(".center article")
   let road = null,
     goal = 0,
-    walker = new Walker(0, "kid", 17),
-    pup = new Walker(-24, "tiger", 11),
+    walker = new Walker(0, "kid"),
+    pup = new Walker(-30, "tiger"),
     len = 100,
     done = false,
     quiet = 0
@@ -117,22 +126,20 @@ export function startNote(box, slug) {
     }
     road = new World(path.querySelector("canvas"), path, {
       depth: 14,
-      radius: 90000,
+      flat: true,
       clouds: [0, 0],
       noSun: true,
-      scale: (a) => (a > 2400 ? 2.4 : a < 700 ? 1.2 : 1.5),
+      scale: (a) => Math.max(1.5, Math.ceil(a / 650) / 2),
       top: () => 0.8,
     })
     road.setSky("day", true)
     road.things = []
-    road.edge = pack(20, 14, 24)
     const mid = L.a + L.len / 2
     len = road.W / road.K / 2 - 34
     road.cam = mid
     road.mid = mid
     walker.u = mid - len + measure() * len * 2
-    pup.u = walker.u - 24
-    w.setSky(w.sky, true)
+    pup.u = walker.u - 30
   }
   function foot(dt) {
     goal = road.mid - len + measure() * len * 2
@@ -154,8 +161,10 @@ export function startNote(box, slug) {
     if (quiet > 6 && road.time % 0.25 > dt) return // 멈춰 있을 때는 드물게 그린다
     road.cx.clearRect(0, 0, road.W, road.H)
     road.drawGround()
-    road.put(sign, road.mid + len + 16, { lift: -1 })
-    if (done) road.put(FLAG[Math.floor(road.time * 11) & 7], road.mid + len + 16, { oy: 26 })
+    road.put(sign, road.mid + len + 16)
+    if (done && road.frame(road.mid + len + 16, ground(road.mid + len + 16) - R0))
+      road.wave(FLAG, -1, -14, (i) => Math.sin(i * 0.8 - road.time * 6) * Math.min(0.9, i * 0.16))
+    road.home()
     pup.draw(road)
     walker.draw(road)
   }

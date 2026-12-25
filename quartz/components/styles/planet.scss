@@ -134,7 +134,7 @@ body[data-land="hum"] {
     position: absolute;
     left: 0;
     top: 0;
-    image-rendering: pixelated;
+    image-rendering: auto;
     touch-action: pan-y;
     opacity: 0;
     transition: opacity 0.5s;
@@ -692,7 +692,7 @@ body[data-slug="index"] article {
     position: absolute;
     left: 0;
     top: 0;
-    image-rendering: pixelated;
+    image-rendering: auto;
   }
   a,
   .pl-where {
@@ -747,7 +747,7 @@ body[data-slug="index"] article {
     position: absolute;
     left: 0;
     top: 0;
-    image-rendering: pixelated;
+    image-rendering: auto;
   }
   &.on {
     opacity: 1;
