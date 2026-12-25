@@ -940,7 +940,8 @@ async function startGlobe(root: HTMLElement): Promise<() => void> {
       cx = w / 2
       cy = h - w * 0.5
     } else {
-      cx = w * 0.72
+      // on very wide screens the globe stays near the centered column instead of drifting right
+      cx = w / 2 + Math.min(w * 0.22, 480)
       cy = h * 0.6
       R = Math.min(w * 0.34, cy / 1.22, 640)
     }

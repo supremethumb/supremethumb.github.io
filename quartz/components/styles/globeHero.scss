@@ -8,9 +8,27 @@ $gh-ink-2: #9aa6bf;
 $gh-ink-3: #6b7690;
 $gh-line: rgba(232, 236, 245, 0.12);
 $gh-amber: #f2b45a;
+$gh-col: 1500px;
 
 body[data-slug="index"] {
   background: #060a16 !important;
+}
+
+/* Screens wider than the 1500px page column. The hero background stays full width, so the
+   page itself must not be capped (that pushed the 100vw hero to the right). The column that
+   holds the text is capped instead. */
+@media (min-width: 1501px) {
+  body[data-slug="index"] .page {
+    max-width: none;
+
+    > #quartz-body > .center,
+    > #quartz-body footer {
+      min-width: 0 !important;
+      max-width: $gh-col !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+    }
+  }
 }
 
 .globe-hero {
@@ -447,6 +465,28 @@ body[data-slug="index"] {
     .hint {
       font-size: 12px;
       color: $gh-ink-3;
+    }
+  }
+
+  /* wide screens: keep the bars on the centered column (globe position: size() in globeHero.inline.ts) */
+  @media (min-width: 1501px) {
+    background: radial-gradient(
+      min(85%, 1830px) 70% at calc(50% + min(26%, 560px)) 74%,
+      #14214b 0%,
+      $gh-bg 50%,
+      #060a16 100%
+    );
+
+    .gh-top {
+      padding-left: calc(50% - #{$gh-col * 0.5} + 48px);
+      padding-right: calc(50% - #{$gh-col * 0.5} + 48px);
+    }
+    .gh-loading {
+      left: calc(50% - #{$gh-col * 0.5} + 48px);
+    }
+    .gh-chips {
+      right: calc(50% - #{$gh-col * 0.5} + 48px);
+      max-width: 900px;
     }
   }
 
