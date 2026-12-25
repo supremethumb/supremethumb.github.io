@@ -600,6 +600,8 @@ export function startHome(hero, index) {
   ro.observe(hero)
   let prev = 0,
     seen = true,
+    pace = 0.016,
+    slow = 0,
     raf = 0
   const io = new IntersectionObserver(([e]) => {
     seen = e.isIntersecting
@@ -608,6 +610,12 @@ export function startHome(hero, index) {
   const frame = (t) => {
     const dt = Math.min(0.05, (t - prev) / 1000 || 0)
     prev = t
+    // 느린 기기에서는 한 번만 그리는 점을 묶어 움직임을 지킨다
+    pace += (dt - pace) * 0.02
+    if (pace > 0.025 && ++slow > 60 && !w.coarse) {
+      w.coarse = 1
+      w.size()
+    }
     if (seen) {
       tick(dt)
       draw()

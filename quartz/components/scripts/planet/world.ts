@@ -300,7 +300,7 @@ export class World {
     const S = this.opt.scale(w, h)
     // 화면이 아주 크면 점을 묶어 그린다. 도트 한 칸이 커서 차이가 보이지 않는다
     const over = Math.max(1, Math.ceil(Math.sqrt((w * h * dpr * dpr) / 4e6)))
-    const P = over / dpr
+    const P = (over + (this.coarse || 0)) / dpr
     this.S = S
     this.P = P
     this.K = S / P // 행성의 1이 캔버스에서 몇 점인지
