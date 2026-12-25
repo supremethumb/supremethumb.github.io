@@ -5,7 +5,8 @@ configuration:
   enableSPA: true
   enablePopovers: true
   analytics:
-    provider: plausible
+    provider: google
+    tagId: G-VFDVSS88S8
   locale: ko-KR
   baseUrl: supremethumb.github.io
   ignorePatterns:
@@ -211,6 +212,8 @@ plugins:
         지식 정원: https://supremethumb.github.io/
         소개: https://supremethumb.github.io/about
         GitHub: https://github.com/supremethumb
+        개인정보처리방침: https://supremethumb.github.io/blog-privacy
+        통계 설정: https://supremethumb.github.io/blog-privacy#analytics-settings
     layout:
       position: footer
       priority: 50

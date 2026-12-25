@@ -1,0 +1,116 @@
+// 동의 창: 픽셀 행성의 노트 카드와 같은 종이판. 색과 글꼴은 planet.scss의 --pl-* 값을 쓴다.
+// <body> 밖(<html> 바로 아래)에 붙으므로 body에 정의된 값은 쓸 수 없다.
+.analytics-consent {
+  --clearance: 0px;
+  --zoom: 1;
+
+  position: fixed;
+  right: 1rem;
+  bottom: calc(var(--clearance) / var(--zoom) + 1rem);
+  // Above the page, below the navigation progress bar (9999).
+  z-index: 1000;
+  width: min(24rem, calc(100vw - 2rem));
+  max-height: calc((100dvh - var(--clearance)) / var(--zoom) - 2rem);
+  overflow-y: auto;
+  padding: 1.25rem;
+  color: #30242f;
+  background: var(--pl-cream);
+  border: 4px solid var(--pl-ink);
+  box-shadow: inset 0 0 0 4px #d9a55e;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+
+  &:focus {
+    outline: none;
+  }
+
+  // custom.scss sets heading, paragraph and link styles with !important.
+  h2 {
+    margin: 0 0 0.5rem !important;
+    font-family: var(--pl-font) !important;
+    font-size: 1.125rem !important;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--pl-ink) !important;
+  }
+
+  p {
+    margin: 0 0 0.75rem;
+    color: inherit !important;
+  }
+
+  details {
+    margin-bottom: 0.5rem;
+  }
+
+  summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.35rem 0.75rem;
+    margin: 0.5rem 0 0.75rem;
+    font-size: 0.8125rem;
+  }
+
+  dt {
+    color: #8a3d2c;
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  a {
+    font-weight: 600;
+    color: #8a3d2c !important;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  // Both choices look the same on purpose: declining must be as easy as agreeing.
+  .analytics-consent-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 1rem 3px 3px;
+  }
+
+  .pl-btn {
+    justify-content: center;
+  }
+
+  summary:focus-visible,
+  a:focus-visible,
+  button:focus-visible {
+    outline: 3px solid var(--pl-ink);
+    outline-offset: 5px;
+  }
+
+  @media (min-width: 2400px) {
+    --zoom: 1.6;
+    zoom: var(--zoom);
+  }
+}
+
+// On note pages, clear the path that the character walks along the bottom of the screen.
+// note.ts sets --pl-path-height. The footer holds the link that reopens this banner.
+body:not([data-slug="index"]) {
+  ~ .analytics-consent {
+    --clearance: var(--pl-path-height, 0px);
+  }
+  footer {
+    padding-bottom: var(--pl-path-height, 0px);
+  }
+}
+
+@media print {
+  .analytics-consent {
+    display: none;
+  }
+}

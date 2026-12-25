@@ -85,7 +85,7 @@ SupremeThumb(이하 '개발자')이 만든 게임 **The Turning Lands**(오행 �
 
 ## 7. 지금 보고 계신 이 웹사이트
 
-이 글이 있는 블로그는 게임과 별개입니다. 블로그는 쿠키를 쓰지 않는 방문 통계 도구 [Plausible](https://plausible.io/data-policy)을 쓰며, [GitHub Pages](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement)에 올라가 있어 GitHub가 보안을 위해 방문자의 IP 주소를 기록할 수 있습니다.
+이 글이 있는 블로그는 게임과 별개입니다. 블로그는 방문하는 분이 동의한 경우에만 Google 애널리틱스로 방문 통계를 모으며, 자세한 내용은 [블로그의 개인정보처리방침](/blog-privacy)에 있습니다. 블로그는 [GitHub Pages](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement)에 올라가 있어 GitHub가 보안을 위해 방문자의 IP 주소를 기록할 수 있습니다.
 
 ## 8. 문의
 
