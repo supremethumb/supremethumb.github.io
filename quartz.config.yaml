@@ -6,7 +6,7 @@ configuration:
   enablePopovers: true
   analytics:
     provider: google
-    tagId: G-XXXXXXXXXX
+    tagId: G-VFDVSS88S8
   locale: ko-KR
   baseUrl: supremethumb.github.io
   ignorePatterns:
