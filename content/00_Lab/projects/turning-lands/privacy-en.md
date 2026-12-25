@@ -46,7 +46,7 @@ On a public web address the game asks once whether it may send play statistics. 
 | What the game sends | Stages played, difficulty, results, times, where you stop, game version and language |
 | What Google also receives | Device type, browser, language, country, time of visit, and a random ID kept in a cookie |
 | Legal basis | Your consent |
-| Kept for | 2 months for play events, and 14 months from your last visit for data tied to the random ID. Google Analytics then deletes them automatically. Combined totals that identify no one may be kept longer |
+| Kept for | 14 months for play events, and 14 months from your last visit for data tied to the random ID. Google Analytics then deletes them automatically. Combined totals that identify no one may be kept longer |
 
 No name, email or advertising ID is collected. The statistics are not sold and not used for ads.
 
