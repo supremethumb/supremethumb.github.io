@@ -23,7 +23,7 @@ SWIFT(Society for Worldwide Interbank Financial Telecommunication)는 금융거 
 - [[거액지급시스템]]
 - [[CLS은행]]
 - [[중앙은행]]
-- [[02_Economics/00_02_Economics_MOC|📈 경제 & 금융 마스터 MOC]]
+- [[02_Economics/00_02_Economics_MOC|경제 & 금융 마스터 MOC]]
 
 ## 출처
 - 한국은행 『경제금융용어 800선』 (도서 403페이지)

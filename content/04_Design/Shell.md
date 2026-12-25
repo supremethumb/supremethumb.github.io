@@ -14,7 +14,7 @@ description: "Shell"
 CLI
 
 GUI
-> ⚠️ 검증 필요: Shell 관련 실무 예시 보강 필요
+> 검증 필요: Shell 관련 실무 예시 보강 필요
 
 ## 활용 및 발전방향
 

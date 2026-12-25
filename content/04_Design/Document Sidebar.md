@@ -150,7 +150,7 @@ description: "----------------- Portal ---------------------"
 
 ## 관련 노트
 
-- [[04_Design/00_04_Design_MOC|🎨 UX & UI 디자인 마스터 MOC]]
+- [[04_Design/00_04_Design_MOC|UX & UI 디자인 마스터 MOC]]
 - [[ARIA|ARIA]] — 공유 키워드: `UX`, `기획`, `디자인`
 - [[ATF|ATF]] — 공유 키워드: `UX`, `기획`, `디자인`
 - [[Backchannels|Backchannels]] — 공유 키워드: `UX`, `기획`, `디자인`

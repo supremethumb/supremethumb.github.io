@@ -36,4 +36,4 @@ book_page: 89
 ## 연관 개념 (Related Concepts)
 
 - [[백로그]]
-- [[00_03_Management_MOC|📋 03. Management MOC (색인)]]
+- [[00_03_Management_MOC|03. Management MOC (색인)]]

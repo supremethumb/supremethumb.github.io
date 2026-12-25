@@ -36,4 +36,4 @@ book_page: 212
 
 - [[애자일]]
 - [[거버넌스]]
-- [[00_03_Management_MOC|📋 03. Management MOC (색인)]]
+- [[00_03_Management_MOC|03. Management MOC (색인)]]

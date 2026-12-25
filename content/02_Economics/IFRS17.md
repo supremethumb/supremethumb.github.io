@@ -20,7 +20,7 @@ IFRS17은 기존의 IFRS4를 대체하여 적용되고 있는 보험계약에 �
 
 ## 연관 개념
 
-- [[02_Economics/00_02_Economics_MOC|📈 경제 & 금융 마스터 MOC]]
+- [[02_Economics/00_02_Economics_MOC|경제 & 금융 마스터 MOC]]
 
 ## 출처
 - 한국은행 『경제금융용어 800선』 (도서 395페이지)

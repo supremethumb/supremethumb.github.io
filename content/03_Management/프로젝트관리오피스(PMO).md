@@ -40,4 +40,4 @@ PMO는 지원형(Supportive), 통제형(Controlling), 지시형(Directive)의 �
 - [[방법론]]
 - [[프로젝트]]
 - [[가치인도오피스(VDO)]]
-- [[00_03_Management_MOC|📋 03. Management MOC (색인)]]
+- [[00_03_Management_MOC|03. Management MOC (색인)]]

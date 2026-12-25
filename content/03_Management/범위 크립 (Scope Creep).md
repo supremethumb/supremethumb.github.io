@@ -43,4 +43,4 @@ book_page: 83
 - [[프로젝트 일정]]
 - [[프로젝트 범위]]
 - [[요구사항]]
-- [[00_03_Management_MOC|📋 03. Management MOC (색인)]]
+- [[00_03_Management_MOC|03. Management MOC (색인)]]

@@ -38,4 +38,4 @@ book_page: 83
 - [[프로젝트]]
 - [[리스크]]
 - [[이해관계자]]
-- [[00_03_Management_MOC|📋 03. Management MOC (색인)]]
+- [[00_03_Management_MOC|03. Management MOC (색인)]]

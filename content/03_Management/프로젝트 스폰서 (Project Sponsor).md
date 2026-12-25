@@ -40,4 +40,4 @@ book_page: 207
 - [[프로젝트]]
 - [[프로젝트 관리자]]
 - [[스폰서]]
-- [[00_03_Management_MOC|📋 03. Management MOC (색인)]]
+- [[00_03_Management_MOC|03. Management MOC (색인)]]

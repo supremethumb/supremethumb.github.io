@@ -41,4 +41,4 @@ Situational Leadership® II 모델은 팀원의 발달 단계에 따라 리더�
 
 ## 연관 개념 (Related Concepts)
 
-- [[00_03_Management_MOC|📋 03. Management MOC (색인)]]
+- [[00_03_Management_MOC|03. Management MOC (색인)]]
