@@ -8,35 +8,25 @@ tags:
 description: "Supreme Note 디지털 가든에 오신 것을 환영합니다. 5대 지식 도메인과 2,540여 개의 상호 연결된 지식 노트를 실시간으로 탐색하세요."
 ---
 
-<div class="index-intro">
+## 요즘 만드는 것
 
-**Welcome to Supreme Note Digital Garden.** 생각의 씨앗을 심고, 연결하고, 키워가는 지식 정원입니다.<br/>
-상단의 지식 지구본에서 노트와 프로젝트를 둘러보거나, 아래 5대 지식 도메인과 10대 IT 테크 마스터 MOC를 통해 체계적인 지식 지도를 확인하세요.
-
+<div class="pl-game">
+<img src="./00_lab/projects/turning-lands/images/turning-lands-intro-lands.webp" width="1440" height="810" alt="오행 타워디펜스의 세계 지도. 얼음 바다, 숲, 화산, 바위산이 도트로 그려져 있다." loading="lazy" />
+<div>
+<h3>오행 타워디펜스</h3>
+<p>목·화·토·금·수의 합과 충으로 싸우는 픽셀 타워디펜스입니다. 코드는 Claude, 그림은 Gemini에게 맡기고 세계관과 규칙은 직접 정했습니다.</p>
+<ul>
+<li><a href="./00_lab/projects/turning-lands/devlog-01">삼국지를 버린 날</a></li>
+<li><a href="./00_lab/projects/turning-lands/devlog-06">"너무 별로다"</a></li>
+<li><a href="./00_lab/projects/turning-lands/devlog-10">1.0, 그리고 아직 못 한 것</a></li>
+</ul>
+<p class="pl-row"><a class="pl-btn pl-gold" href="./00_lab/projects/turning-lands/game-intro">게임 소개</a> <a class="pl-btn" href="./00_lab/projects/turning-lands/">제작 기록 열 편</a></p>
 </div>
-
-<div class="stats-bar">
-  <div class="stat-item">
-    <span class="stat-number">2,540+</span>
-    <span class="stat-label">Total Notes</span>
-  </div>
-  <div class="stat-item">
-    <span class="stat-number">5</span>
-    <span class="stat-label">Core Domains</span>
-  </div>
-  <div class="stat-item">
-    <span class="stat-number">10</span>
-    <span class="stat-label">IT Sub-MOCs</span>
-  </div>
-  <div class="stat-item">
-    <span class="stat-number">100%</span>
-    <span class="stat-label">Interlinked</span>
-  </div>
 </div>
 
 ---
 
-## 5대 지식 도메인 마스터 허브
+## 다섯 땅의 지도
 
 각 도메인의 마스터 맵(MOC)을 통해 구조화된 로드맵과 세부 노트를 탐색할 수 있습니다.
 
@@ -83,7 +73,8 @@ Supreme Note 디지털 가든의 주요 정거장 역할을 하는 핵심 추천
 
 ## 디지털 가든 탐색 가이드
 
-1. **지식 은하(Galaxy View)**: 메인 화면의 인터랙티브 3D 공간에서 2,540여 개 별과 링크를 회전하고 탐험할 수 있습니다.
-2. **도메인 필터 바**: 하단 독(dock)의 도메인 버튼을 통해 원하는 영역의 노드를 집중 조명하고 각 MOC로 즉시 이동할 수 있습니다.
-3. **전역 검색 (`Ctrl + K`)**: 상단 HUD의 검색 버튼이나 키보드 단축키를 눌러 2,540개 이상의 노트 전문을 초고속으로 검색하세요.
-4. **상호 연결(Backlinks & Graph)**: 각 노트 우측 사이드바의 로컬 그래프와 역방향 링크를 통해 생각의 네트워크를 무한히 확장하세요.
+1. **걷기와 땅 파기**: 방향키나 화면을 눌러 행성을 걷고, 스페이스나 '땅 파기'를 눌러 그 자리에 묻힌 노트를 꺼냅니다.
+2. **지역 버튼**: 화면 아래 버튼을 누르면 다섯 지식 분야의 땅으로 바로 달려갑니다.
+3. **전역 검색 (`Ctrl + K`)**: 노트 제목뿐 아니라 본문까지 찾습니다.
+4. **지평선과 길**: 노트를 읽는 화면 위에는 그 노트가 묻힌 땅이 보이고, 아래에서는 읽은 만큼 캐릭터가 걸어갑니다.
+5. **이어진 노트**: 노트 오른쪽의 그래프와 백링크로 이어진 생각을 따라갈 수 있습니다.

@@ -258,9 +258,8 @@ export async function loadQuartzConfig(
 
   // The home page hero. GalaxyView stays in the codebase but is no longer registered,
   // so its script is not shipped on every page.
-  const GlobeHeroConstructor = (await import("../../components/GlobeHero")).default
-  componentRegistry.register("GlobeHero", GlobeHeroConstructor, "internal")
-  componentRegistry.register("globe-hero", GlobeHeroConstructor, "internal")
+  const PlanetConstructor = (await import("../../components/Planet")).default
+  componentRegistry.register("Planet", PlanetConstructor, "internal")
 
   const configuration = {
     ...(json.configuration as unknown as GlobalConfiguration),
