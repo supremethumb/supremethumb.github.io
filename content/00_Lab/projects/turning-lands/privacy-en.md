@@ -86,7 +86,7 @@ The game takes only what it needs. Statistics travel over an encrypted connectio
 
 ## 7. The website you are reading
 
-This blog is separate from the game. It uses [Plausible](https://plausible.io/data-policy), a visitor counter that sets no cookies. It is hosted on [GitHub Pages](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement), and GitHub may log visitors' IP addresses for security.
+This blog is separate from the game. It collects visit statistics with Google Analytics only if you agree, as described in the [blog's privacy policy](/blog-privacy). It is hosted on [GitHub Pages](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement), and GitHub may log visitors' IP addresses for security.
 
 ## 8. Contact
 

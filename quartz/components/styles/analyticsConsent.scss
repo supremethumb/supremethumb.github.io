@@ -1,0 +1,102 @@
+.analytics-consent {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  // Above the page, below the navigation progress bar (9999).
+  z-index: 1000;
+  width: min(26rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  padding: 1.25rem;
+  background: #1a1a1a;
+  color: var(--darkgray);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+
+  &:focus {
+    outline: none;
+  }
+
+  h2 {
+    // custom.scss sets article heading sizes with !important.
+    margin: 0 0 0.5rem !important;
+    font-size: 1rem !important;
+    font-weight: 600;
+    color: var(--dark);
+  }
+
+  p {
+    margin: 0 0 0.75rem;
+  }
+
+  details {
+    margin-bottom: 0.5rem;
+  }
+
+  summary {
+    cursor: pointer;
+    color: var(--dark);
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.35rem 0.75rem;
+    margin: 0.5rem 0 0.75rem;
+    font-size: 0.8125rem;
+  }
+
+  dt {
+    color: var(--tertiary);
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  a {
+    color: var(--dark);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .analytics-consent-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+
+  // Both choices look the same on purpose: declining must be as easy as agreeing.
+  button {
+    min-height: 44px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--dark);
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    border-radius: 6px;
+    cursor: pointer;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+  }
+
+  summary:focus-visible,
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--dark);
+    outline-offset: 2px;
+  }
+}
+
+@media print {
+  .analytics-consent {
+    display: none;
+  }
+}
