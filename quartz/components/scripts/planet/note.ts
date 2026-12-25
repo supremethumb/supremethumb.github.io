@@ -127,6 +127,8 @@ export function startNote(box, slug) {
     // 언덕 위에서 뛰어올라도 머리가 잘리지 않을 만큼 높이를 둔다
     const S = Math.max(1.5, Math.ceil(path.clientWidth / 650) / 2)
     path.style.height = 72 * S + "px"
+    // 바닥글과 동의 창이 길에 가리지 않게 비켜 설 높이
+    document.documentElement.style.setProperty("--pl-path-height", 72 * S + "px")
     road = new World(path.querySelector("canvas"), path, {
       depth: 14,
       flat: true,

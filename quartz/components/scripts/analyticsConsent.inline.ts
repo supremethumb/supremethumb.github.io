@@ -196,7 +196,7 @@ function openBanner(moveFocus: boolean) {
 
   const actions = element("div", "analytics-consent-actions")
   for (const value of ["denied", "granted"] as const) {
-    const button = element("button", "", value === "denied" ? text.deny : text.grant)
+    const button = element("button", "pl-btn", value === "denied" ? text.deny : text.grant)
     button.type = "button"
     button.addEventListener("click", () => choose(value))
     actions.append(button)
