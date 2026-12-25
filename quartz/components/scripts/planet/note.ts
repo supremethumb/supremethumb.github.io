@@ -124,13 +124,17 @@ export function startNote(box, slug) {
       road = null
       return
     }
+    // 언덕 위에서 뛰어올라도 머리가 잘리지 않을 만큼 높이를 둔다
+    const S = Math.max(1.5, Math.ceil(path.clientWidth / 650) / 2)
+    path.style.height = 72 * S + "px"
     road = new World(path.querySelector("canvas"), path, {
       depth: 14,
       flat: true,
       clouds: [0, 0],
       noSun: true,
-      scale: (a) => Math.max(1.5, Math.ceil(a / 650) / 2),
-      top: () => 0.8,
+      scale: () => S,
+      rim: "#6a5876",
+      top: () => 0.875,
     })
     road.setSky("day", true)
     road.things = []

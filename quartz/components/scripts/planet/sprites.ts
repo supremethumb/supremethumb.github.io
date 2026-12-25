@@ -5,7 +5,7 @@
 
 export const INK = "#1f1b22"
 const PAL = {
-  k: INK,
+  k: "#1f1b23", // 눈과 안쪽 선. 바깥 테두리와 구분하려고 끝자리만 다르다
   w: "#fffdf4",
   y: "#ffcb2e",
   Y: "#e39a1b",
@@ -83,14 +83,14 @@ export const art = (rows, line) =>
   make(Math.max(...rows.map((r) => r.length)), rows.length, (g) => g.art(0, 0, rows), line)
 
 // 한 칸을 n픽셀로 찍는다. 마커로 칠한 것처럼 칸마다 아주 조금 다르다.
-export function print(s, n, light) {
+export function print(s, n, light, rim = INK) {
   const c = document.createElement("canvas")
   c.width = s.w * n
   c.height = s.h * n
   const x = c.getContext("2d")
   s.cells.forEach((col, i) => {
     if (!col) return
-    if (col === INK) x.fillStyle = INK
+    if (col === INK) x.fillStyle = rim
     else {
       const m = 0.975 + ((((Math.sin(i * 12.99) * 437.58) % 1) + 1) / 2) * 0.045
       x.fillStyle = `rgb(${rgb(col).map((v, k) => Math.min(255, Math.round(v * m * light[k])))})`

@@ -168,7 +168,7 @@ function noise(x, y, period) {
   return (h0 + (h1 - h0) * u) * (1 - v) + (h2 + (h3 - h2) * u) * v
 }
 // 색 번호: 0 빈칸, 1 테두리, 그다음 땅마다 13가지, 그다음 속흙
-function tint(light) {
+function tint(light, rim = INK) {
   const out = []
   const add = (h, m = 1) => out.push(pack(...hex(h).map((v, i) => Math.round(v * m * light[i]))))
   for (const L of LANDS) {
@@ -183,7 +183,7 @@ function tint(light) {
   for (const c of ["#43304a", "#392840", "#2e2036", "#241a2e"]) add(c)
   // 마커로 칠한 듯 칸마다 아주 조금 다른 색
   const lut = new Uint32Array(256)
-  lut[1] = pack(...hex(INK))
+  lut[1] = pack(...hex(rim))
   out.forEach((v, i) => {
     lut[2 + i * 2] = v
     lut[3 + i * 2] = pack(...[0, 8, 16].map((b) => Math.round(((v >> b) & 255) * 0.965)))
@@ -364,7 +364,7 @@ export class World {
   setSky(name, now) {
     this.sky = name
     this.prints.clear()
-    const lut = tint(SKIES[name].light),
+    const lut = tint(SKIES[name].light, this.opt.rim),
       c = this.land,
       x = c.getContext("2d"),
       im = x.createImageData(c.width, c.height),
@@ -514,7 +514,7 @@ export class World {
     if (!p)
       this.prints.set(
         img.id,
-        (p = print(img, Math.max(1, Math.ceil(this.C)), SKIES[this.sky].light)),
+        (p = print(img, Math.max(1, Math.ceil(this.C)), SKIES[this.sky].light, this.opt.rim)),
       )
     return p
   }
