@@ -81,7 +81,7 @@ rating: 4
 
 ## 관련 노트
 
-- [[04_Design/00_04_Design_MOC|🎨 UX & UI 디자인 마스터 MOC]]
+- [[04_Design/00_04_Design_MOC|UX & UI 디자인 마스터 MOC]]
 - [[IA|IA]] — 공유 키워드: `IA`, `UX`, `검색`
 - [[단계적 노출|단계적 노출]] — 공유 키워드: `IA`, `UI`, `UX`
 

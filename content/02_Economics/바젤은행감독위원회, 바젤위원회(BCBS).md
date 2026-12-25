@@ -32,7 +32,7 @@ book_page: 128
 - [[한국은행]]
 - [[G20(Group of 20)]]
 - [[유럽연합(EU)]]
-- [[02_Economics/00_02_Economics_MOC|📈 경제 & 금융 마스터 MOC]]
+- [[02_Economics/00_02_Economics_MOC|경제 & 금융 마스터 MOC]]
 
 ## 출처
 - 한국은행 『경제금융용어 800선』 (도서 128페이지)

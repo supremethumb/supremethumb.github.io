@@ -87,7 +87,7 @@ rating: 4
 
 ## 관련 노트
 
-- [[04_Design/00_04_Design_MOC|🎨 UX & UI 디자인 마스터 MOC]]
+- [[04_Design/00_04_Design_MOC|UX & UI 디자인 마스터 MOC]]
 - [[Data Driven UX|Data Driven UX — 데이터로 디자인 의사결정을 바꾸는 법]] — 공유 키워드: `UX`, `전환율`, `핵심`
 - [[UX 기획의 기술|UX 기획의 기술 — 유용하고 사용 가능하고 아름다운 제품을 만드는 법]] — 공유 키워드: `UX`, `사용자`, `핵심`
 - [[Insight, Key Finding, CJM, Touch Point|Insight, Key Finding, CJM, Touch Point]] — 공유 키워드: `UX`, `리서치`

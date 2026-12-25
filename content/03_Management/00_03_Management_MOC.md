@@ -16,14 +16,14 @@ category: "PMBOK 7판"
 book_page: 255
 ---
 
-# 📋 03. 프로젝트관리 (PMBOK 7판) 마스터 MOC
+# 03. 프로젝트관리 (PMBOK 7판) 마스터 MOC
 
 > **디지털 가든 허브**: `03_Management` | **소속 지식 노트 수**: **400개**  
 > 프로젝트관리지식체계 지침서(PMBOK® Guide) 제7판의 **마지막 공식 색인**(도서 255~274페이지, 총 810개 항목)을 중심으로 용어해설, 8대 성과 영역, 12대 프로젝트 관리 원칙, 모델·방법·가공품을 상호 연결한 지식 체계입니다.
 
 ---
 
-## 🗺️ PMBOK 7판 전체 아키텍처 로드맵
+## PMBOK 7판 전체 아키텍처 로드맵
 
 ```mermaid
 flowchart TD
@@ -36,7 +36,7 @@ flowchart TD
 
 ---
 
-## 🏛️ 1. 프로젝트 관리 12대 원칙 (The 12 Principles)
+## 1. 프로젝트 관리 12대 원칙 (The 12 Principles)
 
 > 프로젝트 전문가의 행동과 의사결정을 이끄는 핵심 가치관과 철학입니다.
 
@@ -57,7 +57,7 @@ flowchart TD
 
 ---
 
-## 🎯 2. 8대 프로젝트 성과 영역 (8 Performance Domains)
+## 2. 8대 프로젝트 성과 영역 (8 Performance Domains)
 
 > 프로젝트 결과의 효과적인 인도를 위해 상호작용하는 8대 핵심 관리 역량 영역입니다.
 
@@ -74,18 +74,18 @@ flowchart TD
 
 ---
 
-## 🧩 3. 맞춤 조정, 거버넌스 및 조직 체계
+## 3. 맞춤 조정, 거버넌스 및 조직 체계
 
-- [[맞춤 조정 프레임워크 (Tailoring Framework)|🛠️ 맞춤 조정(Tailoring) 프레임워크]]: 초기 접근방식 선택부터 지속적 개선까지의 4단계
-- [[프로젝트관리오피스(PMO)|🏢 프로젝트관리오피스(PMO)]]: 지원형, 통제형, 지시형 PMO의 가치 제안
-- [[가치인도오피스(VDO)|🚀 가치인도오피스(VDO)]]: 가치 흐름 최적화 중심의 차세대 PMO
-- [[프로젝트 스폰서 (Project Sponsor)|🤝 프로젝트 스폰서 (Project Sponsor)]]: 재정 자원 조달 및 전략적 정렬 지원
-- [[제품 관리 (Product Management)|📦 제품 관리 (Product Management)]]: 프로젝트와 프로덕트 생애주기의 융합
-- [[가치 인도 시스템 (System for Value Delivery)|🌐 가치 인도 시스템 (System for Value Delivery)]]: 전략-포트폴리오-프로젝트 연계
+- [[맞춤 조정 프레임워크 (Tailoring Framework)|맞춤 조정(Tailoring) 프레임워크]]: 초기 접근방식 선택부터 지속적 개선까지의 4단계
+- [[프로젝트관리오피스(PMO)|프로젝트관리오피스(PMO)]]: 지원형, 통제형, 지시형 PMO의 가치 제안
+- [[가치인도오피스(VDO)|가치인도오피스(VDO)]]: 가치 흐름 최적화 중심의 차세대 PMO
+- [[프로젝트 스폰서 (Project Sponsor)|프로젝트 스폰서 (Project Sponsor)]]: 재정 자원 조달 및 전략적 정렬 지원
+- [[제품 관리 (Product Management)|제품 관리 (Product Management)]]: 프로젝트와 프로덕트 생애주기의 융합
+- [[가치 인도 시스템 (System for Value Delivery)|가치 인도 시스템 (System for Value Delivery)]]: 전략-포트폴리오-프로젝트 연계
 
 ---
 
-## 📐 4. 주요 모델 (Models)
+## 4. 주요 모델 (Models)
 
 | 분류 | 모델 명칭 | 주요 특징 |
 | :--- | :--- | :--- |
@@ -110,7 +110,7 @@ flowchart TD
 
 ---
 
-## 📊 5. 핵심 가공품 및 방법론 (Artifacts & Methods)
+## 5. 핵심 가공품 및 방법론 (Artifacts & Methods)
 
 ### 핵심 기준선 및 계획서
 - [[범위 기준선]], [[일정 기준선]], [[원가 기준선]], [[성과측정 기준선(PMB)]]
@@ -128,7 +128,7 @@ flowchart TD
 
 ---
 
-## 🔤 6. 핵심 약어 총람 (Acronyms Table)
+## 6. 핵심 약어 총람 (Acronyms Table)
 
 | 약어 (Acronym) | 국문 표제어 | 영문 명칭 |
 | :--- | :--- | :--- |
@@ -166,7 +166,7 @@ flowchart TD
 
 ---
 
-## 🔤 전체 노트 색인 (400개)
+## 전체 노트 색인 (400개)
 
 이 도메인의 모든 노트를 첫 글자 순으로 연결한 색인입니다.
 
@@ -236,8 +236,8 @@ flowchart TD
 
 ---
 
-## 🧭 빠른 이동 및 관련 도메인
-- [[index|🏠 Supreme Note 디지털 가든 홈]]
-- [[01_IT Tech/00_02_IT_Tech_MOC|🌐 IT & 테크 마스터 MOC]]
-- [[01_IT Tech/00_프로젝트관리_MOC|📋 정보관리기술사 프로젝트관리 MOC]]
+## 빠른 이동 및 관련 도메인
+- [[index|Supreme Note 디지털 가든 홈]]
+- [[01_IT Tech/00_02_IT_Tech_MOC|IT & 테크 마스터 MOC]]
+- [[01_IT Tech/00_프로젝트관리_MOC|정보관리기술사 프로젝트관리 MOC]]
 

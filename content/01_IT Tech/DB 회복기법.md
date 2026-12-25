@@ -86,9 +86,9 @@ flowchart LR
 
 ---
 
-### 🔗 연관 토픽
+### 연관 토픽
 
-- **소속 도메인**: [[00_데이터베이스_MOC|🗄️ 데이터베이스]]
+- **소속 도메인**: [[00_데이터베이스_MOC|데이터베이스]]
 - **세부 분류**: `3. 장애 회복 기법 & 데이터 무결성`
 - **핵심 연관 토픽**:
   - [[ARIES|ARIES (Algorithms for Recovery and Isolation Exploiting Semantics)]]

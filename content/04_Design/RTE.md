@@ -17,7 +17,7 @@ description: "회사의 주요 경영정보를 통합관리하는 실시간 기�
 - ④ 사내 정보통합 관리로 한발 빠른 경영
 - [네이버 지식백과] RTE [REAL TIME ENTERPRISE] (PCB/SMT/PACKAGE/DIGITAL 용어 해설집, 2010., 장동규, 신영의, 최명기, 남원기, 홍태환)
 - REAL TIME ENTERPRISE
-> ⚠️ 검증 필요: RTE 관련 실무 예시 보강 필요
+> 검증 필요: RTE 관련 실무 예시 보강 필요
 
 ## 활용 및 발전방향
 

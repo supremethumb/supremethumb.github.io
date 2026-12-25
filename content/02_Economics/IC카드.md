@@ -23,7 +23,7 @@ IC(Integrated Circuit)카드는 신용카드 크기의 플라스틱카드에 마
 - [[전자화폐]]
 - [[직불카드]]
 - [[양도성예금증서(CD)]]
-- [[02_Economics/00_02_Economics_MOC|📈 경제 & 금융 마스터 MOC]]
+- [[02_Economics/00_02_Economics_MOC|경제 & 금융 마스터 MOC]]
 
 ## 출처
 - 한국은행 『경제금융용어 800선』 (도서 395페이지)

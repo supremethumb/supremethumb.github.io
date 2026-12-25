@@ -8,14 +8,14 @@ tags:
 description: "거시경제, 통화금융 정책, 채권·금리 메커니즘, 외환 및 가치투자 원칙을 아우르는 829개 경제·금융 지식 노트 통합 인덱스"
 ---
 
-# 📈 경제 & 금융 마스터 MOC (Master Map of Content)
+# 경제 & 금융 마스터 MOC (Master Map of Content)
 
 > **Welcome to Economics & Finance Knowledge Base**  
 > 한국은행 경제금융용어와 거시경제 분석, 금리·환율 메커니즘, 가치투자 및 기업 분석을 아우르는 **829개** 경제·금융 지식 노트의 통합 인덱스입니다.
 
 ---
 
-## 🗺️ 지식 도메인 체계
+## 지식 도메인 체계
 
 ```mermaid
 flowchart TD
@@ -28,7 +28,7 @@ flowchart TD
 
 ---
 
-## 📑 핵심 분류 체계 및 주요 토픽
+## 핵심 분류 체계 및 주요 토픽
 
 ### 1. 거시경제 지표 & 경기 순환
 * **경제 성장 및 산출**: [[02_Economics/GDP갭|GDP갭]], [[02_Economics/물가지수|물가지수]]
@@ -52,7 +52,7 @@ flowchart TD
 
 ---
 
-## 🔤 전체 노트 색인 (829개)
+## 전체 노트 색인 (829개)
 
 이 도메인의 모든 노트를 첫 글자 순으로 연결한 색인입니다.
 
@@ -122,7 +122,7 @@ flowchart TD
 
 ---
 
-## 🧭 빠른 이동 및 관련 도메인
-- [[index|🏠 Supreme Note 디지털 가든 홈]]
-- [[01_IT Tech/00_02_IT_Tech_MOC|🌐 IT & 테크 10대 도메인 마스터 MOC]]
-- [[03_Management/00_03_Management_MOC|📋 경영 & 프로젝트 관리 MOC (PMBOK 7판)]]
+## 빠른 이동 및 관련 도메인
+- [[index|Supreme Note 디지털 가든 홈]]
+- [[01_IT Tech/00_02_IT_Tech_MOC|IT & 테크 10대 도메인 마스터 MOC]]
+- [[03_Management/00_03_Management_MOC|경영 & 프로젝트 관리 MOC (PMBOK 7판)]]

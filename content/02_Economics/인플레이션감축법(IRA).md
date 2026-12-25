@@ -25,7 +25,7 @@ book_page: 255
 
 - [[자유무역협정(FTA)]]
 - [[인플레이션]]
-- [[02_Economics/00_02_Economics_MOC|📈 경제 & 금융 마스터 MOC]]
+- [[02_Economics/00_02_Economics_MOC|경제 & 금융 마스터 MOC]]
 
 ## 출처
 - 한국은행 『경제금융용어 800선』 (도서 255페이지)

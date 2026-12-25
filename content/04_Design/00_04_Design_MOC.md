@@ -9,14 +9,14 @@ tags:
 description: "사용자 리서치, 서비스 기획(IA/CJM/User Flow), AARRR 및 프로덕트 그로스 지표, UI/인터랙션 디자인을 망라하는 197개 디자인 지식 노트 통합 인덱스"
 ---
 
-# 🎨 UX & UI 디자인 마스터 MOC (Master Map of Content)
+# UX & UI 디자인 마스터 MOC (Master Map of Content)
 
 > **Welcome to UX & UI Design Knowledge Base**  
 > 사용자 중심 설계(UCD), 정성·정량 사용자 리서치, 서비스 정보구조(IA), 프로덕트 성장 지표(AARRR) 및 인터랙션 디자인을 체계화한 **197개** 지식 노트의 통합 인덱스입니다.
 
 ---
 
-## 🗺️ UX/UI 디자인 및 제품 기획 로드맵
+## UX/UI 디자인 및 제품 기획 로드맵
 
 ```mermaid
 flowchart TD
@@ -28,7 +28,7 @@ flowchart TD
 
 ---
 
-## 📑 핵심 분류 체계 및 주요 토픽
+## 핵심 분류 체계 및 주요 토픽
 
 ### 1. 사용자 리서치 & 인사이트 발굴 (User Research)
 * **리서치 방법론**: [[04_Design/USER RESEARCH|USER RESEARCH]], [[04_Design/user research basic|User Research Basic]], [[04_Design/FGI|FGI (표적집단면접)]]
@@ -52,7 +52,7 @@ flowchart TD
 
 ---
 
-## 🔤 전체 노트 색인 (197개)
+## 전체 노트 색인 (197개)
 
 이 도메인의 모든 노트를 첫 글자 순으로 연결한 색인입니다.
 
@@ -118,7 +118,7 @@ flowchart TD
 
 ---
 
-## 🧭 빠른 이동 및 관련 도메인
-- [[index|🏠 Supreme Note 디지털 가든 홈]]
-- [[01_IT Tech/00_02_IT_Tech_MOC|🌐 IT & 테크 10대 도메인 마스터 MOC]]
-- [[03_Management/00_03_Management_MOC|📋 경영 & 프로젝트 관리 MOC (PMBOK 7판)]]
+## 빠른 이동 및 관련 도메인
+- [[index|Supreme Note 디지털 가든 홈]]
+- [[01_IT Tech/00_02_IT_Tech_MOC|IT & 테크 10대 도메인 마스터 MOC]]
+- [[03_Management/00_03_Management_MOC|경영 & 프로젝트 관리 MOC (PMBOK 7판)]]

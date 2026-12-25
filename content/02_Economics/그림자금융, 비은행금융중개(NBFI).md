@@ -32,7 +32,7 @@ book_page: 53
 - [[시스템 리스크]]
 - [[머니마켓펀드(MMF)]]
 - [[환매조건부매매, RP, Repo]]
-- [[02_Economics/00_02_Economics_MOC|📈 경제 & 금융 마스터 MOC]]
+- [[02_Economics/00_02_Economics_MOC|경제 & 금융 마스터 MOC]]
 
 ## 출처
 - 한국은행 『경제금융용어 800선』 (도서 53페이지)

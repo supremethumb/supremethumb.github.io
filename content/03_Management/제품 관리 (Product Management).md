@@ -38,4 +38,4 @@ book_page: 217
 - [[생애주기]]
 - [[제품 관리]]
 - [[프로젝트]]
-- [[00_03_Management_MOC|📋 03. Management MOC (색인)]]
+- [[00_03_Management_MOC|03. Management MOC (색인)]]

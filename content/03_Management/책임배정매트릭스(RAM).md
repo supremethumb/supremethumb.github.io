@@ -45,4 +45,4 @@ book_page: 247
 - [[요구사항]]
 - [[이해관계자]]
 - [[작업패키지]]
-- [[00_03_Management_MOC|📋 03. Management MOC (색인)]]
+- [[00_03_Management_MOC|03. Management MOC (색인)]]
