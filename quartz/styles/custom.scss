@@ -704,6 +704,11 @@ body:not([data-slug="index"]) {
     }
   }
 
+  /* The footnotes heading already separates them from the text */
+  .footnotes > hr {
+    display: none;
+  }
+
   /* Folder and tag listings: titles are h2 since Quartz 5.3, h3 before. Same size as before. */
   .section .desc > h2 {
     font-size: 1.12rem !important;

@@ -808,6 +808,7 @@ export async function loadQuartzConfig(
     builtinPlugins.Assets(),
     builtinPlugins.Static(),
     builtinPlugins.SlugRedirects(),
+    builtinPlugins.SiteIndex(),
   ]
   const builtinPageTypes = [builtinPlugins.PageTypes.NotFoundPageType()]
 

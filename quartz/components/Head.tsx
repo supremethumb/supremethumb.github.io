@@ -1,11 +1,12 @@
 import { i18n } from "../i18n"
-import { FullSlug, getFileExtension, joinSegments, pathToRoot, simplifySlug } from "../util/path"
+import { FullSlug, getFileExtension, joinSegments, pathToRoot } from "../util/path"
 import { CSSResourceToStyleElement, JSResourceToScriptElement } from "../util/resources"
 import { googleFontHref, googleFontSubsetHref } from "../util/theme"
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
 import { unescapeHTML } from "../util/escape"
 import { realDate } from "../util/dates"
 import { ICON_SPRITE_PRELOAD_ATTR, iconSpriteHref } from "../util/icons"
+import { canonicalUrl, isArticle, isNoindex, structuredData } from "../util/seo"
 
 export default (() => {
   const Head: QuartzComponent = ({
@@ -13,6 +14,7 @@ export default (() => {
     fileData,
     externalResources,
     ctx,
+    allFiles,
   }: QuartzComponentProps) => {
     const titleSuffix = cfg.pageTitleSuffix ?? ""
     const title =
@@ -33,23 +35,13 @@ export default (() => {
     const baseDir = fileData.slug === "404" ? path : pathToRoot(fileData.slug!)
     const iconPath = joinSegments(baseDir, "static/icon.png")
 
-    // The page's public URL, as the sitemap lists it: `folder/` for `folder/index`,
-    // no `index` for the home page, encoded.
-    const isNotFound = fileData.slug === "404"
-    const pageUrl = isNotFound
-      ? url.toString()
-      : joinSegments(url.toString(), encodeURI(simplifySlug(fileData.slug!)))
-    // Notes (not the home page, folder or tag pages) are articles.
-    const isArticle =
-      !isNotFound &&
-      fileData.relativePath !== undefined &&
-      fileData.slug !== "index" &&
-      !fileData.slug!.endsWith("/index") &&
-      !fileData.slug!.startsWith("tags/")
-    // Real dates only: a date no source gave is the build time (see util/dates), and an
-    // invalid `published:` gives none.
-    const published = isArticle ? realDate(fileData, "published")?.toISOString() : undefined
-    const modified = isArticle ? realDate(fileData, "modified")?.toISOString() : undefined
+    const is404 = fileData.slug === "404"
+    // 사이트맵과 글자까지 같은 주소를 canonical, og:url, 구조화 데이터에 함께 쓴다
+    const pageUrl = is404 ? url.toString() : canonicalUrl(cfg, fileData.slug!)
+    const article = isArticle(fileData)
+    // Real dates only: a date no source gave is the build time (see util/dates)
+    const published = article ? realDate(fileData, "published")?.toISOString() : undefined
+    const modified = article ? realDate(fileData, "modified")?.toISOString() : undefined
 
     const usesCustomOgImage = ctx.cfg.plugins.emitters.some((e) => e.name === "CustomOgImages")
     // the Fonts plugin (configuration.fonts, on by default) loads the fonts itself
@@ -62,25 +54,24 @@ export default (() => {
       (r) => r.loadTime === "beforeDOMReady" && r.contentType === "external",
     )
 
-    const schemaOrg = {
-      "@context": "https://schema.org",
-      "@type": isArticle ? "Article" : "WebSite",
-      headline: title,
-      description: description,
-      url: pageUrl,
-      author: {
-        "@type": "Person",
-        name: cfg.pageTitle,
-      },
-      ...(isArticle && { datePublished: published, dateModified: modified }),
-    }
-
-    const schemaOrgString = JSON.stringify(schemaOrg)
+    // 검색 결과에서 출처가 보이게 title에만 사이트 이름을 붙인다
+    const documentTitle = title === cfg.pageTitle ? title : `${title} | ${cfg.pageTitle}`
+    const schemaOrgString = is404
+      ? null
+      : JSON.stringify(structuredData(cfg, fileData, title, description, allFiles)).replace(
+          /</g,
+          "\\u003c",
+        )
 
     return (
       <head>
-        <title>{title}</title>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: schemaOrgString }} />
+        <title>{documentTitle}</title>
+        {schemaOrgString && (
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: schemaOrgString }}
+          />
+        )}
         <meta charSet="utf-8" />
         <meta name="naver-site-verification" content="c1242d82ba892c9ac6e0542fea634ea5829cf148" />
         <meta
@@ -123,7 +114,7 @@ export default (() => {
 
         <meta property="og:site_name" content={cfg.pageTitle} />
         <meta property="og:title" content={title} />
-        <meta property="og:type" content={isArticle ? "article" : "website"} />
+        <meta property="og:type" content={article ? "article" : "website"} />
         {published && <meta property="article:published_time" content={published} />}
         {modified && <meta property="article:modified_time" content={modified} />}
         <meta name="twitter:card" content="summary_large_image" />
@@ -139,7 +130,7 @@ export default (() => {
             <meta name="twitter:image" content={ogImageDefaultPath} />
             <meta
               property="og:image:type"
-              content={`image/${getFileExtension(ogImageDefaultPath) ?? "png"}`}
+              content={`image/${(getFileExtension(ogImageDefaultPath) ?? ".png").slice(1)}`}
             />
           </>
         )}
@@ -149,10 +140,17 @@ export default (() => {
             <meta property="twitter:domain" content={cfg.baseUrl}></meta>
             <meta property="og:url" content={pageUrl}></meta>
             <meta property="twitter:url" content={pageUrl}></meta>
-            {!isNotFound && <link rel="canonical" href={pageUrl} />}
           </>
         )}
 
+        {!is404 && cfg.baseUrl && <link rel="canonical" href={pageUrl} />}
+        {isNoindex(fileData) && <meta name="robots" content="noindex, follow" />}
+        <link
+          rel="alternate"
+          type="application/rss+xml"
+          title={cfg.pageTitle}
+          href={`https://${joinSegments(cfg.baseUrl ?? "example.com", "index.xml")}`}
+        />
         <link rel="icon" href={iconPath} />
         {description && <meta name="description" content={description} />}
         <meta name="generator" content="Quartz" />

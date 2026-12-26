@@ -31,6 +31,7 @@ import { write } from "./helpers"
 import { componentStylesheet } from "../../util/componentCss"
 import { collectIcons, iconSpriteSvg } from "../../util/icons"
 import { isOffline, offlineLinksScript } from "../../util/offline"
+import { deferSearch } from "../../util/deferSearch"
 
 /**
  * Content hash for cache-busting file names (`postscript-<hash>.js`). Not a password or security
@@ -79,7 +80,8 @@ function getComponentResources(ctx: BuildCtx): ComponentResources {
       if (!cssOwners.has(c)) cssOwners.set(c, component.displayName ?? component.name ?? "")
     }
     for (const b of normalizeResource(beforeDOMLoaded)) componentResources.beforeDOMLoaded.add(b)
-    for (const a of normalizeResource(afterDOMLoaded)) componentResources.afterDOMLoaded.add(a)
+    for (const a of normalizeResource(afterDOMLoaded))
+      componentResources.afterDOMLoaded.add(deferSearch(a))
   }
 
   return {

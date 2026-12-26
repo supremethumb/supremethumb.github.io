@@ -124,6 +124,9 @@ export function pageResources(
   // degrade gracefully rather than throwing uncaught errors on every page.
   // Offline, the index comes from static/contentIndex.js, loaded with a <script>: a browser
   // blocks fetch() on a site opened from disk.
+  // 탐색기, 그래프, 행성은 본문이 빠진 가벼운 색인(fetchData)만 받는다. 본문까지 든 색인은
+  // 검색을 쓸 때 fetchSearchData()로 받는다. 화면이 바뀌면 상대 주소의 기준도 바뀌므로 주소는 미리 푼다.
+  const navIndexPath = joinSegments(baseDir, "static/navIndex.json")
   const offlineIndexPath = joinSegments(baseDir, "static/contentIndex.js")
   const fetchData = isOffline(ctx?.argv)
     ? `const fetchData = new Promise((resolve) => {` +
@@ -131,11 +134,32 @@ export function pageResources(
       `s.onload = () => resolve(window.${OFFLINE_CONTENT_INDEX_GLOBAL} ?? {});` +
       `s.onerror = () => { console.warn("[Quartz] Could not load ${offlineIndexPath}; is configuration.contentIndex disabled?"); resolve({}) };` +
       `document.head.appendChild(s) });`
-    : `const fetchData = fetch("${contentIndexPath}")` +
+    : `const fetchData = fetch("${navIndexPath}")` +
       `.then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json() })` +
-      `.catch(e => { console.warn("[Quartz] Could not load ${contentIndexPath} (" + e.message + "); is configuration.contentIndex disabled?"); return {} });`
+      `.catch(e => { console.warn("[Quartz] Could not load ${navIndexPath} (" + e.message + ")"); return {} });`
+  const fetchSearchData = isOffline(ctx?.argv)
+    ? `const fetchSearchData = () => fetchData;`
+    : `const fetchSearchData = (() => {
+  const url = new URL("${contentIndexPath}", document.baseURI);
+  let full;
+  return async () => {
+    full ??= fetch(url).then(data => {
+      if (!data.ok) throw new Error("contentIndex " + data.status);
+      return data.json();
+    });
+    try {
+      const [index, nav] = await Promise.all([full, fetchData]);
+      for (const slug in nav) index[slug] ??= nav[slug];
+      return index;
+    } catch (err) {
+      full = undefined;
+      throw err;
+    }
+  };
+})();`
   const contentIndexScript =
     fetchData +
+    fetchSearchData +
     // Absolute URL of static/ (plugin assets live in static/plugins/<to>). Resolved once on the
     // first page, so it stays valid across SPA navigations.
     `window.quartzStaticUrl = new URL(${JSON.stringify(joinSegments(baseDir, "static") + "/")}, location.href).href` +

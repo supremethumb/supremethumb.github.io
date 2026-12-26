@@ -318,7 +318,20 @@ export function startHome(hero, index) {
   }
 
   /* 카드 */
+  // 노트 요약은 카드를 처음 열 때 한 번만 받는다
+  let gists
+  const gistOf = (slug) => {
+    gists ??= fetch("./static/noteGists.json")
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`noteGists ${r.status}`))))
+      .catch((err) => {
+        gists = undefined
+        throw err
+      })
+    return gists.then((all) => all[slug] ?? "")
+  }
+  let opened = 0
   function openCard(o) {
+    opened++
     $("c-sub").textContent = o.sub
     $("c-title").textContent = o.title
     $("c-text").textContent = o.text || ""
@@ -349,14 +362,19 @@ export function startHome(hero, index) {
     const n = NOTES[k]
     found.add(n.slug)
     save()
+    const turn = opened + 1
     openCard({
       sub: `${how}, ${LANDS[n.land].name}`,
       title: n.title,
-      text: n.text,
       slug: n.slug,
       go: "노트 읽기",
       links: n.near,
     })
+    gistOf(n.slug)
+      .then((text) => {
+        if (turn === opened) $("c-text").textContent = text
+      })
+      .catch((err) => console.error(err))
   }
   const openThing = (o) =>
     o.note !== undefined ? openNote(o.note, "땅 위에서 만난 노트") : openCard(o)
