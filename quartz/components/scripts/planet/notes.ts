@@ -10,14 +10,15 @@ export const MOC = [
 export const landOfSlug = (slug) =>
   FOLDERS.findIndex((f) => slug.toLowerCase().startsWith(f.toLowerCase().replace(/ /g, "-") + "/"))
 
-const plain = (t) => {
-  const e = document.createElement("textarea")
-  e.innerHTML = t
-  return e.value
+const ENTITY = { amp: "&", lt: "<", gt: ">", quot: '"', nbsp: " ", "#39": "'", "#039": "'" }
+// 빌드에서도 쓰므로 화면(document)에 기대지 않는다
+export const plain = (t) =>
+  t
+    .replace(/&(#?\w+);/g, (m, k) => ENTITY[k] ?? m)
     .replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu, "")
     .replace(/\s+/g, " ")
     .trim()
-}
+export const noteTitle = (t) => plain(t).replace(/^\d+\.\s*/, "")
 // 본문 앞부분에서 정의 한 문장을 골라낸다
 export function gist(title, content) {
   let c = plain((content || "").slice(0, 700))
@@ -53,15 +54,12 @@ export function readNotes(index) {
     }),
   )
   return rows.map((r) => {
-    const title = plain(r.e.title).replace(/^\d+\.\s*/, "")
+    const title = noteTitle(r.e.title)
     return {
       title,
       slug: r.e.slug,
       land: r.land,
       deg: r.links.size,
-      get text() {
-        return gist(title, r.e.content)
-      },
       get near() {
         return [...r.links]
           .filter((j) => !rows[j].e.slug.includes("_moc"))
