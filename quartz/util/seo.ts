@@ -9,11 +9,25 @@ export const AUTHOR = {
   sameAs: ["https://github.com/supremethumb"],
 }
 
-/** frontmatter의 `robots`로 검색엔진에 올리지 않을 노트를 고른다. */
+/**
+ * 다른 책의 내용을 옮긴 노트 묶음. 페이지와 블로그 안 검색에는 그대로 두고 검색엔진에만 올리지 않는다.
+ * 직접 다시 쓴 노트는 frontmatter에 `robots: index`를 넣으면 다시 올라간다.
+ */
+const COPIED_CATEGORIES = new Set([
+  "경제금융용어 800선",
+  "PMBOK 7판 용어해설",
+  "PMBOK 7판 모델",
+  "PMBOK 7판 12대 원칙",
+  "PMBOK 7판 8대 성과 영역",
+  "PMBOK 7판 핵심 개념",
+  "PMBOK 7판 프레임워크 및 거버넌스",
+])
+
 export function isNoindex(data: QuartzPluginData): boolean {
   const frontmatter = data.frontmatter as Record<string, unknown> | undefined
   const robots = frontmatter?.robots
-  return typeof robots === "string" && /\bnoindex\b/i.test(robots)
+  if (typeof robots === "string") return /\bnoindex\b/i.test(robots)
+  return COPIED_CATEGORIES.has(String(frontmatter?.category ?? ""))
 }
 
 /** 사이트맵, canonical, og:url, 구조화 데이터가 함께 쓰는 대표 주소. */
