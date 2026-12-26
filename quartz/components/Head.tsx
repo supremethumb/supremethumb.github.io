@@ -4,6 +4,7 @@ import { CSSResourceToStyleElement, JSResourceToScriptElement } from "../util/re
 import { googleFontHref, googleFontSubsetHref } from "../util/theme"
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
 import { unescapeHTML } from "../util/escape"
+import { canonicalUrl, isArticle, isNoindex, structuredData } from "../util/seo"
 
 export default (() => {
   const Head: QuartzComponent = ({
@@ -11,6 +12,7 @@ export default (() => {
     fileData,
     externalResources,
     ctx,
+    allFiles,
   }: QuartzComponentProps) => {
     const titleSuffix = cfg.pageTitleSuffix ?? ""
     const title =
@@ -27,9 +29,9 @@ export default (() => {
     const baseDir = fileData.slug === "404" ? path : pathToRoot(fileData.slug!)
     const iconPath = joinSegments(baseDir, "static/icon.png")
 
-    // Url of current page
-    const socialUrl =
-      fileData.slug === "404" ? url.toString() : joinSegments(url.toString(), fileData.slug!)
+    const is404 = fileData.slug === "404"
+    // 사이트맵과 글자까지 같은 주소를 canonical, og:url, 구조화 데이터에 함께 쓴다
+    const pageUrl = is404 ? url.toString() : canonicalUrl(cfg, fileData.slug!)
 
     const usesCustomOgImage = ctx.cfg.plugins.emitters.some((e) => e.name === "CustomOgImages")
     const ogImageDefaultPath = `https://${cfg.baseUrl}/static/og-image.png`
@@ -39,33 +41,26 @@ export default (() => {
       (r) => r.loadTime === "beforeDOMReady" && r.contentType === "external",
     )
 
-    const isArticle = fileData.slug !== "index" && fileData.slug !== "404"
-
-    const schemaOrg = {
-      "@context": "https://schema.org",
-      "@type": isArticle ? "Article" : "WebSite",
-      headline: title,
-      description: description,
-      url: socialUrl,
-      author: {
-        "@type": "Person",
-        name: cfg.pageTitle,
-      },
-      ...(isArticle &&
-        fileData.dates && {
-          datePublished: fileData.dates.published
-            ? fileData.dates.published.toISOString()
-            : undefined,
-          dateModified: fileData.dates.modified ? fileData.dates.modified.toISOString() : undefined,
-        }),
-    }
-
-    const schemaOrgString = JSON.stringify(schemaOrg)
+    const article = isArticle(fileData)
+    const published = fileData.dates?.published?.toISOString()
+    // 검색 결과에서 출처가 보이게 title에만 사이트 이름을 붙인다
+    const documentTitle = title === cfg.pageTitle ? title : `${title} | ${cfg.pageTitle}`
+    const schemaOrgString = is404
+      ? null
+      : JSON.stringify(structuredData(cfg, fileData, title, description, allFiles)).replace(
+          /</g,
+          "\\u003c",
+        )
 
     return (
       <head>
-        <title>{title}</title>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: schemaOrgString }} />
+        <title>{documentTitle}</title>
+        {schemaOrgString && (
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: schemaOrgString }}
+          />
+        )}
         <meta charSet="utf-8" />
         <meta name="naver-site-verification" content="c1242d82ba892c9ac6e0542fea634ea5829cf148" />
         <meta
@@ -97,7 +92,8 @@ export default (() => {
 
         <meta name="og:site_name" content={cfg.pageTitle}></meta>
         <meta property="og:title" content={title} />
-        <meta property="og:type" content="website" />
+        <meta property="og:type" content={article ? "article" : "website"} />
+        {article && published && <meta property="article:published_time" content={published} />}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={title} />
         <meta name="twitter:description" content={description} />
@@ -111,7 +107,7 @@ export default (() => {
             <meta name="twitter:image" content={ogImageDefaultPath} />
             <meta
               property="og:image:type"
-              content={`image/${getFileExtension(ogImageDefaultPath) ?? "png"}`}
+              content={`image/${(getFileExtension(ogImageDefaultPath) ?? ".png").slice(1)}`}
             />
           </>
         )}
@@ -119,11 +115,19 @@ export default (() => {
         {cfg.baseUrl && (
           <>
             <meta property="twitter:domain" content={cfg.baseUrl}></meta>
-            <meta property="og:url" content={socialUrl}></meta>
-            <meta property="twitter:url" content={socialUrl}></meta>
+            <meta property="og:url" content={pageUrl}></meta>
+            <meta property="twitter:url" content={pageUrl}></meta>
           </>
         )}
 
+        {!is404 && cfg.baseUrl && <link rel="canonical" href={pageUrl} />}
+        {isNoindex(fileData) && <meta name="robots" content="noindex, follow" />}
+        <link
+          rel="alternate"
+          type="application/rss+xml"
+          title={cfg.pageTitle}
+          href={`https://${joinSegments(cfg.baseUrl ?? "example.com", "index.xml")}`}
+        />
         <link rel="icon" href={iconPath} />
         <meta name="description" content={description} />
         <meta name="generator" content="Quartz" />

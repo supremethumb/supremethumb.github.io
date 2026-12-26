@@ -72,7 +72,28 @@ export function pageResources(
   })
 
   const contentIndexPath = joinSegments(baseDir, "static/contentIndex.json")
-  const contentIndexScript = `const fetchData = fetch("${contentIndexPath}").then(data => data.json())`
+  const navIndexPath = joinSegments(baseDir, "static/navIndex.json")
+  // 탐색기, 그래프, 행성은 본문이 빠진 가벼운 색인(fetchData)만 받는다. 본문까지 든 색인은
+  // 검색을 쓸 때 fetchSearchData()로 받는다. 화면이 바뀌면 상대 주소의 기준도 바뀌므로 주소는 미리 푼다.
+  const contentIndexScript = `const fetchData = fetch("${navIndexPath}").then(data => data.json());
+const fetchSearchData = (() => {
+  const url = new URL("${contentIndexPath}", document.baseURI);
+  let full;
+  return async () => {
+    full ??= fetch(url).then(data => {
+      if (!data.ok) throw new Error("contentIndex " + data.status);
+      return data.json();
+    });
+    try {
+      const [index, nav] = await Promise.all([full, fetchData]);
+      for (const slug in nav) index[slug] ??= nav[slug];
+      return index;
+    } catch (err) {
+      full = undefined;
+      throw err;
+    }
+  };
+})()`
 
   const resources: StaticResources = {
     css: [
