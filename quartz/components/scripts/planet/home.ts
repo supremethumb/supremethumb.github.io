@@ -14,6 +14,10 @@ import {
   noteU,
   still,
   CELL,
+  TICK,
+  PACE,
+  ROW,
+  snap,
   strHash,
 } from "./world"
 import { FOLDERS, MOC, readNotes } from "./notes"
@@ -42,6 +46,7 @@ const PLACES = {
     go: "만든 과정 보기",
   },
 }
+const DRIFT = 6 // 아이가 이만큼 벗어나야 화면이 따라간다
 const url = (slug) => "./" + slug.split("/").map(encodeURIComponent).join("/")
 
 export function startHome(hero, index) {
@@ -70,7 +75,7 @@ export function startHome(hero, index) {
   const gems = NOTES.map((n, i) => ({
     u: noteU(n.slug, n.land),
     d: 13 + (1 - Math.sqrt(strHash(n.slug + "~"))) * 137 * (n.deg > 30 ? 0.5 : 1),
-    p: hash(i * 3.1) * 6.3,
+    p: Math.floor(hash(i * 3.1) * 60),
   }))
   for (const o of things) {
     if (o.id === "note") {
@@ -109,7 +114,6 @@ export function startHome(hero, index) {
     then = null,
     fast = false,
     digging = null,
-    pop = null,
     hover = -1,
     tagged = null,
     lastLand = -1
@@ -128,134 +132,159 @@ export function startHome(hero, index) {
     const n = NOTES.findIndex((x) => x.slug === back)
     const u = n >= 0 ? (gems[n].up ? gems[n].up.u - 20 : gems[n].u) : Number(back)
     if (Number.isFinite(u)) {
-      me.u = u
-      cub.u = u - 30
+      me.u = snap(u)
+      cub.u = snap(u - 30)
     }
   }
   w.cam = me.u
+  const narrow = matchMedia("(max-width: 699px)")
   const gemArt = LANDS.map((L) => GEM(L.gem, L.top[1]))
 
   function draw() {
+    const { cx, W, H, K, time } = w,
+      hole = w.hole,
+      beat = Math.floor(time * 6)
     w.drawSky()
-    w.drawThings(false)
+    w.castAll()
+    for (const b of [...herd, cub, me])
+      if (!b.depth) w.cast(b.u, b === me ? 7 : 6, b.row + (b.row < 7 ? 1 : 0))
     w.drawGround()
-    const { cx, W, H, K, C, time } = w
     for (let i = 0; i < gems.length; i++) {
       const g = gems[i]
-      if (Math.abs(near(g.u, w.cam)) * K > W * 0.8) {
-        g.x = null
-        continue
-      }
-      const [x, y, a] = w.at(g.u, -g.d)
+      g.x = null
+      if (Math.abs(near(g.u, w.cam)) * K > W * 0.8) continue
+      const [fx, fy] = w.at(g.u, -g.d),
+        x = Math.round(fx),
+        y = Math.round(fy)
+      if (x < 0 || y < 0 || x >= W || y >= H) continue
+      // 이미 파낸 자리에는 보석이 남지 않는다
+      if (hole && Math.abs(near(g.u, hole.u)) < 10 * CELL && g.d < (hole.depth + 1) * CELL) continue
       g.x = x
       g.y = y
-      if (x < 0 || y < 0 || x >= W || y >= H) continue
       const got = found.has(NOTES[i].slug),
-        on = got || i === hover,
-        tw = on ? 1 : (0.5 + 0.5 * Math.sin(time * 0.9 + g.p * 4)) ** 4,
-        s = C * (0.42 + 0.5 * tw)
-      cx.setTransform(1, 0, 0, 1, x, y)
-      cx.rotate(a)
+        aim = i === hover || digging?.k === i,
+        k = (beat + g.p) % 60
       cx.fillStyle = got ? "#fffbe0" : LANDS[NOTES[i].land].gem
-      cx.globalAlpha = 0.3 + 0.7 * tw
-      cx.fillRect(-s / 2, -s / 2, s, s)
-      if (i === hover) {
-        cx.fillRect(-C * 1.5, -C / 2, C * 3, C)
-        cx.fillRect(-C / 2, -C * 1.5, C, C * 3)
+      // 반짝임은 어두움, 밝음, 십자 세 장이다
+      cx.globalAlpha = got || aim || k > 48 ? 1 : 0.45
+      cx.fillRect(x, y, 1, 1)
+      if (aim || k > 57) {
+        cx.fillRect(x - 1, y, 3, 1)
+        cx.fillRect(x, y - 1, 1, 3)
       }
     }
-    w.home()
+    cx.globalAlpha = 1
+    w.drawThings(false)
     for (const h of herd) h.draw(w)
     cub.draw(w)
     me.draw(w)
-    w.drawThings(true)
-    w.drawBits()
-    if (pop) {
-      const q = Math.min(1, pop.t / 0.55),
-        e = 1 + 2.2 * (q - 1) ** 3 + 1.2 * (q - 1) ** 2
-      w.put(gemArt[pop.land], me.u + me.dir * 9 * (1 - e), {
-        lift: 40 * e + Math.sin(time * 3) * 1.2,
-        tilt: Math.sin(time * 2) * 0.12,
+    if (digging?.phase === "get") {
+      const t = digging.t
+      w.put(gemArt[NOTES[digging.k].land], me.u, {
+        lift: 13 + Math.min(4, t) - me.row - me.depth,
       })
     }
+    w.drawThings(true)
+    w.drawBits()
+  }
+
+  // 구덩이 안팎으로 흙을 튀긴다
+  function spray(n, h, colors, up = 40) {
+    for (let i = 0; i < n; i++)
+      w.puff({
+        u: me.u + (Math.random() - 0.5) * 12,
+        h,
+        vu: (Math.random() - 0.5) * 60,
+        vh: up * (0.6 + Math.random() * 0.8),
+        g: 170,
+        size: Math.random() < 0.3 ? 2 : 1,
+        life: 0.8,
+        floor: h - 4,
+        c: colors[Math.floor(Math.random() * colors.length)],
+      })
+  }
+  /* 땅 파기: 삽질 한 번에 몇 칸씩, 노트가 묻힌 깊이까지 굴이 내려간다 */
+  function digTick() {
+    const d = digging,
+      L = LANDS[NOTES[d.k].land],
+      feet = () => ground(me.u) - R0 - (me.row + me.depth) * CELL
+    me.want = 0
+    d.t++
+    if (d.phase === "down") {
+      const s = (d.t - 1) % 5
+      if (s === 0) me.act = "up"
+      if (s === 2) {
+        me.act = "hit"
+        d.next = Math.min(d.goal, me.depth + d.bite)
+        w.hole.depth = me.row + d.next
+        w.jolt = 1
+        spray(9, feet(), me.depth < 6 ? [L.top[1], L.top[2], L.soil] : [L.soil, "#43304a"])
+      }
+      if (s === 3) me.depth = Math.ceil((me.depth + d.next) / 2)
+      if (s === 4) {
+        me.depth = d.next
+        if (d.next === d.goal) Object.assign(d, { phase: "get", t: 0 })
+      }
+    } else if (d.phase === "get") {
+      me.act = "get"
+      if (d.t === 1) {
+        spray(12, feet() + 26, [L.gem, "#fffbe0"], 26)
+        cub.hop = 1
+      }
+      if (d.t === 13) openNote(d.k, "땅에서 캔 노트")
+    } else {
+      // 올라오는 만큼 흙이 다시 메워진다
+      me.act = null
+      me.depth = Math.max(0, me.depth - Math.max(2, d.climb))
+      w.hole.depth = me.row + me.depth
+      if (!me.depth) {
+        w.hole = null
+        digging = null
+        me.hop = 4
+        d.after?.()
+      }
+    }
+  }
+  function climb(after) {
+    if (!digging || digging.phase === "down") return
+    digging.after = after
+    if (digging.phase === "up") return
+    Object.assign(digging, { phase: "up", climb: Math.ceil(me.depth / 12) })
   }
 
   function tick(dt) {
     w.ambient(dt)
-    if (digging) {
-      me.want = 0
-      digging.t += dt
-      const q = digging.t / 0.62,
-        was = me.dig
-      me.dig = q % 1
-      if ((was < 0.56 && me.dig >= 0.56) || (was < 0 && q >= 0.56))
-        for (let i = 0; i < 12; i++)
-          w.puff({
-            u: me.u + me.dir * 20,
-            h: ground(me.u) - R0,
-            vu: me.dir * (6 - Math.random() * 34),
-            vh: 40 + Math.random() * 44,
-            g: 150,
-            size: 0.6 + Math.random() * 0.7,
-            life: 0.9,
-            c: Math.random() < 0.3 ? LANDS[landAt(me.u)].top[1] : LANDS[landAt(me.u)].soil,
-          })
-      if (q >= 2) {
-        const k = digging.k
-        digging = null
-        me.dig = -1
-        pop = { t: 0, land: NOTES[k].land, k }
-        for (let i = 0; i < 14; i++)
-          w.puff({
-            u: me.u + me.dir * 9,
-            h: ground(me.u) - R0 + 3,
-            vu: (Math.random() - 0.5) * 46,
-            vh: 26 + Math.random() * 36,
-            g: 60,
-            size: 0.6,
-            life: 0.9,
-            c: i % 2 ? LANDS[NOTES[k].land].gem : "#fffbe0",
-          })
-      }
-    } else if (keys.l || keys.r) {
-      me.want = ((keys.r ? 1 : 0) - (keys.l ? 1 : 0)) * 52
+    if (digging && (keys.l || keys.r) && digging.phase === "get" && digging.t > 13) closeCard()
+    if (digging) digTick()
+    else if (keys.l || keys.r) {
+      me.want = ((keys.r ? 1 : 0) - (keys.l ? 1 : 0)) * PACE
       goal = then = null
-      pop = null
     } else if (goal != null) {
-      const d = goal - me.u,
-        top = fast ? Math.max(110, Math.min(330, Math.abs(d) * 1.7)) : 58
       if (still.matches) {
-        me.u = goal
-        w.cam = goal
+        me.u = snap(goal)
+        w.cam = me.u
       }
-      if (Math.abs(goal - me.u) < 0.8) {
-        me.want = me.v = 0
+      const d = near(snap(goal), me.u) / CELL,
+        far = Math.round(Math.abs(d))
+      if (!far) {
+        me.want = 0
         goal = null
         const f = then
         then = null
         f?.()
-      } else me.want = Math.sign(d) * Math.min(top, Math.max(9, Math.abs(d) * 5))
+      } else
+        me.want = Math.sign(d) * (fast ? Math.min(6, Math.max(1, Math.ceil(far / 8))) : 1) * PACE
     } else me.want = 0
     if (me.step(dt))
       for (let i = 0; i < 2; i++)
         w.puff({
-          u: me.u - me.dir * 3,
-          h: ground(me.u) - R0 + 0.5,
-          vu: -me.dir * (5 + Math.random() * 8),
-          vh: 4 + Math.random() * 6,
-          size: 0.7,
-          grow: 0.9,
-          life: 0.45,
-          c: LANDS[landAt(me.u)].top[1],
-          a: 0.7,
+          u: me.u - me.dir * (6 + i * 4),
+          h: ground(me.u) - R0 - (ROW.kid - 1 - i) * CELL,
+          vu: -me.dir * 8,
+          vh: 5,
+          life: 0.3,
+          c: LANDS[landAt(me.u)].top[0],
         })
-    if (pop) {
-      pop.t += dt
-      if (pop.t > 0.7 && !pop.open) {
-        pop.open = true
-        openNote(pop.k, "땅에서 캔 노트")
-      }
-    }
     follow(cub, me, dt)
     for (const h of herd) {
       if (!still.matches && (h.wait -= dt) < 0) {
@@ -264,25 +293,44 @@ export function startHome(hero, index) {
           h.wait = 1.5 + Math.random() * 4
         } else {
           h.want =
-            (Math.abs(near(h.home, h.u)) > 26
+            ((Math.abs(near(h.home, h.u)) > 26
               ? Math.sign(near(h.home, h.u))
               : Math.random() < 0.5
                 ? -1
-                : 1) * 15
+                : 1) *
+              PACE) /
+            3
           h.wait = 1 + Math.random() * 2
         }
       }
-      h.step(dt, 5)
+      // 굴 앞에서는 비켜선다
+      if (w.hole && Math.abs(near(h.u, w.hole.u)) < 17 * CELL)
+        h.want = (Math.sign(near(h.u, w.hole.u)) || 1) * PACE
+      else if (Math.abs(h.want) === PACE) h.want = 0
+      h.step(dt)
     }
-    // 걷는 쪽을 조금 더 보여 준다
-    const lead = me.u + me.dir * 9 * Math.min(1, Math.abs(me.v) / 50)
-    w.cam += (lead - w.cam) * Math.min(1, dt * 6)
-    w.rush = Math.abs(me.v) > 120
+    // 화면은 아이가 가운데 칸들을 벗어날 때만 한 칸씩 밀린다. 팔 때는 굴이 곧게 서도록 가운데로 맞춘다
+    const off = Math.round(near(me.u, snap(w.cam)) / CELL),
+      room = digging ? 0 : DRIFT,
+      over = Math.abs(off) - room
+    if (over > 0) w.cam = snap(w.cam) + Math.sign(off) * (digging ? 1 : over) * CELL
+    // 굴이 깊어지면 화면도 따라 내려간다. 좁은 화면에서는 카드 위로 아이가 보이게 더 내려간다
+    const low = narrow.matches && !$("card").hidden && digging,
+      depth = me.depth + me.row,
+      sight = Math.round(low ? w.topY + depth - w.H * 0.34 : me.depth - w.H * 0.07),
+      aim = me.depth ? Math.max(0, Math.min(w.deep, sight)) : 0,
+      gap = aim - w.vy
+    if (gap) {
+      w.vy += Math.sign(gap) * Math.min(Math.abs(gap), Math.max(1, Math.ceil(Math.abs(gap) / 6)))
+      $("say").style.transform = `translateY(${-w.vy * w.P}px)`
+      $("say").classList.toggle("away", w.vy > 4) // 메뉴 글자와 겹치기 전에 비켜 준다
+    }
+    w.sink = Math.min(24, Math.floor(Math.max(0, scrollY) / w.P / 6))
 
     let hit = null,
       hd = 24
     for (const o of things) {
-      if (!o.title) continue
+      if (!o.title || digging) continue
       const d = Math.abs(near(o.u, me.u)) - (o.big ? 8 : 0)
       if (d < hd) {
         hit = o
@@ -301,11 +349,14 @@ export function startHome(hero, index) {
           // 이름표가 아이 얼굴을 가리지 않게 머리 위로 띄운다
           ground(tagged.u) -
             R0 +
-            Math.max(42, tagged.img.h * CELL + (tagged.sails || tagged.flag ? 10 : 4)),
+            Math.max(
+              36,
+              tagged.img.h * CELL + (tagged.sails || tagged.flag || tagged.fire ? 14 : 4),
+            ),
         ),
         half = $("tag").offsetWidth / 2 + 8
       $("tag").style.transform =
-        `translate(${Math.round(Math.max(half, Math.min(hero.clientWidth - half, x * w.P)))}px,${Math.round(y * w.P)}px) translate(-50%,-100%)`
+        `translate(${Math.max(half, Math.min(hero.clientWidth - half, Math.round(x) * w.P))}px,${Math.round(y) * w.P}px) translate(-50%,-100%)`
     }
     const li = landAt(me.u)
     if (li !== lastLand) {
@@ -356,7 +407,7 @@ export function startHome(hero, index) {
   }
   const closeCard = () => {
     $("card").hidden = true
-    pop = null
+    if (digging?.phase === "get" && digging.t >= 13) climb()
   }
   function openNote(k, how) {
     const n = NOTES[k]
@@ -385,7 +436,8 @@ export function startHome(hero, index) {
     } catch {}
   }
   function walk(u, f, quick) {
-    if (digging) return
+    // 아직 굴 안이면 올라온 다음에 걷는다
+    if (digging) return climb(() => walk(u, f, quick))
     goal = me.u + near(u, me.u)
     then = f || null
     fast = !!quick || Math.abs(goal - me.u) > 220
@@ -394,7 +446,7 @@ export function startHome(hero, index) {
     closeCard()
     const s = Math.sign(near(o.u, me.u)) || 1
     walk(
-      o.u - s * 20,
+      o.u - s * (o.big ? 28 : 24),
       () => {
         me.dir = s
         openThing(o)
@@ -415,37 +467,51 @@ export function startHome(hero, index) {
     closeCard()
     goal = null
     if (still.matches) return openNote(k, "땅에서 캔 노트")
-    digging = { k, t: 0 }
-    me.dig = -1
+    // 발밑이 노트가 묻힌 깊이에 닿을 때까지
+    const deep = Math.max(4, Math.round(gems[k].d / CELL) - me.row),
+      swings = Math.max(2, Math.min(9, Math.round(deep / 5)))
+    me.want = 0
+    digging = { k, t: 0, phase: "down", goal: deep, bite: Math.ceil(deep / swings) }
+    w.hole = { u: me.u, depth: 0 }
   }
+  // 가까이 묻힌 노트 하나를 골라 그 자리로 가서 판다
   function dig() {
+    if (digging) {
+      if (digging.phase === "get" && digging.t > 13) {
+        closeCard()
+        climb(dig)
+      }
+      return
+    }
     const li = landAt(me.u),
-      pool = []
-    gems.forEach((g, i) => {
-      if (
-        !g.up &&
-        NOTES[i].land === li &&
-        !found.has(NOTES[i].slug) &&
-        Math.abs(near(g.u, me.u)) < 45
-      )
-        pool.push(i)
-    })
-    const any = pool.length ? pool : NOTES.map((_, i) => i).filter((i) => NOTES[i].land === li)
-    if (any.length) digAt(any[Math.floor(Math.random() * any.length)])
+      pool = gems
+        .map((g, i) => ({ i, far: Math.abs(near(g.u, me.u)) }))
+        .filter(({ i }) => !gems[i].up && NOTES[i].land === li)
+        .sort((a, b) => a.far - b.far),
+      fresh = pool.filter(({ i }) => !found.has(NOTES[i].slug)),
+      from = fresh.length ? fresh : pool,
+      close = from.filter((q) => q.far < 45),
+      // 굴이 내려가는 맛이 나도록 되도록 깊이 묻힌 것을 고른다
+      deep = close.filter(({ i }) => gems[i].d > 44),
+      any = deep.length ? deep : close.length ? close : from.slice(0, 1)
+    if (!any.length) return
+    const { i } = any[Math.floor(Math.random() * any.length)]
+    closeCard()
+    walk(gems[i].u, () => digAt(i))
   }
 
   /* 조작 */
   function pick(e) {
     const r = cv.getBoundingClientRect(),
       x = (e.clientX - r.left) / w.P,
-      y = (e.clientY - r.top) / w.P,
+      y = (e.clientY - r.top) / w.P + w.vy,
       dx = x - w.X,
       dy = y - w.Y,
       h = Math.hypot(dx, dy) / w.K - R0,
-      u = w.cam + Math.atan2(dx, -dy) * R0
+      u = w.eye + Math.atan2(dx, -dy) * R0
     const g = ground(u) - R0
     for (const b of [...herd, cub])
-      if (Math.abs(near(b.u, u)) < 13 && h > g - 2 && h < g + 24) return { pet: b }
+      if (Math.abs(near(b.u, u)) < 13 && h > g - 8 && h < g + 20) return { pet: b }
     let hit = null,
       hd = 99
     for (const o of things) {
@@ -462,12 +528,12 @@ export function startHome(hero, index) {
       }
     }
     if (hit) return { thing: hit }
-    if (h < g - 9) {
+    if (h < g - 16) {
       let k = -1,
         bd = 6 * w.K
       gems.forEach((q, i) => {
         if (q.x == null) return
-        const d = Math.hypot(q.x - x, q.y - y)
+        const d = Math.hypot(q.x - x, q.y + w.vy - y)
         if (d < bd) {
           bd = d
           k = i
@@ -479,7 +545,7 @@ export function startHome(hero, index) {
   }
   on(cv, "click", (e) => {
     const p = pick(e)
-    if (p.pet) p.pet.hop = 1
+    if (p.pet) p.pet.hop ||= 1
     else if (p.thing) meet(p.thing)
     else if (p.gem !== undefined) {
       closeCard()
@@ -618,24 +684,18 @@ export function startHome(hero, index) {
   ro.observe(hero)
   let prev = 0,
     seen = true,
-    pace = 0.016,
-    slow = 0,
+    debt = 0,
     raf = 0
   const io = new IntersectionObserver(([e]) => {
     seen = e.isIntersecting
   })
   io.observe(hero)
+  // 화면 주사율이 얼마든 1초에 20번만 움직이고, 움직였을 때만 그린다
   const frame = (t) => {
-    const dt = Math.min(0.05, (t - prev) / 1000 || 0)
+    debt = Math.min(TICK * 3, debt + (t - prev) / 1000 || 0)
     prev = t
-    // 느린 기기에서는 한 번만 그리는 점을 묶어 움직임을 지킨다
-    pace += (dt - pace) * 0.02
-    if (pace > 0.025 && ++slow > 60 && !w.coarse) {
-      w.coarse = 1
-      w.size()
-    }
-    if (seen) {
-      tick(dt)
+    if (seen && debt >= TICK) {
+      for (; debt >= TICK; debt -= TICK) tick(TICK)
       draw()
     }
     raf = requestAnimationFrame(frame)

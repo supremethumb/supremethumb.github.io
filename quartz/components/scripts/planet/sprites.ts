@@ -1,7 +1,7 @@
 // @ts-nocheck: 작은 캔버스 그림 코드라 타입을 붙이지 않는다
 // 모눈종이에 마커로 칠한 듯한 도트 그림.
 // 한 칸씩 단색으로 칠하고, 바깥에 한 칸 두께의 검은 테두리를 자동으로 두른다.
-// 움직임은 칸을 다시 찍지 않고 부품(머리, 몸, 다리, 꼬리)을 옮겨서 만든다. 그래서 굵은 도트로도 부드럽다.
+// 움직임은 8비트 게임처럼 만든다. 부품을 한 칸 단위로만 옮겨 몇 장의 정지 그림을 찍고, 그 그림을 넘긴다.
 
 export const INK = "#1f1b22"
 const PAL = {
@@ -82,11 +82,75 @@ export function make(w, h, paint, line = true) {
 export const art = (rows, line) =>
   make(Math.max(...rows.map((r) => r.length)), rows.length, (g) => g.art(0, 0, rows), line)
 
-// 한 칸을 n픽셀로 찍는다. 마커로 칠한 것처럼 칸마다 아주 조금 다르다.
-export function print(s, n, light, rim = INK) {
+// 부품을 정수 칸에 겹쳐 그림 한 장으로 만든다. (0, 0)이 땅에 닿는 점이고 위로 갈수록 음수
+export function compose(parts) {
+  const x0 = Math.min(...parts.map(([, x]) => x)),
+    y0 = Math.min(...parts.map(([, , y]) => y)),
+    w = Math.max(...parts.map(([p, x]) => x + p.w)) - x0,
+    h = Math.max(...parts.map(([p, , y]) => y + p.h)) - y0,
+    cells = new Array(w * h).fill(null)
+  for (const [p, x, y] of parts)
+    p.cells.forEach((col, i) => {
+      if (col) cells[(y - y0 + Math.floor(i / p.w)) * w + x - x0 + (i % p.w)] = col
+    })
+  return { id: ++serial, w, h, cells, ax: -x0, ay: -y0 }
+}
+// 가로줄이나 세로줄을 몇 칸씩 밀어 만든 그림: 기우는 나무, 펄럭이는 깃발
+export const lean = (p, n) =>
+  slide(p, (x, y) => [Math.round(n * (1 - y / Math.max(1, p.h - 1))), 0], Math.abs(n), 0)
+export const wave = (p, f, room = 2) => slide(p, (x) => [0, Math.round(f(x))], 0, room)
+function slide(p, move, mx, my) {
+  const w = p.w + mx * 2,
+    h = p.h + my * 2,
+    cells = new Array(w * h).fill(null)
+  p.cells.forEach((col, i) => {
+    if (!col) return
+    const x = i % p.w,
+      y = Math.floor(i / p.w),
+      [a, b] = move(x, y)
+    cells[(y + b + my) * w + x + a + mx] = col
+  })
+  return { id: ++serial, w, h, cells, ax: (p.ax ?? Math.floor(p.w / 2)) + mx, ay: p.h - 1 + my }
+}
+export const mirror = (p) => ({
+  ...p,
+  cells: p.cells.map((_, i) => p.cells[Math.floor(i / p.w) * p.w + p.w - 1 - (i % p.w)]),
+  ax: p.w - 1 - (p.ax ?? Math.floor(p.w / 2)),
+})
+// 돌린 그림도 칸을 새로 찍어 만든다. 칸마다 아홉 군데를 재서 가장 많은 색을 고르고 테두리를 다시 잇는다.
+export function turn(p, angle, ax = p.ax ?? Math.floor(p.w / 2), ay = p.ay ?? p.h - 1) {
+  if (!angle) return { ...p, ax, ay }
+  const R = 1 + Math.ceil(Math.hypot(Math.max(ax + 1, p.w - ax), Math.max(ay + 1, p.h - ay))),
+    n = R * 2 + 1,
+    out = new Array(n * n).fill(null),
+    c = Math.cos(angle),
+    s = Math.sin(angle)
+  for (let y = 0; y < n; y++)
+    for (let x = 0; x < n; x++) {
+      const votes = new Map()
+      for (let k = 0; k < 9; k++) {
+        const dx = x - R + ((k % 3) - 1) / 3,
+          dy = y - R + (Math.floor(k / 3) - 1) / 3,
+          a = Math.floor(dx * c + dy * s + ax + 0.5),
+          b = Math.floor(dy * c - dx * s + ay + 0.5),
+          col = a >= 0 && b >= 0 && a < p.w && b < p.h ? p.cells[b * p.w + a] : null
+        votes.set(col, (votes.get(col) || 0) + (col === INK ? 1.2 : 1))
+      }
+      out[y * n + x] = [...votes].sort((a, b) => b[1] - a[1])[0][0]
+    }
+  const base = out.slice(),
+    solid = (i) => base[i] && base[i] !== INK
+  base.forEach((col, i) => {
+    if (!col && (solid(i - 1) || solid(i + 1) || solid(i - n) || solid(i + n))) out[i] = INK
+  })
+  return { id: ++serial, w: n, h: n, cells: out, ax: R, ay: R }
+}
+
+// 한 칸을 한 점으로 찍는다. 화면 크기로 키우는 일은 CSS가 맡는다. 마커로 칠한 것처럼 칸마다 아주 조금 다르다.
+export function print(s, light, rim = INK) {
   const c = document.createElement("canvas")
-  c.width = s.w * n
-  c.height = s.h * n
+  c.width = s.w
+  c.height = s.h
   const x = c.getContext("2d")
   s.cells.forEach((col, i) => {
     if (!col) return
@@ -95,7 +159,7 @@ export function print(s, n, light, rim = INK) {
       const m = 0.975 + ((((Math.sin(i * 12.99) * 437.58) % 1) + 1) / 2) * 0.045
       x.fillStyle = `rgb(${rgb(col).map((v, k) => Math.min(255, Math.round(v * m * light[k])))})`
     }
-    x.fillRect((i % s.w) * n, Math.floor(i / s.w) * n, n, n)
+    x.fillRect(i % s.w, Math.floor(i / s.w), 1, 1)
   })
   return c
 }
@@ -193,7 +257,11 @@ export const SAILS = make(19, 19, (g) => {
   g.r(8, 8, 3, 3, "r")
 })
 export const FLAG = art(["rrrrrrr", "rrrrrrr", "rrrrrr.", "RRRRR.."])
-export const FLAME = art(["..r..", ".rr..", ".roor", "roffo", "roffo", ".off."])
+export const FLAMES = [
+  art(["..r..", ".rr..", ".roor", "roffo", "roffo", ".off."]),
+  art([".....", "...r.", ".rrr.", "rooor", "offor", ".ffo."]),
+  art([".r...", ".r.r.", "rorr.", "roofr", "offfo", ".ffo."]),
+]
 export const GEM = (a, b) =>
   make(7, 7, (g) => {
     ;[
@@ -549,27 +617,31 @@ export const TUFT = {
   ember: [art([".f.", ".o.", "mmm"]), art(["MmM", "mmmm"])],
 }
 
-export function cloud(seed, light, mid) {
+// size: 0 먼 구름, 1 가운데 구름, 2 가까운 구름
+export function cloud(seed, light, mid, size = 1) {
   const r = (n) => {
     const s = Math.sin(seed * 91.7 + n * 47.3) * 9301.7
     return s - Math.floor(s)
   }
-  const n = 3 + Math.floor(r(1) * 2),
-    W = 9 + n * 4
+  const n = [2, 3, 5][size] + Math.floor(r(1) * 2),
+    W = 9 + n * 4,
+    H = [6, 9, 15][size],
+    puff = [0.5, 1, 1.5][size]
   return make(
     W,
-    9,
+    H,
     (g) => {
       for (const [dy, col] of [
         [1, mid],
         [0, light],
       ]) {
-        g.r(1, 6 + dy, W - 2, 1, col)
-        g.r(0, 7, W, 1, col)
+        g.r(1, H - 3 + dy, W - 2, 1, col)
+        g.r(0, H - 2, W, 1, col)
         for (let i = 0; i < n; i++) {
           // 둥근 덩어리를 높낮이를 달리해 이어 붙인다
-          const q = 1.8 + Math.sin(((i + 0.7) / (n + 0.4)) * Math.PI) * 1.3 + r(i + 5) * 0.9
-          g.e(4.5 + i * 4, 7.2 - q + dy, q + 1, q, col)
+          const q =
+            (1.8 + Math.sin(((i + 0.7) / (n + 0.4)) * Math.PI) * 1.3 + r(i + 5) * 0.9) * puff
+          g.e(4.5 + i * 4, H - 1.8 - q + dy, q + 1, q, col)
         }
       }
     },
