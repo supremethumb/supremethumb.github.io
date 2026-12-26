@@ -70,7 +70,6 @@ body[data-land="hum"] {
     3px 0 0 var(--pl-ink),
     inset 0 3px 0 #c08548,
     inset 0 -3px 0 #6b4329;
-  transition: transform 0.12s ease-out;
   &:hover {
     background: #a3683a;
   }
@@ -134,10 +133,10 @@ body[data-land="hum"] {
     position: absolute;
     left: 0;
     top: 0;
-    image-rendering: auto;
+    image-rendering: pixelated; // 한 칸을 캔버스 한 점으로 그리고 여기서 키운다
     touch-action: pan-y;
     opacity: 0;
-    transition: opacity 0.5s;
+    transition: opacity 0.5s steps(4);
   }
   &.ready #pl-world {
     opacity: 1;
@@ -250,6 +249,10 @@ body[data-land="hum"] {
     max-width: min(92vw, 14em);
     font-size: clamp(26px, 2.9vw, 72px);
     pointer-events: none;
+    transition: opacity 0.2s steps(3);
+    &.away {
+      opacity: 0;
+    }
     h1 {
       margin: 0;
       font-size: 1em;
@@ -279,7 +282,7 @@ body[data-land="hum"] {
     opacity: 0;
     visibility: hidden;
     transition:
-      opacity 0.16s ease-out,
+      opacity 0.15s steps(2),
       visibility 0.16s;
     &.on {
       opacity: 1;
@@ -318,7 +321,6 @@ body[data-land="hum"] {
       font-size: 14px;
       background: #3a2a3c;
       @include frame;
-      transition: background 0.2s;
     }
     button[aria-current="true"] {
       color: var(--pl-ink) !important;
@@ -403,7 +405,7 @@ body[data-land="hum"] {
     box-shadow: inset 0 0 0 4px #d9a55e;
     user-select: text;
     -webkit-user-select: text;
-    animation: pl-open 0.32s cubic-bezier(0.2, 1.25, 0.4, 1);
+    animation: pl-open 0.24s steps(4);
     h2 {
       margin: 4px 44px 8px 0;
       font-size: 22px;
@@ -563,7 +565,7 @@ body[data-land="hum"] {
 @keyframes pl-open {
   from {
     opacity: 0;
-    transform: translateY(14px) scale(0.96);
+    transform: translateY(24px);
   }
 }
 
@@ -694,7 +696,7 @@ body[data-slug="index"] article {
     position: absolute;
     left: 0;
     top: 0;
-    image-rendering: auto;
+    image-rendering: pixelated; // 한 칸을 캔버스 한 점으로 그리고 여기서 키운다
   }
   a,
   .pl-where {
@@ -727,8 +729,9 @@ body[data-slug="index"] article {
   &.failed {
     display: none;
   }
+  // 아이가 단추에 가리지 않고 하늘과 산이 보일 만큼 높이를 둔다
   @media (max-width: 800px) {
-    height: 160px;
+    height: 208px;
   }
   @media (min-width: 2400px) {
     height: 320px;
@@ -744,12 +747,12 @@ body[data-slug="index"] article {
   overflow: hidden;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.35s;
+  transition: opacity 0.3s steps(3);
   canvas {
     position: absolute;
     left: 0;
     top: 0;
-    image-rendering: auto;
+    image-rendering: pixelated; // 한 칸을 캔버스 한 점으로 그리고 여기서 키운다
   }
   &.on {
     opacity: 1;
@@ -794,7 +797,7 @@ body:not([data-slug="index"]) {
   }
   @media (max-width: 800px) {
     .page {
-      padding-top: 160px !important;
+      padding-top: 208px !important;
     }
   }
   @media (min-width: 2400px) {
@@ -894,6 +897,119 @@ body:not([data-slug="index"]) {
       p {
         color: var(--pl-text) !important;
       }
+    }
+  }
+}
+
+/* ---------- 좁은 화면의 본문: 빈 줄은 덜고, 묶음은 바탕에서 한 겹 띄운다 ---------- */
+@mixin raised {
+  background: var(--pl-panel) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: 5px 5px 0 #120d17 !important;
+}
+@media (max-width: 800px) {
+  body .page .center article {
+    hr {
+      margin: 2.4rem 0 !important;
+    }
+    > div > .el-h1:first-child h1,
+    > .el-h1:first-child h1,
+    .el-hr + div :is(h1, h2),
+    hr + :is(h1, h2) {
+      margin-top: 0 !important;
+    }
+    .table-container {
+      margin: 1.6rem 0;
+      padding: 0 5px 5px 0; // 그림자 자리
+    }
+    table {
+      @include raised;
+      margin: 0 !important;
+      padding: 0 !important;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      th {
+        padding: 0.7rem 0.85rem !important;
+      }
+      td {
+        padding: 0.75rem 0.85rem !important;
+        line-height: 1.65;
+      }
+    }
+    pre,
+    .callout,
+    blockquote:not(.callout) {
+      margin-right: 5px;
+      box-shadow: 5px 5px 0 #120d17 !important;
+    }
+  }
+  body .page .note-properties {
+    @include raised;
+    width: calc(100% - 5px) !important;
+  }
+  // 목록 화면: 날짜, 제목, 태그를 세 칸에 끼우지 않고 위아래로 놓는다
+  .page li.section-li {
+    margin-bottom: 0;
+    padding: 1rem 0;
+    border-bottom: 3px dotted var(--pl-line);
+    > .section {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.4rem;
+      > .meta {
+        margin: 0;
+        font-size: 0.85rem;
+      }
+      > .desc > h2 {
+        margin: 0 !important;
+      }
+      > .tags {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        margin: 0.2rem 0 0;
+        a {
+          white-space: nowrap;
+        }
+      }
+    }
+  }
+}
+// 홈의 표는 네 칸이라 좁은 화면에서 잘린다. 한 줄을 카드 한 장으로 바꾼다
+@media (max-width: 699px) {
+  body[data-slug="index"] .page .center article table {
+    display: block;
+    background: none !important;
+    box-shadow: none !important;
+    thead {
+      display: none;
+    }
+    tbody {
+      display: grid;
+      gap: 18px;
+    }
+    tr {
+      @include raised;
+      display: block;
+      padding: 14px 16px;
+    }
+    td {
+      display: block;
+      min-width: 0;
+      padding: 3px 0 !important;
+      border: 0 !important;
+      text-align: left !important;
+    }
+    // 머리글이 없어지니 수만 남은 칸에 이름을 붙인다
+    td:nth-child(3):not(:last-child)::before {
+      content: "노트 수 ";
+    }
+  }
+  footer ul {
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem !important;
+    li {
+      white-space: nowrap;
     }
   }
 }
