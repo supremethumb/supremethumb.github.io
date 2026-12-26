@@ -15,6 +15,7 @@ componentRegistry.register("Planet", PlanetConstructor, "internal")
  */
 export const DefaultFrame: PageFrame = {
   name: "default",
+  slots: ["header", "beforeBody", "left", "right", "afterBody", "footer"],
   render({
     componentData,
     header,
@@ -24,16 +25,17 @@ export const DefaultFrame: PageFrame = {
     left,
     right,
     footer,
+    sidebars,
   }: PageFrameProps) {
     return (
       <>
         <Planet {...componentData} />
-        <div class="left sidebar">
+        <aside class="left sidebar" data-sidebar-mode={sidebars?.left ?? "fit"}>
           {left.map((BodyComponent) => (
             <BodyComponent {...componentData} />
           ))}
-        </div>
-        <div class="center">
+        </aside>
+        <main class="center">
           <div class="page-header">
             <Header {...componentData}>
               {header.map((HeaderComponent) => (
@@ -53,12 +55,12 @@ export const DefaultFrame: PageFrame = {
               <BodyComponent {...componentData} />
             ))}
           </div>
-        </div>
-        <div class="right sidebar">
+        </main>
+        <aside class="right sidebar" data-sidebar-mode={sidebars?.right ?? "fit"}>
           {right.map((BodyComponent) => (
             <BodyComponent {...componentData} />
           ))}
-        </div>
+        </aside>
         {footer.map((FooterComponent) => (
           <FooterComponent {...componentData} />
         ))}

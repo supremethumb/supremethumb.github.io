@@ -607,7 +607,9 @@ body[data-slug="index"] article {
     line-height: 1.35;
     color: var(--pl-cream);
   }
+  // Quartz 5.3부터 제목이 div.el-h2 안에 들어간다
   > div > h2:first-child,
+  > div > .el-h2:first-child > h2,
   > h2:first-child {
     margin-top: 0;
   }

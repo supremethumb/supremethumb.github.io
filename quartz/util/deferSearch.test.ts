@@ -1,7 +1,7 @@
 import test, { describe } from "node:test"
 import assert from "node:assert"
 import fs from "node:fs"
-import { deferSearch } from "./deferSearch"
+import { deferSearch, speedUpIndexing } from "./deferSearch"
 
 describe("deferSearch", () => {
   test("다른 스크립트는 그대로 둔다", () => {
@@ -29,5 +29,15 @@ describe("deferSearch", () => {
     const { Search } = await import(`../../${entry}`)
     const scripts = [Search().afterDOMLoaded].flat()
     assert.ok(scripts.some((s: string) => deferSearch(s) !== s))
+  })
+
+  test("설치된 검색 플러그인의 색인 코드 두 곳을 빠르게 한다", async (t) => {
+    const entry = "node_modules/@quartz-community/search/dist/index.js"
+    if (!fs.existsSync(entry)) return t.skip("플러그인이 설치되지 않음")
+    const { Search } = await import(`../../${entry}`)
+    const script = [Search().afterDOMLoaded].flat().find((s: string) => s.includes("result-card"))
+    const fast = speedUpIndexing(script)
+    assert.match(fast, /\.has\(\w+\)\)continue;\w+\(\w+\);if\(\w+\.length===1\)continue;/)
+    assert.match(fast, /\\p\{M\}\]\/u\.test\(\w+\)\)return \w+\.normalize\("NFC"\);return/)
   })
 })

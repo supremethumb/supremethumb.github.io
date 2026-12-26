@@ -4,6 +4,8 @@ import { CSSResourceToStyleElement, JSResourceToScriptElement } from "../util/re
 import { googleFontHref, googleFontSubsetHref } from "../util/theme"
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
 import { unescapeHTML } from "../util/escape"
+import { realDate } from "../util/dates"
+import { ICON_SPRITE_PRELOAD_ATTR, iconSpriteHref } from "../util/icons"
 import { canonicalUrl, isArticle, isNoindex, structuredData } from "../util/seo"
 
 export default (() => {
@@ -17,10 +19,14 @@ export default (() => {
     const titleSuffix = cfg.pageTitleSuffix ?? ""
     const title =
       (fileData.frontmatter?.title ?? i18n(cfg.locale).propertyDefaults.title) + titleSuffix
+    // A page without a description (pages generated from a .base or .canvas file, tag pages
+    // without a note) gets no description tags: search engines then write a snippet from the
+    // page, where a placeholder ("No description provided") was shown in results and previews.
+    const generated = fileData.description?.trim()
     const description =
       fileData.frontmatter?.socialDescription ??
       fileData.frontmatter?.description ??
-      unescapeHTML(fileData.description?.trim() ?? i18n(cfg.locale).propertyDefaults.description)
+      (generated ? unescapeHTML(generated) : undefined)
 
     const { css, js, additionalHead } = externalResources
 
@@ -32,17 +38,22 @@ export default (() => {
     const is404 = fileData.slug === "404"
     // 사이트맵과 글자까지 같은 주소를 canonical, og:url, 구조화 데이터에 함께 쓴다
     const pageUrl = is404 ? url.toString() : canonicalUrl(cfg, fileData.slug!)
+    const article = isArticle(fileData)
+    // Real dates only: a date no source gave is the build time (see util/dates)
+    const published = article ? realDate(fileData, "published")?.toISOString() : undefined
+    const modified = article ? realDate(fileData, "modified")?.toISOString() : undefined
 
     const usesCustomOgImage = ctx.cfg.plugins.emitters.some((e) => e.name === "CustomOgImages")
+    // the Fonts plugin (configuration.fonts, on by default) loads the fonts itself
+    const fontsPluginOn = ctx.cfg.plugins.emitters.some((e) => e.name === "Fonts")
     const ogImageDefaultPath = `https://${cfg.baseUrl}/static/og-image.png`
 
     const coreStylesheet = css[0]?.content
+    const iconSprite = iconSpriteHref(ctx, fileData.slug!)
     const coreScript = js.find(
       (r) => r.loadTime === "beforeDOMReady" && r.contentType === "external",
     )
 
-    const article = isArticle(fileData)
-    const published = fileData.dates?.published?.toISOString()
     // 검색 결과에서 출처가 보이게 title에만 사이트 이름을 붙인다
     const documentTitle = title === cfg.pageTitle ? title : `${title} | ${cfg.pageTitle}`
     const schemaOrgString = is404
@@ -77,28 +88,40 @@ export default (() => {
         {coreScript && coreScript.contentType === "external" && (
           <link rel="preload" href={coreScript.src} as="script" />
         )}
-        {cfg.theme.cdnCaching && cfg.theme.fontOrigin === "googleFonts" && (
+        {iconSprite && (
+          // without it, the icons appear a round trip after the page on a first visit; removed
+          // from a page without icons (renderWithIconSprite)
+          <link
+            rel="preload"
+            href={iconSprite}
+            as="image"
+            type="image/svg+xml"
+            {...{ [ICON_SPRITE_PRELOAD_ATTR]: "" }}
+          />
+        )}
+        {cfg.theme.cdnCaching && cfg.theme.fontOrigin === "googleFonts" && !fontsPluginOn && (
           <>
             <link rel="preconnect" href="https://fonts.googleapis.com" />
-            <link rel="preconnect" href="https://fonts.gstatic.com" />
+            {/* Font files are fetched with CORS, so only a CORS connection is reused. */}
+            <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
             <link rel="stylesheet" href={googleFontHref(cfg.theme)} />
             {cfg.theme.typography.title && (
               <link rel="stylesheet" href={googleFontSubsetHref(cfg.theme, cfg.pageTitle)} />
             )}
           </>
         )}
-        <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossOrigin="anonymous" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-        <meta name="og:site_name" content={cfg.pageTitle}></meta>
+        <meta property="og:site_name" content={cfg.pageTitle} />
         <meta property="og:title" content={title} />
         <meta property="og:type" content={article ? "article" : "website"} />
-        {article && published && <meta property="article:published_time" content={published} />}
+        {published && <meta property="article:published_time" content={published} />}
+        {modified && <meta property="article:modified_time" content={modified} />}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={title} />
-        <meta name="twitter:description" content={description} />
-        <meta property="og:description" content={description} />
-        <meta property="og:image:alt" content={description} />
+        {description && <meta name="twitter:description" content={description} />}
+        {description && <meta property="og:description" content={description} />}
+        <meta property="og:image:alt" content={description || title} />
 
         {!usesCustomOgImage && (
           <>
@@ -129,7 +152,7 @@ export default (() => {
           href={`https://${joinSegments(cfg.baseUrl ?? "example.com", "index.xml")}`}
         />
         <link rel="icon" href={iconPath} />
-        <meta name="description" content={description} />
+        {description && <meta name="description" content={description} />}
         <meta name="generator" content="Quartz" />
         <script
           dangerouslySetInnerHTML={{

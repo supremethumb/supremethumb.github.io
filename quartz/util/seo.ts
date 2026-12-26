@@ -93,7 +93,7 @@ export function structuredData(
   cfg: GlobalConfiguration,
   data: QuartzPluginData,
   title: string,
-  description: string,
+  description: string | undefined,
   allFiles: QuartzPluginData[],
 ) {
   const slug = data.slug!
