@@ -16,7 +16,7 @@ These terms apply when you use **The Turning Lands**, a game made by SupremeThum
 
 ## 1. What you may do
 
-The game is free. It has no ads, no purchases and no account. Anyone may install it and play it for personal enjoyment.
+The game is free. It has no ads and no purchases, and you do not need an account. Anyone may install it and play it for personal enjoyment.
 
 ## 2. What you may not do
 
