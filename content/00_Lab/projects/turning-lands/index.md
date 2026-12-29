@@ -23,7 +23,7 @@ tags:
 
 **[게임 소개 보기](game-intro)**: 하는 방법, 장점, 다섯 대장과 화면을 모았습니다.
 
-**[세계관 사이트, 팁의 장부](https://supremethumb.github.io/turning-lands/)**: 다섯 땅의 사람들과 짐승, 소문을 스포일러 없이 모았습니다.
+**<a href="https://supremethumb.github.io/turning-lands/" data-router-ignore>세계관 사이트, 팁의 장부</a>**: 다섯 땅의 사람들과 짐승, 소문을 스포일러 없이 모았습니다.
 
 ## AI와 나눈 일
 
